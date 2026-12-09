@@ -1253,6 +1253,15 @@
 
   /* FAQ */
   .faq { background: var(--paper); }
+  /* Faixa de foto entre Dúvidas e Galeria: baixa e larga, de ponta a ponta. Embaixo, a foto se dissolve no fundo da
+     Galeria sem corte reto; o fundo fica cheio antes do fim, porque a foto passa um pouco da borda ao andar. */
+  .faixa-foto { position: relative; height: clamp(14rem, 36vw, 30rem); overflow: hidden; background: #2b2e2a; }
+  .faixa-foto__img { position: absolute; inset: -1.5rem 0; }
+  .faixa-foto__img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .faixa-foto__img::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(11,11,10,0) 45%, rgba(11,11,10,.6) 70%, var(--bg) 88%), rgba(27,29,26,.06);
+  }
   .faq-list { max-width: 820px; margin: 48px auto 0; }
   .faq-item { border-bottom: 1px solid var(--line); }
   .faq-item button {
@@ -2262,6 +2271,16 @@
   </section>
 
   <!-- GALERIA: fotos e vídeos do dia a dia (itens montados pelo script a partir da lista GALLERY) -->
+  <!-- Faixa de foto larga entre Dúvidas e Galeria (a mesma do outro site): lavouras vistas de drone, que se
+       dissolvem no fundo da Galeria e andam um pouco com a rolagem -->
+  <div class="faixa-foto" aria-hidden="true">
+    <div class="faixa-foto__img" id="faixaFoto">
+      <img src="img/campo/faixa-drone-lavouras.jpeg"
+        srcset="img/campo/faixa-drone-lavouras-640.jpeg 640w, img/campo/faixa-drone-lavouras.jpeg 1280w, img/campo/faixa-drone-lavouras-1920.jpeg 1920w"
+        sizes="100vw" width="1920" height="1440" alt="" loading="lazy" decoding="async">
+    </div>
+  </div>
+
   <section class="gallery-section" id="galeria">
     <div class="container">
       <div class="reveal">
@@ -5286,8 +5305,8 @@
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // Sustentabilidade e Para quem trabalhamos: a foto anda até uns 20 px com a rolagem, só no computador com mouse
-  ['sustFoto', 'trustFoto'].forEach(id => {
+  // Sustentabilidade, Para quem trabalhamos e a faixa antes da Galeria: a foto anda até uns 20 px com a rolagem, só no computador com mouse
+  ['sustFoto', 'trustFoto', 'faixaFoto'].forEach(id => {
     const foto = document.getElementById(id);
     const secao = foto.parentElement;
     const comMouse = window.matchMedia('(hover: hover) and (pointer: fine)');
