@@ -349,8 +349,17 @@
   /* Nossa história: foto até a borda da tela, texto curto e os marcos em painéis de foto */
   .historia { padding-top: 0; }
   .historia-abre { display: grid; grid-template-columns: 46% 1fr; align-items: center; }
-  .historia-foto { height: clamp(460px, 84vh, 780px); overflow: hidden; }
-  .historia-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+  /* A foto não tem borda dura: se dissolve no preto em cima, embaixo e do lado do texto (como em "Como tudo
+     começou" do outro site), para foto e texto formarem um bloco só */
+  .historia-foto { position: relative; height: clamp(440px, 72vh, 680px); margin: 0; overflow: hidden; }
+  /* a batata fica a 48% da largura e 60% da altura da foto: este recorte a deixa no meio do quadro */
+  .historia-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 90%; }
+  .historia-foto::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to bottom, var(--black), rgba(11,11,10,0) 16%, rgba(11,11,10,0) 80%, var(--black)),
+      linear-gradient(to right, rgba(11,11,10,0) 72%, rgba(11,11,10,.6) 90%, var(--black));
+  }
   .historia-texto { padding: 3rem var(--gutter) 3rem clamp(2.5rem, 6vw, 7rem); max-width: 48rem; }
   .historia-texto h2 { font-size: clamp(2.2rem, 1.1rem + 3.3vw, 4.1rem); line-height: 1.06; letter-spacing: -.02em; margin-bottom: 1.35rem; max-width: 15ch; }
   .historia-texto .section-lead { color: var(--text-soft); max-width: 32rem; }
@@ -388,6 +397,8 @@
   @media (max-width: 900px) {
     .historia-abre { grid-template-columns: 1fr; }
     .historia-foto { height: clamp(320px, 92vw, 560px); }
+    /* celular: o texto vem embaixo, então só a base (e um pouco do topo) se dissolve */
+    .historia-foto::after { background: linear-gradient(to bottom, var(--black), rgba(11,11,10,0) 14%, rgba(11,11,10,0) 62%, var(--black)); }
     .historia-texto { padding: 2.25rem var(--gutter) 0; }
   }
   @media (max-width: 1100px) {
@@ -1643,32 +1654,32 @@
         <li class="marco is-open">
           <img src="img/campo/origem-batata-colhida.jpeg" alt="" loading="lazy" width="1280" height="1600">
           <p class="marco-ano">2010</p>
-          <div class="marco-texto" id="marco1"><div><h3>A fundação</h3><p>Produtores rurais se unem e fundam a empresa para comercializar, transportar e beneficiar seus produtos.</p></div></div>
+          <div class="marco-texto" id="marco1"><div><h3>A fundação</h3><p>Quatro produtores rurais criam a empresa para vender, transportar e beneficiar a própria produção, a começar pela batata.</p></div></div>
           <button type="button" aria-label="A fundação" aria-expanded="true" aria-controls="marco1"></button>
         </li>
         <li class="marco">
           <img src="img/campo/sede-patio-caminhao.jpeg" alt="" loading="lazy" width="1280" height="960">
           <p class="marco-ano">Estrutura</p>
-          <div class="marco-texto" id="marco2"><div><h3>Imóvel matriz</h3><p>Compra da sede em Bueno Brandão (MG), base para o crescimento da operação.</p></div></div>
-          <button type="button" aria-label="Imóvel matriz" aria-expanded="false" aria-controls="marco2"></button>
+          <div class="marco-texto" id="marco2"><div><h3>A sede própria</h3><p>Com a compra do imóvel da matriz, em Bueno Brandão (MG), a empresa ganha uma base própria para crescer.</p></div></div>
+          <button type="button" aria-label="A sede própria" aria-expanded="false" aria-controls="marco2"></button>
         </li>
         <li class="marco">
           <img src="img/campo/logistica-caminhao-grupo-bb.jpeg" alt="" loading="lazy" width="1280" height="1600">
           <p class="marco-ano">Expansão</p>
-          <div class="marco-texto" id="marco3"><div><h3>Presença nacional</h3><p>Inauguração das filiais de Manaus (AM) e Boa Vista (RR), parceria com a Agro Cerrado em Araxá (MG) e expansão para todos os estados brasileiros.</p></div></div>
+          <div class="marco-texto" id="marco3"><div><h3>Presença nacional</h3><p>Abrem as filiais de Manaus (AM) e Boa Vista (RR), e a parceria com a Agro Cerrado, em Araxá (MG), reforça a operação. O Grupo BB passa a atender todos os estados do Brasil.</p></div></div>
           <button type="button" aria-label="Presença nacional" aria-expanded="false" aria-controls="marco3"></button>
         </li>
         <li class="marco">
           <img src="img/campo/galeria-sede-caixas.jpeg" alt="" loading="lazy" width="1280" height="2276">
           <p class="marco-ano">Diversificação</p>
-          <div class="marco-texto" id="marco4"><div><h3>Da batata a quase toda a carteira</h3><p>De um único produto para frutas, legumes, verduras e cereais — e de capitais e Ceasas para as maiores redes de supermercados.</p></div></div>
-          <button type="button" aria-label="Da batata a quase toda a carteira" aria-expanded="false" aria-controls="marco4"></button>
+          <div class="marco-texto" id="marco4"><div><h3>Muito além da batata</h3><p>Depois da batata vieram frutas, legumes, verduras e cereais. E, além das capitais e das Ceasas, os clientes passaram a incluir as maiores redes de supermercados do país.</p></div></div>
+          <button type="button" aria-label="Muito além da batata" aria-expanded="false" aria-controls="marco4"></button>
         </li>
         <li class="marco">
           <img src="img/campo/topo-caminhao-por-do-sol.jpeg" alt="" loading="lazy" width="1280" height="960">
           <p class="marco-ano">Hoje</p>
-          <div class="marco-texto" id="marco5"><div><h3>Rumo ao mercado global</h3><p>Exportações iniciadas pela filial de Boa Vista (RR), atendendo Venezuela e Guiana Francesa.</p></div></div>
-          <button type="button" aria-label="Rumo ao mercado global" aria-expanded="false" aria-controls="marco5"></button>
+          <div class="marco-texto" id="marco5"><div><h3>Rumo ao exterior</h3><p>A partir da filial de Boa Vista (RR), o Grupo BB já exporta para a Venezuela e a Guiana Francesa. O próximo passo é chegar a mais países.</p></div></div>
+          <button type="button" aria-label="Rumo ao exterior" aria-expanded="false" aria-controls="marco5"></button>
         </li>
       </ol>
     </div>
@@ -2618,32 +2629,22 @@
     'Fundadores': ['Founders', 'Fundadores'],
     'Divino Bueno, Edilson Lodi, Michel Costa e Nelson Nampo': ['Divino Bueno, Edilson Lodi, Michel Costa and Nelson Nampo', 'Divino Bueno, Edilson Lodi, Michel Costa y Nelson Nampo'],
     'A fundação': ['The founding', 'La fundación'],
-    'Produtores rurais se unem e fundam a empresa para comercializar, transportar e beneficiar seus produtos.':
-      ['Rural producers join forces and found the company to sell, transport and process their products.',
-       'Productores rurales se unen y fundan la empresa para comercializar, transportar y procesar sus productos.'],
+    "Quatro produtores rurais criam a empresa para vender, transportar e beneficiar a própria produção, a começar pela batata.": ["Four farmers set up the company to sell, transport and process their own produce, starting with potatoes.", "Cuatro productores rurales crean la empresa para vender, transportar y procesar su propia producción, empezando por la papa."],
     'Estrutura': ['Infrastructure', 'Estructura'],
-    'Imóvel matriz': ['Headquarters', 'Sede central'],
-    'Compra da sede em Bueno Brandão (MG), base para o crescimento da operação.':
-      ['Purchase of our headquarters in Bueno Brandão (MG), the foundation for our growth.',
-       'Compra de la sede en Bueno Brandão (MG), base para el crecimiento de la operación.'],
+    "A sede própria": ["Our own headquarters", "La sede propia"],
+    "Com a compra do imóvel da matriz, em Bueno Brandão (MG), a empresa ganha uma base própria para crescer.": ["Buying the headquarters property in Bueno Brandão (MG) gives the company its own base to grow from.", "Con la compra del inmueble de la sede, en Bueno Brandão (MG), la empresa gana una base propia para crecer."],
     'Expansão': ['Expansion', 'Expansión'],
     'Presença nacional': ['Nationwide presence', 'Presencia nacional'],
-    'Inauguração das filiais de Manaus (AM) e Boa Vista (RR), parceria com a Agro Cerrado em Araxá (MG) e expansão para todos os estados brasileiros.':
-      ['Opening of branches in Manaus (AM) and Boa Vista (RR), a partnership with Agro Cerrado in Araxá (MG), and expansion to every Brazilian state.',
-       'Apertura de las sucursales de Manaus (AM) y Boa Vista (RR), alianza con Agro Cerrado en Araxá (MG) y expansión a todos los estados brasileños.'],
+    "Abrem as filiais de Manaus (AM) e Boa Vista (RR), e a parceria com a Agro Cerrado, em Araxá (MG), reforça a operação. O Grupo BB passa a atender todos os estados do Brasil.": ["Branches open in Manaus (AM) and Boa Vista (RR), and a partnership with Agro Cerrado in Araxá (MG) strengthens the operation. Grupo BB now serves every state in Brazil.", "Se abren las sucursales de Manaus (AM) y Boa Vista (RR), y la alianza con Agro Cerrado, en Araxá (MG), refuerza la operación. El Grupo BB pasa a atender a todos los estados de Brasil."],
     'Empresa parceira': ['Partner company', 'Empresa aliada'],
     'Rodovia MG-452, KM 295 · Sítio Querença': ['MG-452 Highway, KM 295 · Sítio Querença', 'Carretera MG-452, KM 295 · Sítio Querença'],
     'Área rural · Araxá, MG · CEP 38184-899': ['Rural area · Araxá, MG · Postal code 38184-899', 'Zona rural · Araxá, MG · CP 38184-899'],
     'Diversificação': ['Diversification', 'Diversificación'],
-    'Da batata a quase toda a carteira': ['From potatoes to a full portfolio', 'De la papa a casi toda la cartera'],
-    'De um único produto para frutas, legumes, verduras e cereais — e de capitais e Ceasas para as maiores redes de supermercados.':
-      ['From a single product to fruits, vegetables, greens and grains — and from state capitals and wholesale markets to the largest supermarket chains.',
-       'De un único producto a frutas, hortalizas, verduras y cereales — y de capitales y centrales de abasto a las mayores cadenas de supermercados.'],
+    "Muito além da batata": ["Far beyond potatoes", "Mucho más que papa"],
+    "Depois da batata vieram frutas, legumes, verduras e cereais. E, além das capitais e das Ceasas, os clientes passaram a incluir as maiores redes de supermercados do país.": ["After potatoes came fruit, vegetables, greens and grains. And beyond state capitals and wholesale markets, clients now include the country's largest supermarket chains.", "Después de la papa llegaron frutas, legumbres, verduras y cereales. Y, además de las capitales y las centrales de abasto, los clientes pasaron a incluir las mayores cadenas de supermercados del país."],
     'Hoje': ['Today', 'Hoy'],
-    'Rumo ao mercado global': ['Going global', 'Rumbo al mercado global'],
-    'Exportações iniciadas pela filial de Boa Vista (RR), atendendo Venezuela e Guiana Francesa.':
-      ['Exports launched from our Boa Vista (RR) branch, serving Venezuela and French Guiana.',
-       'Exportaciones iniciadas desde la sucursal de Boa Vista (RR), atendiendo a Venezuela y la Guayana Francesa.'],
+    "Rumo ao exterior": ["Going abroad", "Rumbo al exterior"],
+    "A partir da filial de Boa Vista (RR), o Grupo BB já exporta para a Venezuela e a Guiana Francesa. O próximo passo é chegar a mais países.": ["From its Boa Vista (RR) branch, Grupo BB already exports to Venezuela and French Guiana. The next step is reaching more countries.", "Desde la sucursal de Boa Vista (RR), el Grupo BB ya exporta a Venezuela y la Guayana Francesa. El próximo paso es llegar a más países."],
 
     // Missão, visão e valores
     'Quem somos': ['Who we are', 'Quiénes somos'],
@@ -3172,27 +3173,22 @@
     'Fundadores': "Fondateurs",
     'Divino Bueno, Edilson Lodi, Michel Costa e Nelson Nampo': "Divino Bueno, Edilson Lodi, Michel Costa et Nelson Nampo",
     'A fundação': "La fondation",
-    'Produtores rurais se unem e fundam a empresa para comercializar, transportar e beneficiar seus produtos.':
-      "Des producteurs agricoles s'unissent et fondent l'entreprise pour commercialiser, transporter et conditionner leurs produits.",
+    "Quatro produtores rurais criam a empresa para vender, transportar e beneficiar a própria produção, a começar pela batata.": "Quatre producteurs créent l'entreprise pour vendre, transporter et conditionner leur propre production, à commencer par la pomme de terre.",
     'Estrutura': "Infrastructure",
-    'Imóvel matriz': "Siège social",
-    'Compra da sede em Bueno Brandão (MG), base para o crescimento da operação.':
-      "Achat du siège à Bueno Brandão (MG), base de la croissance de l'activité.",
+    "A sede própria": "Un siège à nous",
+    "Com a compra do imóvel da matriz, em Bueno Brandão (MG), a empresa ganha uma base própria para crescer.": "Avec l'achat du siège à Bueno Brandão (MG), l'entreprise se dote d'une base à elle pour grandir.",
     'Expansão': "Expansion",
     'Presença nacional': "Présence nationale",
-    'Inauguração das filiais de Manaus (AM) e Boa Vista (RR), parceria com a Agro Cerrado em Araxá (MG) e expansão para todos os estados brasileiros.':
-      "Ouverture des filiales de Manaus (AM) et Boa Vista (RR), partenariat avec Agro Cerrado à Araxá (MG) et expansion à tous les États brésiliens.",
+    "Abrem as filiais de Manaus (AM) e Boa Vista (RR), e a parceria com a Agro Cerrado, em Araxá (MG), reforça a operação. O Grupo BB passa a atender todos os estados do Brasil.": "Les filiales de Manaus (AM) et de Boa Vista (RR) ouvrent, et le partenariat avec Agro Cerrado, à Araxá (MG), renforce l'activité. Le Grupo BB dessert désormais tous les États du Brésil.",
     'Empresa parceira': "Entreprise partenaire",
     'Rodovia MG-452, KM 295 · Sítio Querença': "Route MG-452, KM 295 · Sítio Querença",
     'Área rural · Araxá, MG · CEP 38184-899': "Zone rurale · Araxá, MG · Code postal 38184-899",
     'Diversificação': "Diversification",
-    'Da batata a quase toda a carteira': "De la pomme de terre à presque toute la gamme",
-    'De um único produto para frutas, legumes, verduras e cereais — e de capitais e Ceasas para as maiores redes de supermercados.':
-      "D'un seul produit aux fruits, légumes, verdures et céréales — et des capitales et marchés de gros aux plus grandes chaînes de supermarchés.",
+    "Muito além da batata": "Bien plus que la pomme de terre",
+    "Depois da batata vieram frutas, legumes, verduras e cereais. E, além das capitais e das Ceasas, os clientes passaram a incluir as maiores redes de supermercados do país.": "Après la pomme de terre sont venus les fruits, les légumes, les verdures et les céréales. Et, au-delà des capitales et des marchés de gros, la clientèle compte désormais les plus grandes chaînes de supermarchés du pays.",
     'Hoje': "Aujourd'hui",
-    'Rumo ao mercado global': "Cap sur le marché mondial",
-    'Exportações iniciadas pela filial de Boa Vista (RR), atendendo Venezuela e Guiana Francesa.':
-      "Exportations lancées par la filiale de Boa Vista (RR), vers le Venezuela et la Guyane française.",
+    "Rumo ao exterior": "Cap sur l'international",
+    "A partir da filial de Boa Vista (RR), o Grupo BB já exporta para a Venezuela e a Guiana Francesa. O próximo passo é chegar a mais países.": "Depuis sa filiale de Boa Vista (RR), le Grupo BB exporte déjà vers le Venezuela et la Guyane française. La prochaine étape : atteindre d'autres pays.",
 
     // Missão, visão e valores
     'Quem somos': "Qui sommes-nous",
@@ -3698,26 +3694,22 @@
     'Fundadores': "Oprichters",
     'Divino Bueno, Edilson Lodi, Michel Costa e Nelson Nampo': "Divino Bueno, Edilson Lodi, Michel Costa en Nelson Nampo",
     'A fundação': "De oprichting",
-    'Produtores rurais se unem e fundam a empresa para comercializar, transportar e beneficiar seus produtos.':
-      "Boeren slaan de handen ineen en richten het bedrijf op om hun producten te verkopen, te vervoeren en te verwerken.",
+    "Quatro produtores rurais criam a empresa para vender, transportar e beneficiar a própria produção, a começar pela batata.": "Vier boeren richten het bedrijf op om hun eigen oogst te verkopen, te vervoeren en te verwerken, te beginnen met de aardappel.",
     'Estrutura': "Infrastructuur",
-    'Imóvel matriz': "Hoofdkantoor",
-    'Compra da sede em Bueno Brandão (MG), base para o crescimento da operação.': "Aankoop van het hoofdkantoor in Bueno Brandão (MG), de basis voor onze groei.",
+    "A sede própria": "Een eigen hoofdkantoor",
+    "Com a compra do imóvel da matriz, em Bueno Brandão (MG), a empresa ganha uma base própria para crescer.": "Met de aankoop van het pand van het hoofdkantoor in Bueno Brandão (MG) krijgt het bedrijf een eigen basis om te groeien.",
     'Expansão': "Uitbreiding",
     'Presença nacional': "Landelijke aanwezigheid",
-    'Inauguração das filiais de Manaus (AM) e Boa Vista (RR), parceria com a Agro Cerrado em Araxá (MG) e expansão para todos os estados brasileiros.':
-      "Opening van de vestigingen in Manaus (AM) en Boa Vista (RR), een samenwerking met Agro Cerrado in Araxá (MG) en uitbreiding naar alle Braziliaanse staten.",
+    "Abrem as filiais de Manaus (AM) e Boa Vista (RR), e a parceria com a Agro Cerrado, em Araxá (MG), reforça a operação. O Grupo BB passa a atender todos os estados do Brasil.": "De vestigingen in Manaus (AM) en Boa Vista (RR) gaan open en de samenwerking met Agro Cerrado in Araxá (MG) versterkt de activiteiten. Grupo BB levert nu aan alle staten van Brazilië.",
     'Empresa parceira': "Partnerbedrijf",
     'Rodovia MG-452, KM 295 · Sítio Querença': "Snelweg MG-452, km 295 · Sítio Querença",
     'Área rural · Araxá, MG · CEP 38184-899': "Landelijk gebied · Araxá, MG · Postcode 38184-899",
     'Diversificação': "Diversificatie",
-    'Da batata a quase toda a carteira': "Van aardappelen tot een volledig assortiment",
-    'De um único produto para frutas, legumes, verduras e cereais — e de capitais e Ceasas para as maiores redes de supermercados.':
-      "Van één product naar fruit, groenten, bladgroenten en granen — en van hoofdsteden en groothandelsmarkten naar de grootste supermarktketens.",
+    "Muito além da batata": "Veel meer dan aardappelen",
+    "Depois da batata vieram frutas, legumes, verduras e cereais. E, além das capitais e das Ceasas, os clientes passaram a incluir as maiores redes de supermercados do país.": "Na de aardappel kwamen fruit, groenten, bladgroenten en granen. En naast de hoofdsteden en groothandelsmarkten behoren nu ook de grootste supermarktketens van het land tot de klanten.",
     'Hoje': "Vandaag",
-    'Rumo ao mercado global': "Op weg naar de wereldmarkt",
-    'Exportações iniciadas pela filial de Boa Vista (RR), atendendo Venezuela e Guiana Francesa.':
-      "Export gestart vanuit onze vestiging in Boa Vista (RR), met levering aan Venezuela en Frans-Guyana.",
+    "Rumo ao exterior": "Op weg naar het buitenland",
+    "A partir da filial de Boa Vista (RR), o Grupo BB já exporta para a Venezuela e a Guiana Francesa. O próximo passo é chegar a mais países.": "Vanuit de vestiging in Boa Vista (RR) exporteert Grupo BB al naar Venezuela en Frans-Guyana. De volgende stap is meer landen bereiken.",
     'Quem somos': "Wie wij zijn",
     'Missão, visão e valores': "Missie, visie en waarden",
     'Missão': "Missie",
