@@ -267,7 +267,7 @@
     max-width: 18ch; font-weight: 600; font-size: clamp(2.2rem, 1.1rem + 3.7vw, 4.4rem); line-height: 1.05; letter-spacing: -.02em;
     text-shadow: 0 2px 28px rgba(14,15,13,.45);
   }
-  .hero-desc { max-width: 36rem; margin-top: 1.15rem; font-size: clamp(1.1rem, 1.05rem + .3vw, 1.2rem); line-height: 1.5; color: rgba(255,255,255,.92); }
+  .hero-desc { max-width: 36rem; margin-top: 1.15rem; font-size: clamp(1.1rem, 1.05rem + .3vw, 1.2rem); line-height: 1.5; color: rgba(255,255,255,.95); text-shadow: 0 1px 12px rgba(14,15,13,.6); }
   .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .875rem; margin-top: 1.85rem; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 3.1rem; padding: 0 1.75rem;
@@ -1001,6 +1001,10 @@
   #produtos .product-body h4 { font-size: 1.6rem; }
   #produtos .product-pack { font-size: .9rem; padding: 4px 11px; }
   #produtos .product-img { border-bottom: 1px solid var(--line); }
+  /* Lista recolhida: mostra só as primeiras fileiras até clicar em "Ver todos os produtos" */
+  #produtos .product.is-recolhido { display: none; }
+  .product-more:not([hidden]) { display: flex; justify-content: center; margin-top: clamp(24px, 3vw, 36px); }
+  .product-more [hidden] { display: none; }
   /* "Outro produto?" fecha a lista como uma faixa */
   @media (min-width: 961px) {
     #produtos .product.other { grid-column: 1 / -1; }
@@ -1732,7 +1736,7 @@
         </div>
         <p class="sr-only" id="filterStatus" aria-live="polite"></p>
         <p class="product-search-info" id="productSearchInfo" hidden></p>
-        <div class="product-grid">
+        <div class="product-grid" id="productGrid">
           <article class="product">
             <img class="product-img" src="img/produtos/batata-640.jpg" srcset="img/produtos/batata-640.jpg 640w, img/produtos/batata-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Batatas em saco de rede amarela com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
             <div class="product-body"><div><h4>Batata</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1.5 13a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>Sacos de 25 kgs</span></div><button type="button" class="view-btn" data-product="Batata" aria-haspopup="dialog">Ver produto</button></div>
@@ -1849,6 +1853,12 @@
             </div>
           </article>
         </div>
+        <!-- Na lista completa (sem filtro e sem pesquisa) aparecem só as primeiras fileiras; o botão abre o resto -->
+        <div class="product-more" id="productMore" hidden>
+          <button type="button" class="btn btn-outline-dark" id="productMoreBtn" aria-expanded="false" aria-controls="productGrid">
+            <span class="pm-mais">Ver todos os produtos</span><span class="pm-total"></span><span class="pm-menos" hidden>Mostrar menos</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1923,9 +1933,8 @@
         </ul>
       </div>
       <div class="big-numbers reveal">
-        <div><strong data-since="2010">16</strong><span>anos de experiência no agronegócio</span></div>
-        <div><strong>1000+</strong><span>clientes em todo o país</span></div>
-        <div class="wide"><strong>+20 milhões de&nbsp;kgs</strong><span>de produtos produzidos todos os anos.</span></div>
+        <div><strong>3</strong><span>unidades: a matriz em Bueno Brandão (MG) e as filiais de Manaus (AM) e Boa Vista (RR)</span></div>
+        <div><strong>24h</strong><span>de atendimento por WhatsApp e celular</span></div>
         <div class="wide"><strong>Todo o Brasil</strong><span>Presença nas principais capitais e polos, com exportação para Venezuela e Guiana Francesa.</span></div>
       </div>
     </div>
@@ -2340,6 +2349,8 @@
     'Produto anterior': ['Previous product', 'Producto anterior'],
     'Próximo produto': ['Next product', 'Producto siguiente'],
     'Ver produto': ["View product", "Ver producto"],
+    'Ver todos os produtos': ['See all products', 'Ver todos los productos'],
+    'Mostrar menos': ['Show less', 'Mostrar menos'],
     'Ver carrinho': ["View cart", "Ver carrito"],
     'Foto': ["Photo", "Foto"],
     'Bandejas de abobrinha italiana': ["Trays of zucchini", "Bandejas de calabacín"],
@@ -2505,8 +2516,6 @@
     'dos estados atendidos': ['of Brazilian states served', 'de los estados atendidos'],
     '+20 mi': ['20M+', '+20 M'],
     'de kgs produzidos por ano': ['kg produced every year', 'de kg producidos al año'],
-    '+20 milhões de kgs': ['20+ million' + '\u00a0' + 'kg', '+20 millones de' + '\u00a0' + 'kg'],
-    'de produtos produzidos todos os anos.': ['of products grown every year.', 'de productos producidos cada año.'],
 
     // História
     'Nossa história': ['Our story', 'Nuestra historia'],
@@ -2747,8 +2756,10 @@
     'As principais redes de atacado e varejo do Brasil.': ['Brazil\'s leading wholesale and retail chains.', 'Las principales cadenas mayoristas y minoristas de Brasil.'],
     'Indústrias': ['Industry', 'Industrias'],
     'Grandes indústrias de processamento de alimentos.': ['Large food processing companies.', 'Grandes industrias de procesamiento de alimentos.'],
-    'anos de experiência no agronegócio': ['years of experience in agribusiness', 'años de experiencia en el agronegocio'],
-    'clientes em todo o país': ['clients nationwide', 'clientes en todo el país'],
+    'unidades: a matriz em Bueno Brandão (MG) e as filiais de Manaus (AM) e Boa Vista (RR)':
+      ['locations: headquarters in Bueno Brandão (MG) and branches in Manaus (AM) and Boa Vista (RR)',
+       'unidades: la sede en Bueno Brandão (MG) y las sucursales de Manaus (AM) y Boa Vista (RR)'],
+    'de atendimento por WhatsApp e celular': ['customer service by WhatsApp and phone', 'de atención por WhatsApp y celular'],
     'Todo o Brasil': ['All of Brazil', 'Todo Brasil'],
     'Presença nas principais capitais e polos, com exportação para Venezuela e Guiana Francesa.':
       ['Present in the main state capitals and hubs, with exports to Venezuela and French Guiana.',
@@ -2898,6 +2909,8 @@
     'Produto anterior': "Produit précédent",
     'Próximo produto': "Produit suivant",
     'Ver produto': "Voir le produit",
+    'Ver todos os produtos': "Voir tous les produits",
+    'Mostrar menos': "Afficher moins",
     'Ver carrinho': "Voir le panier",
     'Foto': "Photo",
     'Bandejas de abobrinha italiana': "Barquettes de courgettes",
@@ -3062,8 +3075,6 @@
     'dos estados atendidos': "des États brésiliens desservis",
     '+20 mi': "+20 M",
     'de kgs produzidos por ano': "de kg produits par an",
-    '+20 milhões de kgs': "+20 millions de kg",
-    'de produtos produzidos todos os anos.': "de produits récoltés chaque année.",
 
     // História
     'Nossa história': "Notre histoire",
@@ -3299,8 +3310,8 @@
     'As principais redes de atacado e varejo do Brasil.': "Les principales chaînes de gros et de détail du Brésil.",
     'Indústrias': "Industries",
     'Grandes indústrias de processamento de alimentos.': "Grandes industries de transformation alimentaire.",
-    'anos de experiência no agronegócio': "ans d'expérience dans l'agro-industrie",
-    'clientes em todo o país': "clients dans tout le pays",
+    'unidades: a matriz em Bueno Brandão (MG) e as filiais de Manaus (AM) e Boa Vista (RR)': "sites : le siège à Bueno Brandão (MG) et les filiales de Manaus (AM) et Boa Vista (RR)",
+    'de atendimento por WhatsApp e celular': "de service client par WhatsApp et téléphone",
     'Todo o Brasil': "Tout le Brésil",
     'Presença nas principais capitais e polos, com exportação para Venezuela e Guiana Francesa.':
       "Présents dans les principales capitales et pôles, avec des exportations vers le Venezuela et la Guyane française.",
@@ -3431,6 +3442,8 @@
     'Produto anterior': "Vorig product",
     'Próximo produto': "Volgend product",
     'Ver produto': "Bekijk product",
+    'Ver todos os produtos': "Alle producten bekijken",
+    'Mostrar menos': "Minder tonen",
     'Ver carrinho': "Bekijk winkelwagen",
     'Foto': "Foto",
     'Bandejas de abobrinha italiana': "Schalen met courgettes",
@@ -3592,8 +3605,6 @@
     'dos estados atendidos': "van de staten bediend",
     '+20 mi': "20+ mln",
     'de kgs produzidos por ano': "kg geproduceerd per jaar",
-    '+20 milhões de kgs': "20+ miljoen kg",
-    'de produtos produzidos todos os anos.': "aan producten, elk jaar geteeld.",
     'Nossa história': "Ons verhaal",
     'Fundadores': "Oprichters",
     'Divino Bueno, Edilson Lodi, Michel Costa e Nelson Nampo': "Divino Bueno, Edilson Lodi, Michel Costa en Nelson Nampo",
@@ -3804,8 +3815,8 @@
     'As principais redes de atacado e varejo do Brasil.': "De belangrijkste groothandels- en retailketens van Brazilië.",
     'Indústrias': "Industrie",
     'Grandes indústrias de processamento de alimentos.': "Grote voedselverwerkende bedrijven.",
-    'anos de experiência no agronegócio': "jaar ervaring in de agribusiness",
-    'clientes em todo o país': "klanten in het hele land",
+    'unidades: a matriz em Bueno Brandão (MG) e as filiais de Manaus (AM) e Boa Vista (RR)': "vestigingen: het hoofdkantoor in Bueno Brandão (MG) en de filialen in Manaus (AM) en Boa Vista (RR)",
+    'de atendimento por WhatsApp e celular': "klantenservice via WhatsApp en telefoon",
     'Todo o Brasil': "Heel Brazilië",
     'Presença nas principais capitais e polos, com exportação para Venezuela e Guiana Francesa.':
       "Aanwezig in de belangrijkste hoofdsteden en centra, met export naar Venezuela en Frans-Guyana.",
@@ -4407,6 +4418,37 @@
   const searchClear = document.getElementById('productSearchClear');
   const searchInfo = document.getElementById('productSearchInfo');
   let currentFilter = 'todos';
+  // "Ver todos os produtos": sem filtro e sem pesquisa, a lista começa com 3 fileiras
+  // (9 produtos no computador, 5 + "Outro produto?" no celular). Os recolhidos continuam
+  // na navegação da janela do produto, porque não usam o atributo hidden.
+  const productMore = document.getElementById('productMore');
+  const productMoreBtn = document.getElementById('productMoreBtn');
+  const telaLarga = window.matchMedia('(min-width: 961px)');
+  let listaAberta = false;
+  function recolherLista() {
+    const listaCompleta = currentFilter === 'todos' && !searchInput.value.trim();
+    const limite = telaLarga.matches ? 9 : 5;
+    const visiveis = productCards.filter(c => c.dataset.cat !== 'sempre' && !c.hidden);
+    visiveis.forEach((c, i) => c.classList.toggle('is-recolhido', listaCompleta && !listaAberta && i >= limite));
+    productMore.hidden = !listaCompleta || visiveis.length <= limite;
+    productMoreBtn.setAttribute('aria-expanded', String(listaAberta));
+    productMoreBtn.querySelector('.pm-mais').hidden = productMoreBtn.querySelector('.pm-total').hidden = listaAberta;
+    productMoreBtn.querySelector('.pm-menos').hidden = !listaAberta;
+    productMoreBtn.querySelector('.pm-total').textContent = '(' + visiveis.length + ')';
+  }
+  productMoreBtn.addEventListener('click', () => {
+    const primeiroNovo = productCards.find(c => c.classList.contains('is-recolhido'));
+    listaAberta = !listaAberta;
+    recolherLista();
+    if (listaAberta && primeiroNovo) {
+      // leva o foco para o primeiro produto que apareceu, sem pular a tela
+      primeiroNovo.querySelector('.view-btn').focus({ preventScroll: true });
+    } else if (!listaAberta) {
+      const topo = document.getElementById('productGrid').getBoundingClientRect().top;
+      if (topo < 0) document.getElementById('productGrid').scrollIntoView({ block: 'start' });
+    }
+  });
+  telaLarga.addEventListener('change', recolherLista);
   function applyFilter(f) {
     if (f) currentFilter = f;
     const lang = window.currentLang || 'pt';
@@ -4434,8 +4476,10 @@
       }
     }
     document.getElementById('filterStatus').textContent = shown + ' ' + tr(shown === 1 ? 'produto' : 'produtos', lang);
+    recolherLista();
   }
   filterBtns.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+  recolherLista();
   searchInput.addEventListener('input', () => applyFilter());
   searchInput.addEventListener('keydown', e => { if (e.key === 'Escape' && searchInput.value) { e.preventDefault(); searchInput.value = ''; applyFilter(); } });
   searchClear.addEventListener('click', () => { searchInput.value = ''; applyFilter(); searchInput.focus(); });
