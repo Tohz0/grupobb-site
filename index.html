@@ -1145,34 +1145,36 @@
   .trust-clientes span { color: var(--muted); }
   @media (min-width: 768px) { .trust-linha { grid-template-columns: 8rem minmax(0, 1fr); align-items: baseline; } }
 
-  /* Destaque: geladeira Hortifrut Especiais */
+  /* Hortifrut Especiais: texto e diferenciais à esquerda; as duas fotos lado a lado à direita, com a mesma altura,
+     para a seção caber numa tela */
   .showcase {
-    margin-top: 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center;
+    margin-top: clamp(56px, 7vw, 88px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center;
   }
-  .showcase-main { position: relative; margin: 0; }
-  .showcase-main img {
-    display: block; width: 100%; height: auto; max-height: 720px; object-fit: cover;
+  .showcase-text h3 { font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1.12; margin-bottom: 14px; max-width: 18ch; }
+  .showcase-text > p { color: var(--text-soft); font-size: 1.05rem; margin-bottom: 22px; max-width: 34rem; }
+  .showcase-list { list-style: none; display: grid; gap: 0; max-width: 34rem; }
+  .showcase-list li { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+  .showcase-list li:last-child { border-bottom: 1px solid var(--line); }
+  .showcase-list svg {
+    flex-shrink: 0; width: 22px; height: 22px; fill: none; stroke: var(--gold-light);
+    stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
   }
-  .showcase-badge { position: absolute; left: 0; bottom: 0; padding: 9px 18px; background: var(--gold); color: #0b0b0a; font-weight: 600; }
-  .showcase-text h3 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); margin-bottom: 14px; }
-  .showcase-text > p { color: var(--text-soft); font-size: 1.05rem; margin-bottom: 18px; }
-  .showcase-list { list-style: none; display: grid; gap: 10px; margin-bottom: 26px; }
-  .showcase-list li { display: flex; gap: 12px; align-items: flex-start; }
-  .showcase-list li::before {
-    content: "✓"; flex-shrink: 0; color: var(--gold-dark); font-weight: 700;
+  .showcase-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .showcase-fotos figure { margin: 0; display: grid; gap: 10px; }
+  .showcase-fotos img {
+    display: block; width: 100%; height: clamp(320px, 62vh, 520px); object-fit: cover; border-radius: var(--radius);
   }
-  .showcase-side { margin: 0; display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;
-    padding: 18px 0 0; border-top: 1px solid var(--line); }
-  .showcase-side img { width: 130px; height: 130px; object-fit: cover; border-radius: var(--radius); display: block; }
-  .showcase-side figcaption { color: var(--muted); font-size: .92rem; }
+  .showcase-fotos figure:last-child img { object-position: 50% 60%; }
+  .showcase-fotos figcaption { font-size: .875rem; line-height: 1.4; color: var(--muted); }
   .trust .showcase-text h3 { color: inherit; }
   @media (max-width: 860px) {
-    .showcase { grid-template-columns: 1fr; gap: 40px; }
-    .showcase-main { max-width: 460px; margin: 0 auto; }
+    .showcase { grid-template-columns: 1fr; gap: 32px; }
+    .showcase-fotos img { height: clamp(240px, 70vw, 420px); }
   }
-  @media (max-width: 560px) {
-    .showcase-side { grid-template-columns: 96px 1fr; }
-    .showcase-side img { width: 96px; height: 96px; }
+  @media (max-width: 480px) {
+    .showcase-fotos { gap: 10px; }
+    .showcase-fotos figcaption { font-size: .8rem; }
   }
 
   /* Vídeos em destaque */
@@ -2122,21 +2124,24 @@
     </div>
 
     <!-- Destaque: geladeira Hortifrut Especiais nos supermercados -->
+    <!-- Texto e os três diferenciais de um lado; do outro, as duas fotos do supermercado lado a lado, da mesma altura -->
     <div class="container showcase reveal">
-      <figure class="showcase-main">
-        <img src="img/geladeira-hortifrut.jpg" alt="Geladeira Hortifrut Especiais com a marca Grupo B.B. em um supermercado, cheia de produtos embalados e etiquetados" loading="lazy" width="925" height="1300">
-        <span class="showcase-badge">Hortifrut Especiais</span>
-      </figure>
       <div class="showcase-text">
         <span class="eyebrow">Hortifrut Especiais</span>
         <h3>Nossa marca na gôndola do supermercado</h3>
         <p>Expositores refrigerados com a marca Grupo B.B. levam ao consumidor produtos selecionados, embalados e etiquetados — com a mesma qualidade que sai do campo.</p>
         <ul class="showcase-list">
-          <li>Produtos embalados e etiquetados, com código de barras</li>
-          <li>Mantidos refrigerados até a hora da compra</li>
-          <li>Prontos para levar: bandejas e pacotes de 200 g a 1 kg</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5v14M7.5 5v14M10 5v14M14 5v14M16.5 5v14M20 5v14"/></svg>Produtos embalados e etiquetados, com código de barras</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></svg>Mantidos refrigerados até a hora da compra</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Prontos para levar: bandejas e pacotes de 200 g a 1 kg</li>
         </ul>
-        <figure class="showcase-side">
+      </div>
+      <div class="showcase-fotos">
+        <figure>
+          <img src="img/geladeira-hortifrut.jpg" alt="Geladeira Hortifrut Especiais com a marca Grupo B.B. em um supermercado, cheia de produtos embalados e etiquetados" loading="lazy" width="925" height="1300">
+          <figcaption>Expositor refrigerado com a marca Grupo B.B.</figcaption>
+        </figure>
+        <figure>
           <img src="img/banca-laranjas-limoes.webp" alt="Banca de laranjas e limões em supermercado" loading="lazy" width="896" height="1195">
           <figcaption>Laranjas e limões frescos nas bancas dos supermercados</figcaption>
         </figure>
@@ -2533,6 +2538,7 @@
     'Produto anterior': ['Previous product', 'Producto anterior'],
     'Próximo produto': ['Next product', 'Producto siguiente'],
     'Ver produto': ["View product", "Ver producto"],
+    "Expositor refrigerado com a marca Grupo B.B.": ["Refrigerated display with the Grupo B.B. brand", "Expositor refrigerado con la marca Grupo B.B."],
     "Todas as qualidades": ["All grades", "Todas las calidades"],
     "Adicionar": ["Add", "Añadir"],
     "Atacado": ["Wholesale", "Mayorista"],
@@ -3115,6 +3121,7 @@
     'Produto anterior': "Produit précédent",
     'Próximo produto': "Produit suivant",
     'Ver produto': "Voir le produit",
+    "Expositor refrigerado com a marca Grupo B.B.": "Vitrine réfrigérée à la marque Grupo B.B.",
     "Todas as qualidades": "Toutes les qualités",
     "Adicionar": "Ajouter",
     "Atacado": "Gros",
@@ -3678,6 +3685,7 @@
     'Produto anterior': "Vorig product",
     'Próximo produto': "Volgend product",
     'Ver produto': "Bekijk product",
+    "Expositor refrigerado com a marca Grupo B.B.": "Koelvitrine met het merk Grupo B.B.",
     "Todas as qualidades": "Alle kwaliteiten",
     "Adicionar": "Toevoegen",
     "Atacado": "Groothandel",
