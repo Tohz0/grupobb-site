@@ -427,14 +427,10 @@
   .mvv-item:last-child { padding-bottom: 0; }
   .mvv-item h3 { font: 600 .9375rem/1.7 var(--fonte-texto); color: var(--gold-light); }
   .mvv-item p { color: var(--text-soft); }
-  /* Missão: citação em itálico, peso normal, com as aspas douradas grandes */
+  /* Missão: na serifa dos títulos, peso normal, com o fio dourado vertical das etapas de "O que fazemos" */
   .mvv-missao p {
-    position: relative; padding-left: 1.6em; text-wrap: pretty;
-    font: italic 400 clamp(1.2rem, 1rem + .6vw, 1.5rem)/1.45 var(--fonte-titulo); color: var(--ink);
-  }
-  .mvv-missao p::before {
-    content: "\201C"; position: absolute; left: 0; top: -.18em;
-    font: normal 500 2.6em/1 var(--fonte-titulo); color: var(--gold);
+    padding-left: 18px; border-left: 2px solid var(--gold); text-wrap: pretty;
+    font: 400 clamp(1.2rem, 1rem + .6vw, 1.5rem)/1.45 var(--fonte-titulo); color: var(--ink);
   }
   /* Valores: quatro cartões com ícone dourado, nome e uma linha */
   .values { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
