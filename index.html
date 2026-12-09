@@ -1172,28 +1172,53 @@
   .gallery-more-wrap[hidden] { display: none; }
   .btn-outline-dark { border-color: var(--ink); color: var(--ink); background: none; cursor: pointer; }
   .btn-outline-dark:hover { background: var(--ink); color: var(--bg); }
+  /* Visualizador de fotos e vídeos (o mesmo desenho do outro site) */
   .lightbox {
-    position: fixed; inset: 0; z-index: 120; background: rgba(8,8,7,.94);
-    display: flex; align-items: center; justify-content: center; padding: 56px 64px;
+    position: fixed; inset: 0; z-index: 120; background: #1b1d1a; color: #fff;
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+    animation: lb-aparecer .32s ease both;
   }
   .lightbox[hidden] { display: none; }
-  .lb-figure { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .lb-media img, .lb-media video { display: block; max-width: min(1100px, 100%); max-height: calc(100vh - 150px); border-radius: var(--radius); background: #000; }
-  .lb-figure figcaption { color: #eee; font-size: .95rem; text-align: center; }
+  .lb-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 1rem var(--gutter); }
+  .lb-contador { margin: 0; font-size: .9375rem; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.85); }
   .lb-close, .lb-nav {
-    position: absolute; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer;
-    width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; transition: background .2s;
+    display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem;
+    border: 1.5px solid rgba(255,255,255,.7); border-radius: var(--radius); background: none; color: #fff; cursor: pointer;
+    transition: background-color .15s ease;
   }
-  .lb-close:hover, .lb-nav:hover { background: rgba(255,255,255,.25); }
-  .lb-close { top: 14px; right: 14px; }
-  .lb-prev { left: 12px; top: 50%; margin-top: -24px; }
-  .lb-next { right: 12px; top: 50%; margin-top: -24px; }
+  .lb-close { padding: 0 1rem; font: 600 .9375rem var(--fonte-texto); }
+  .lb-nav { padding: 0; }
+  @media (hover: hover) { .lb-close:hover, .lb-nav:hover { background: rgba(255,255,255,.14); } }
+  .lb-close:focus-visible, .lb-nav:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  /* Computador: seta, foto, seta. Celular: a foto em cima e as setas embaixo, uma em cada canto. */
+  .lb-palco {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: "figura figura" "anterior proxima"; gap: 1rem; min-height: 0; padding: 0 var(--gutter) 1.25rem;
+  }
+  .lb-prev { grid-area: anterior; justify-self: start; }
+  .lb-next { grid-area: proxima; justify-self: end; }
+  .lb-figure {
+    grid-area: figura; margin: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem;
+  }
+  .lb-figure.entrada { animation: lb-aparecer .32s ease both; }
+  .lb-media img, .lb-media video {
+    display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 12rem); object-fit: contain; background: #000;
+  }
+  .lb-media img { background: none; }
+  .lb-figure figcaption { max-width: 60ch; color: rgba(255,255,255,.75); font-size: .9375rem; text-align: center; }
+  .lb-figure figcaption:empty { display: none; }
+  @media (min-width: 768px) {
+    .lb-palco {
+      grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr);
+      grid-template-areas: "anterior figura proxima"; align-items: center; padding-bottom: 2rem;
+    }
+    .lb-media img, .lb-media video { max-height: calc(100dvh - 9.5rem); }
+  }
+  @keyframes lb-aparecer { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .lightbox, .lb-figure.entrada { animation: none; } }
   @media (max-width: 560px) {
     .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .gallery-filters { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
-    .lightbox { padding: 60px 8px 80px; }
-    .lb-nav { top: auto; bottom: 14px; margin-top: 0; }
-    .lb-prev { left: calc(50% - 60px); } .lb-next { right: calc(50% - 60px); }
   }
 
   /* Como comprar */
@@ -1996,20 +2021,25 @@
   </section>
 
   <!-- Visualizador da galeria -->
+  <!-- Mesmo desenho do visualizador do outro site: topo com o contador e "Fechar"; setas com borda dos lados
+       (no celular, embaixo); a foto ocupa a tela, sem moldura, e cada troca dissolve -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galeria" hidden>
-    <button type="button" class="lb-close" id="lbClose" aria-label="Fechar">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-    </button>
-    <figure class="lb-figure">
-      <div class="lb-media" id="lbMedia"></div>
-      <figcaption id="lbCaption"></figcaption>
-    </figure>
-    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Próximo">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
+    <div class="lb-topo">
+      <p class="lb-contador" id="lbCount" aria-live="polite"></p>
+      <button type="button" class="lb-close" id="lbClose">Fechar</button>
+    </div>
+    <div class="lb-palco">
+      <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4l-7 7 7 7"/></svg>
+      </button>
+      <figure class="lb-figure">
+        <div class="lb-media" id="lbMedia"></div>
+        <figcaption id="lbCaption"></figcaption>
+      </figure>
+      <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Próximo">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4l7 7-7 7"/></svg>
+      </button>
+    </div>
   </div>
 
   <!-- COMO COMPRAR -->
@@ -4854,7 +4884,12 @@
     gMore.parentElement.hidden = vis.length <= gShown;
     gMore.textContent = tr('Ver mais', lang) + ' (' + (vis.length - gShown) + ')';
   }
-  const lb = { box: document.getElementById('lightbox'), media: document.getElementById('lbMedia'), cap: document.getElementById('lbCaption') };
+  const lb = { box: document.getElementById('lightbox'), media: document.getElementById('lbMedia'), cap: document.getElementById('lbCaption'), count: document.getElementById('lbCount') };
+  // Contador no topo ("3 / 12") e legenda embaixo da foto, no idioma escolhido
+  function lbTextos() {
+    lb.cap.textContent = tr(lbList[lbIndex].cap, window.currentLang || 'pt');
+    lb.count.textContent = (lbIndex + 1) + ' / ' + lbList.length;
+  }
   function showLightboxItem() {
     const g = lbList[lbIndex];
     const lang = window.currentLang || 'pt';
@@ -4870,7 +4905,10 @@
       el.src = g.src; el.alt = tr(g.cap, lang);
     }
     lb.media.appendChild(el);
-    lb.cap.textContent = tr(g.cap, lang) + '  ·  ' + (lbIndex + 1) + ' / ' + lbList.length;
+    lbTextos();
+    // cada troca dissolve, como no outro site
+    const fig = lb.media.parentElement;
+    fig.classList.remove('entrada'); void fig.offsetWidth; fig.classList.add('entrada');
   }
   function openLightbox(i) {
     const list = galleryVisible();
@@ -4919,7 +4957,7 @@
     openLightboxWith(FEATURED.concat(GALLERY.filter(g => g.t === 'video')), Number(b.dataset.fv));
   }));
   applyGallery();
-  document.addEventListener('langchange', () => { applyGallery(); if (!lb.box.hidden) lb.cap.textContent = tr(lbList[lbIndex].cap, window.currentLang || 'pt') + '  ·  ' + (lbIndex + 1) + ' / ' + lbList.length; });
+  document.addEventListener('langchange', () => { applyGallery(); if (!lb.box.hidden) lbTextos(); });
 
   // ===== Monte sua cotação =====
   // A embalagem de cada produto vem da etiqueta do card (ex.: "Sacos de 25 kgs" → 25 kg por unidade).
