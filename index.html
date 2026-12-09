@@ -822,6 +822,77 @@
   }
   @media (max-width: 560px) { .product-pack { font-size: .7rem; padding: 3px 7px; gap: 4px; } }
   .product:not(.other) .product-body { justify-content: flex-start; }
+  /* Selos de modalidade (Atacado / Varejo) e as duas ações do card */
+  .product-modos { display: flex; flex-wrap: wrap; gap: 6px; }
+  .product-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+  .card-add {
+    position: relative; z-index: 1; /* fica acima da área de clique de "Ver produto", que cobre o card */
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 12px;
+    border: 0; border-radius: var(--radius); background: var(--gold); color: #0b0b0a; font: 600 .95rem/1.2 var(--fonte-texto); cursor: pointer;
+  }
+  .card-add:hover { background: var(--gold-hover); }
+  .card-add svg { flex-shrink: 0; }
+  .card-add:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  #produtos .view-btn { min-height: 46px; margin-top: 0; padding: 8px 12px; background: none; border: 1.5px solid var(--ink); color: var(--ink); font-size: .95rem; }
+  #produtos .product:hover .view-btn { background: var(--paper); }
+  @media (max-width: 560px) { .product-acoes { grid-template-columns: 1fr; gap: 8px; } .card-add { font-size: .9rem; } }
+
+  /* Janela "Adicionar ao carrinho" */
+  .add-dlg {
+    width: min(520px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 12px;
+    background: #fff; color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.35); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .add-dlg[open] { animation: pj-entra .22s var(--ease); }
+  .add-dlg::backdrop { background: rgba(8,8,7,.6); }
+  .add-dlg form { display: grid; gap: 18px; padding: 22px 24px 24px; }
+  .add-topo { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+  .add-topo img { width: 64px; height: 64px; object-fit: cover; border-radius: var(--radius); }
+  .add-cat { font-size: .85rem; font-weight: 600; color: var(--gold-dark); }
+  .add-topo h3 { font: 500 1.5rem/1.15 var(--fonte-titulo); }
+  .add-fechar { align-self: start; width: 40px; height: 40px; display: grid; place-items: center; border: 1.5px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; }
+  .add-fechar:hover { border-color: var(--ink); }
+  .add-modos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; border: 0; }
+  .add-modos legend { margin-bottom: 8px; padding: 0; font-weight: 600; font-size: .9375rem; }
+  .add-modos.so-um { grid-template-columns: 1fr; }
+  .add-modo { position: relative; display: block; cursor: pointer; }
+  .add-modo[hidden] { display: none; }
+  .add-modo input { position: absolute; opacity: 0; pointer-events: none; }
+  .add-modo > span { display: grid; gap: 4px; height: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 8px; transition: border-color .15s, background-color .15s; }
+  .add-modo b { font: 500 1.1rem/1.2 var(--fonte-titulo); }
+  .add-modo small { font-size: .82rem; line-height: 1.4; color: var(--muted); }
+  .add-modo:hover > span { border-color: var(--muted); }
+  .add-modo input:checked + span { border-color: var(--gold); background: var(--paper); box-shadow: inset 0 0 0 1px var(--gold); }
+  .add-modo input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .add-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .add-campos:has(> [hidden]) { grid-template-columns: 1fr; }
+  .add-campo { display: grid; gap: 6px; font-weight: 600; font-size: .9375rem; }
+  .add-campo[hidden] { display: none; }
+  .add-campo select {
+    width: 100%; min-height: 46px; padding: 8px 36px 8px 12px; border: 1.5px solid var(--line); border-radius: var(--radius);
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231b1d1a' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center;
+    color: var(--ink); font: 400 1rem var(--fonte-texto); appearance: none; cursor: pointer;
+  }
+  .add-campo select:focus { border-color: var(--gold); outline: none; }
+  /* uma opção só: aparece como texto fixo, sem a seta */
+  .add-campo select:disabled { background: var(--paper); opacity: 1; cursor: default; padding-right: 12px; }
+  .add-qtd { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .add-qtd .qty { background: #fff; }
+  .add-qtd .qty button { width: 44px; height: 44px; font-size: 1.3rem; }
+  .add-qtd .qty input { width: 80px; font-size: 1.1rem; }
+  .add-un { font-weight: 400; color: var(--text-soft); }
+  .add-nota { padding: 10px 12px; border-left: 2px solid var(--gold); background: var(--paper); font-size: .85rem; line-height: 1.45; color: var(--text-soft); }
+  .add-acoes { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+  .add-acoes button { min-height: 50px; padding: 10px 14px; border-radius: var(--radius); font: 600 1rem var(--fonte-texto); cursor: pointer; }
+  .add-cancelar { background: #fff; border: 1.5px solid var(--line); color: var(--ink); }
+  .add-cancelar:hover { border-color: var(--ink); }
+  .add-ok { background: var(--gold); border: 0; color: #0b0b0a; }
+  .add-ok:hover { background: var(--gold-hover); }
+  .add-dlg button:focus-visible, .add-dlg select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  @media (max-width: 560px) {
+    .add-dlg { width: 100%; max-width: none; margin: auto 0 0; border-radius: 14px 14px 0 0; max-height: 92dvh; }
+    .add-dlg form { padding: 18px var(--gutter) 20px; gap: 16px; }
+    .add-modos, .add-campos { grid-template-columns: 1fr; }
+  }
 
   /* ===== Monte sua cotação (lista com vários produtos) ===== */
   /* Cartão: "Ver produto" abre a janela; a área de clique do botão cobre o cartão inteiro */
@@ -870,6 +941,7 @@
   .quote-panel-head h2 { font-size: 1.35rem; }
   .quote-panel-body { flex: 1; overflow-y: auto; padding: 18px 22px; }
   .quote-empty { color: var(--muted); font-size: .95rem; }
+  .quote-aviso { margin-bottom: 14px; padding: 10px 12px; border-left: 2px solid var(--gold); background: rgba(169,136,58,.1); font-size: .85rem; line-height: 1.45; color: var(--text-soft); }
   .quote-items { list-style: none; display: grid; gap: 10px; }
   .quote-items li {
     display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center;
@@ -881,40 +953,10 @@
   .qty button { width: 32px; height: 32px; border: 0; background: none; color: var(--ink); font-size: 1.1rem; cursor: pointer; border-radius: 50%; }
   .qty button:hover { color: var(--gold-dark); }
   .qty input {
-    width: 52px; border: 0; background: none; color: var(--ink); text-align: center; font: 600 .95rem var(--fonte-texto);
+    width: 64px; border: 0; background: none; color: var(--ink); text-align: center; font: 600 .95rem var(--fonte-texto);
     -moz-appearance: textfield;
   }
   .qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  /* Escolha de faixa: "Menos de 100" (quantidade exata) ou "100 ou mais" */
-  .qty-big { display: none; padding: 7px 12px; border: 0; border-radius: var(--radius); background: var(--gold); color: #0b0b0a; font: 700 .9rem var(--fonte-texto); white-space: nowrap; cursor: pointer; }
-  .qty-big:hover { background: var(--gold-hover); }
-  .quote-items li.is-big .qty { display: none; }
-  .quote-items li.is-big .qty-big { display: inline-block; }
-  .qty-mode { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: var(--radius); background: var(--card); border: 1.5px solid var(--line); }
-  .qty-mode button {
-    border: 0; border-radius: var(--radius); padding: 7px 4px; background: none; cursor: pointer; line-height: 1.15;
-    color: var(--muted); font: 600 .8rem var(--fonte-texto); transition: background .2s, color .2s;
-  }
-  .qty-mode button[aria-pressed="true"] { background: var(--gold); color: #0b0b0a; }
-  .qty-dialog { position: fixed; inset: 0; z-index: 130; background: rgba(0,0,0,.5); display: grid; place-items: center; padding: 16px; }
-  .qty-dialog[hidden] { display: none; }
-  .qty-dialog-card {
-    width: min(380px, 100%); background: var(--card); color: var(--ink); border-radius: var(--radius); padding: 22px;
-    border-top: 5px solid var(--gold); box-shadow: 0 24px 60px rgba(0,0,0,.35); display: grid; gap: 10px;
-  }
-  .qty-dialog-card h3 { font-size: 1.3rem; }
-  .qty-dialog-card p { color: var(--text-soft); font-size: .92rem; }
-  .qty-dialog-card input {
-    padding: 12px 14px; border-radius: var(--radius); border: 2px solid var(--line); background: var(--paper); color: var(--ink);
-    font: 700 1.3rem var(--fonte-texto); text-align: center;
-  }
-  .qty-dialog-card input:focus { border-color: var(--gold); outline: none; }
-  .qty-error { color: #ff8a80 !important; font-weight: 600; min-height: 1.2em; font-size: .85rem !important; }
-  .qty-dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .qty-dialog-actions button { padding: 12px; border-radius: var(--radius); font: 700 .95rem var(--fonte-texto); cursor: pointer; }
-  .qty-cancel { background: none; border: 1.5px solid var(--line); color: var(--ink); }
-  .qty-ok { background: var(--gold); border: 0; color: #0b0b0a; }
-  .qty-ok:hover { background: var(--gold-hover); }
   .quote-remove { grid-column: 1 / -1; justify-self: start; background: none; border: 0; padding: 0; color: var(--muted); font-size: .8rem; text-decoration: underline; cursor: pointer; }
   .quote-remove:hover { color: #ff8a80; }
   .quote-fields { display: grid; gap: 10px; margin-top: 18px; }
@@ -976,8 +1018,16 @@
   .pj-cat { padding-right: 52px; font-size: .95rem; font-weight: 600; color: var(--gold-dark); }
   .pj-info h3 { margin: 2px 0 6px; padding-right: 52px; font: 500 clamp(1.8rem, 1.5rem + 1vw, 2.4rem)/1.15 var(--fonte-titulo); outline: none; }
   .pj .product-pack { font-size: .95rem; padding: 5px 12px; }
-  .pj-nutri { margin-top: 26px; }
-  .pj-nutri h4 { font: 600 1.05rem/1.3 var(--fonte-texto); }
+  .pj-nutri { margin-top: 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .pj-nutri summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0;
+    font: 600 1rem/1.3 var(--fonte-texto); cursor: pointer; list-style: none;
+  }
+  .pj-nutri summary::-webkit-details-marker { display: none; }
+  .pj-nutri summary::after { content: "+"; font: 400 1.4rem/1 var(--fonte-texto); color: var(--gold-dark); transition: transform .2s; }
+  .pj-nutri[open] summary::after { transform: rotate(45deg); }
+  .pj-nutri summary:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
+  .pj-nutri[open] { padding-bottom: 14px; }
   .pj-nutri table { width: 100%; border-collapse: collapse; }
   .pj-nutri caption { text-align: left; font-size: .88rem; color: var(--muted); padding-bottom: 8px; }
   .pj-nutri th, .pj-nutri td { padding: 8px 0; border-top: 1px solid var(--line); font-weight: 400; text-align: left; }
@@ -1840,67 +1890,67 @@
         <div class="product-grid" id="productGrid">
           <article class="product">
             <img class="product-img" src="img/produtos/batata-640.jpg" srcset="img/produtos/batata-640.jpg 640w, img/produtos/batata-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Batatas em saco de rede amarela com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Batata</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1.5 13a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>Sacos de 25 kgs</span></div><button type="button" class="view-btn" data-product="Batata" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Batata</h4></div><button type="button" class="view-btn" data-product="Batata" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/morango-640.jpg" srcset="img/produtos/morango-640.jpg 640w, img/produtos/morango-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Caixas com bandejas de morangos embalados" width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Morango</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Pacotes de 1 kg</span></div><button type="button" class="view-btn" data-product="Morango" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Morango</h4></div><button type="button" class="view-btn" data-product="Morango" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/abacate-640.jpg" srcset="img/produtos/abacate-640.jpg 640w, img/produtos/abacate-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Abacates em saco de rede com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Abacate</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Caixas de 18 kgs</span></div><button type="button" class="view-btn" data-product="Abacate" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Abacate</h4></div><button type="button" class="view-btn" data-product="Abacate" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/cebola-640.jpg" srcset="img/produtos/cebola-640.jpg 640w, img/produtos/cebola-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Cebolas em saco de rede vermelha com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Cebola</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1.5 13a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>Sacos de 20 kgs</span></div><button type="button" class="view-btn" data-product="Cebola" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Cebola</h4></div><button type="button" class="view-btn" data-product="Cebola" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/batata-doce.jpg" alt="Batatas-doces recém-colhidas" loading="lazy">
-            <div class="product-body"><div><h4>Batata-doce</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1.5 13a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>Sacos de 20 kgs</span></div><button type="button" class="view-btn" data-product="Batata-doce" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Batata-doce</h4></div><button type="button" class="view-btn" data-product="Batata-doce" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/laranja-640.jpg" srcset="img/produtos/laranja-640.jpg 640w, img/produtos/laranja-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Laranjas em saco de rede com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Laranja</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1.5 13a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>Sacos de 20 kgs</span></div><button type="button" class="view-btn" data-product="Laranja" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Laranja</h4></div><button type="button" class="view-btn" data-product="Laranja" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/brocolis-640.jpg" srcset="img/produtos/brocolis-640.jpg 640w, img/produtos/brocolis-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Brócolis embalados com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Brócolis</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Pacotes de 250 g</span></div><button type="button" class="view-btn" data-product="Brócolis" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Brócolis</h4></div><button type="button" class="view-btn" data-product="Brócolis" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/quiabo-640.jpg" srcset="img/produtos/quiabo-640.jpg 640w, img/produtos/quiabo-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Bandeja de quiabo embalada com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Quiabo</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas de 300 g</span></div><button type="button" class="view-btn" data-product="Quiabo" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Quiabo</h4></div><button type="button" class="view-btn" data-product="Quiabo" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/tomate-640.jpg" srcset="img/produtos/tomate-640.jpg 640w, img/produtos/tomate-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Bandeja de tomate italiano embalada com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Tomate</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas de 500 g</span></div><button type="button" class="view-btn" data-product="Tomate" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Tomate</h4></div><button type="button" class="view-btn" data-product="Tomate" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/berinjela-640.jpg" srcset="img/produtos/berinjela-640.jpg 640w, img/produtos/berinjela-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Bandeja de berinjelas embalada com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Berinjela</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas de 450 g</span></div><button type="button" class="view-btn" data-product="Berinjela" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Berinjela</h4></div><button type="button" class="view-btn" data-product="Berinjela" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/abobrinha-640.jpg" srcset="img/produtos/abobrinha-640.jpg 640w, img/produtos/abobrinha-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Bandeja de abobrinhas italianas embalada com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Abobrinha</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas de 500 g</span></div><button type="button" class="view-btn" data-product="Abobrinha" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Abobrinha</h4></div><button type="button" class="view-btn" data-product="Abobrinha" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/inhame-640.jpg" srcset="img/produtos/inhame-640.jpg 640w, img/produtos/inhame-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Bandeja de inhames embalada com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Inhame</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas de 500 g</span></div><button type="button" class="view-btn" data-product="Inhame" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Inhame</h4></div><button type="button" class="view-btn" data-product="Inhame" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/cenoura-640.jpg" srcset="img/produtos/cenoura-640.jpg 640w, img/produtos/cenoura-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Bandeja de cenouras embalada com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Cenoura</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas de 500 g</span></div><button type="button" class="view-btn" data-product="Cenoura" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Cenoura</h4></div><button type="button" class="view-btn" data-product="Cenoura" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/pimentao-640.jpg" srcset="img/produtos/pimentao-640.jpg 640w, img/produtos/pimentao-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Pimentões vermelho, verde e amarelo embalados com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Mix de pimentões</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas de 500 g</span></div><button type="button" class="view-btn" data-product="Mix de pimentões" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Mix de pimentões</h4></div><button type="button" class="view-btn" data-product="Mix de pimentões" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/vagem-640.jpg" srcset="img/produtos/vagem-640.jpg 640w, img/produtos/vagem-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Bandeja de vagem embalada com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Vagem</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas de 200 g</span></div><button type="button" class="view-btn" data-product="Vagem" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Vagem</h4></div><button type="button" class="view-btn" data-product="Vagem" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/maca-640.jpg" srcset="img/produtos/maca-640.jpg 640w, img/produtos/maca-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Maçãs vermelhas em saco de rede com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Maçã</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1.5 13a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>Sacos de rede</span></div><button type="button" class="view-btn" data-product="Maçã" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Maçã</h4></div><button type="button" class="view-btn" data-product="Maçã" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/abacaxi-640.jpg" srcset="img/produtos/abacaxi-640.jpg 640w, img/produtos/abacaxi-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Dois abacaxis com a etiqueta do Grupo B.B. presa na coroa" width="1280" height="960" loading="lazy">
@@ -1908,35 +1958,35 @@
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/pepino-640.jpg" srcset="img/produtos/pepino-640.jpg 640w, img/produtos/pepino-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Pepinos embalados em bandeja, com outros soltos ao lado" width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Pepino</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas</span></div><button type="button" class="view-btn" data-product="Pepino" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Pepino</h4></div><button type="button" class="view-btn" data-product="Pepino" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/chuchu-640.jpg" srcset="img/produtos/chuchu-640.jpg 640w, img/produtos/chuchu-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Chuchus em bandeja com a etiqueta do Grupo B.B. e outros soltos ao lado" width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Chuchu</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas</span></div><button type="button" class="view-btn" data-product="Chuchu" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Chuchu</h4></div><button type="button" class="view-btn" data-product="Chuchu" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/couve-flor-640.jpg" srcset="img/produtos/couve-flor-640.jpg 640w, img/produtos/couve-flor-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Couve-flor embalada em bandeja com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Couve-flor</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas</span></div><button type="button" class="view-btn" data-product="Couve-flor" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Couve-flor</h4></div><button type="button" class="view-btn" data-product="Couve-flor" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/repolho-640.jpg" srcset="img/produtos/repolho-640.jpg 640w, img/produtos/repolho-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Repolhos roxos embalados lado a lado com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Repolho</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas</span></div><button type="button" class="view-btn" data-product="Repolho" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Repolho</h4></div><button type="button" class="view-btn" data-product="Repolho" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/milho-verde-640.jpg" srcset="img/produtos/milho-verde-640.jpg 640w, img/produtos/milho-verde-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Espigas de milho verde embaladas em bandeja com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Milho verde</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas de 800 g</span></div><button type="button" class="view-btn" data-product="Milho verde" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Milho verde</h4></div><button type="button" class="view-btn" data-product="Milho verde" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/alho-640.jpg" srcset="img/produtos/alho-640.jpg 640w, img/produtos/alho-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Alho em saco de rede com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Alho</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1.5 13a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>Sacos de rede</span></div><button type="button" class="view-btn" data-product="Alho" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Alho</h4></div><button type="button" class="view-btn" data-product="Alho" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/mandioquinha-640.jpg" srcset="img/produtos/mandioquinha-640.jpg 640w, img/produtos/mandioquinha-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Mandioquinhas embaladas em bandeja com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Mandioquinha</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas de 500 g</span></div><button type="button" class="view-btn" data-product="Mandioquinha" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Mandioquinha</h4></div><button type="button" class="view-btn" data-product="Mandioquinha" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/gengibre-640.jpg" srcset="img/produtos/gengibre-640.jpg 640w, img/produtos/gengibre-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Gengibre embalado em bandeja com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Gengibre</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas de 250 g</span></div><button type="button" class="view-btn" data-product="Gengibre" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Gengibre</h4></div><button type="button" class="view-btn" data-product="Gengibre" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <!-- Na lista completa (sem filtro e sem pesquisa) aparecem só as primeiras fileiras; o botão abre o resto.
                Fica dentro da grade, numa linha inteira, logo antes do "Outro produto?" -->
@@ -1979,11 +2029,11 @@
           <p class="pj-cat" id="pjCat"></p>
           <h3 id="pjNome" tabindex="-1"></h3>
           <div id="pjPack"></div>
-          <div class="pj-nutri" id="pjNutri">
-            <h4>Informação nutricional</h4>
+          <details class="pj-nutri" id="pjNutri">
+            <summary>Informação nutricional</summary>
             <table><caption>Porção de 100 g</caption><tbody id="pjNutriLinhas"></tbody></table>
             <p class="nutri-note" id="pjFonte"></p>
-          </div>
+          </details>
           <div class="pj-acoes">
             <button type="button" class="add-btn" id="pjAdd" data-add="Batata">Adicionar ao carrinho</button>
             <button type="button" class="pj-ver" id="pjVer" hidden>Ver carrinho</button>
@@ -2001,6 +2051,40 @@
           </div>
         </div>
       </div>
+    </dialog>
+
+    <!-- Adicionar ao carrinho: o cliente escolhe atacado ou varejo, o tipo, a embalagem e a quantidade -->
+    <dialog class="add-dlg" id="addDlg" aria-labelledby="addNome">
+      <form id="addForm" novalidate>
+        <div class="add-topo">
+          <img id="addFoto" alt="" width="64" height="64">
+          <div><p class="add-cat" id="addCat"></p><h3 id="addNome"></h3></div>
+          <button type="button" class="add-fechar" id="addFechar" aria-label="Fechar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <fieldset class="add-modos" id="addModos">
+          <legend>Como você quer comprar?</legend>
+          <label class="add-modo"><input type="radio" name="addModo" value="atacado"><span><b>Atacado</b><small>Sacos e caixas fechados, para Ceasas e distribuidores.</small></span></label>
+          <label class="add-modo"><input type="radio" name="addModo" value="varejo"><span><b>Varejo</b><small>Bandejas e pacotes embalados, para supermercados.</small></span></label>
+        </fieldset>
+        <div class="add-campos">
+          <label class="add-campo" id="addTipoCampo"><span>Tipo</span><select id="addTipo"></select></label>
+          <label class="add-campo" id="addEmbCampo"><span>Embalagem</span><select id="addEmb"></select></label>
+        </div>
+        <div class="add-campo">
+          <span id="addQtdRotulo">Quantidade</span>
+          <div class="add-qtd">
+            <div class="qty"><button type="button" id="addMenos" aria-label="Diminuir">−</button><input type="number" id="addQtd" min="1" max="99999" inputmode="numeric" aria-labelledby="addQtdRotulo"><button type="button" id="addMais" aria-label="Aumentar">+</button></div>
+            <span class="add-un" id="addUn"></span>
+          </div>
+        </div>
+        <p class="add-nota">A entrega depende de carga mínima. Nossa equipe confirma volumes e frete pelo WhatsApp.</p>
+        <div class="add-acoes">
+          <button type="button" class="add-cancelar" id="addCancelar">Cancelar</button>
+          <button type="submit" class="add-ok">Adicionar ao carrinho</button>
+        </div>
+      </form>
     </dialog>
   </section>
 
@@ -2430,6 +2514,7 @@
     </button>
   </div>
   <div class="quote-panel-body">
+    <p class="quote-aviso">A entrega depende de carga mínima. Nossa equipe confirma volumes e frete pelo WhatsApp.</p>
     <p class="quote-empty" id="quoteEmpty">Seu carrinho está vazio. Adicione produtos para montar um pedido com vários itens.</p>
     <ul class="quote-items" id="quoteItems"></ul>
     <div class="quote-fields">
@@ -2447,20 +2532,6 @@
   </div>
 </div>
 <p class="sr-only" id="quoteStatus" aria-live="polite"></p>
-<!-- Aviso que pede a quantidade exata quando o cliente escolhe uma faixa de 100 para cima -->
-<div class="qty-dialog" id="qtyDialog" hidden>
-  <form class="qty-dialog-card" id="qtyForm" role="dialog" aria-modal="true" aria-labelledby="qtyTitle" aria-describedby="qtyText" novalidate>
-    <h3 id="qtyTitle">Quantidade desejada</h3>
-    <p id="qtyText"></p>
-    <label class="sr-only" for="qtyInput">Quantidade desejada</label>
-    <input type="number" id="qtyInput" inputmode="numeric" step="1" autocomplete="off">
-    <p class="qty-error" id="qtyError" role="alert"></p>
-    <div class="qty-dialog-actions">
-      <button type="button" class="qty-cancel" id="qtyCancel">Cancelar</button>
-      <button type="submit" class="qty-ok">Confirmar</button>
-    </div>
-  </form>
-</div>
 
 <script>
   // Traduções: texto em português → [inglês, espanhol]
@@ -2470,6 +2541,42 @@
     'Produto anterior': ['Previous product', 'Producto anterior'],
     'Próximo produto': ['Next product', 'Producto siguiente'],
     'Ver produto': ["View product", "Ver producto"],
+    "Adicionar": ["Add", "Añadir"],
+    "Atacado": ["Wholesale", "Mayorista"],
+    "Varejo": ["Retail", "Minorista"],
+    "Como você quer comprar?": ["How would you like to buy?", "¿Cómo quiere comprar?"],
+    "Sacos e caixas fechados, para Ceasas e distribuidores.": ["Closed sacks and boxes, for wholesale markets and distributors.", "Sacos y cajas cerrados, para centrales de abasto y distribuidores."],
+    "Bandejas e pacotes embalados, para supermercados.": ["Packed trays and bags, for supermarkets.", "Bandejas y paquetes envasados, para supermercados."],
+    "Tipo": ["Type", "Tipo"],
+    "Embalagem": ["Packaging", "Empaque"],
+    "Quantidade": ["Quantity", "Cantidad"],
+    "A entrega depende de carga mínima. Nossa equipe confirma volumes e frete pelo WhatsApp.": ["Delivery depends on a minimum load. Our team confirms volumes and freight on WhatsApp.", "La entrega depende de una carga mínima. Nuestro equipo confirma volúmenes y flete por WhatsApp."],
+    "Sei que a entrega depende de carga mínima. Podemos acertar volumes e frete por aqui?": ["I know delivery depends on a minimum load. Can we sort out volumes and freight here?", "Sé que la entrega depende de una carga mínima. ¿Podemos acordar volúmenes y flete por aquí?"],
+    "Comum": ["Regular", "Común"],
+    "Japonês": ["Japanese", "Japonés"],
+    "Com casca": ["Unpeeled", "Con cáscara"],
+    "Descascado": ["Peeled", "Pelado"],
+    "Mix com couve-flor": ["Mixed with cauliflower", "Mix con coliflor"],
+    "Mix com brócolis": ["Mixed with broccoli", "Mix con brócoli"],
+    "Mix de cores": ["Mixed colours", "Mix de colores"],
+    "Pimentão verde": ["Green bell pepper", "Pimiento verde"],
+    "Longa vida": ["Long-life", "Larga vida"],
+    "Italiana": ["Italian", "Italiana"],
+    "Bandeja": ["Tray", "Bandeja"],
+    "Unidade": ["Unit", "Unidad"],
+    "Saco de 25 kg": ["25 kg sack", "Saco de 25 kg"],
+    "Saco de 20 kg": ["20 kg sack", "Saco de 20 kg"],
+    "Caixa de 18 kg": ["18 kg box", "Caja de 18 kg"],
+    "Pacote de 1 kg": ["1 kg bag", "Paquete de 1 kg"],
+    "Pacote de 1,5 kg": ["1.5 kg bag", "Paquete de 1,5 kg"],
+    "Pacote de 3 kg": ["3 kg bag", "Paquete de 3 kg"],
+    "Pacote de 200 g": ["200 g bag", "Paquete de 200 g"],
+    "Bandeja de 200 g": ["200 g tray", "Bandeja de 200 g"],
+    "Bandeja de 250 g": ["250 g tray", "Bandeja de 250 g"],
+    "Bandeja de 300 g": ["300 g tray", "Bandeja de 300 g"],
+    "Bandeja de 500 g": ["500 g tray", "Bandeja de 500 g"],
+    "Bandeja de 600 g": ["600 g tray", "Bandeja de 600 g"],
+    "Bandeja de 800 g": ["800 g tray", "Bandeja de 800 g"],
     'Ver todos os produtos': ['See all products', 'Ver todos los productos'],
     'Mostrar menos': ['Show less', 'Mostrar menos'],
     'Ver carrinho': ["View cart", "Ver carrito"],
@@ -3015,6 +3122,42 @@
     'Produto anterior': "Produit précédent",
     'Próximo produto': "Produit suivant",
     'Ver produto': "Voir le produit",
+    "Adicionar": "Ajouter",
+    "Atacado": "Gros",
+    "Varejo": "Détail",
+    "Como você quer comprar?": "Comment souhaitez-vous acheter ?",
+    "Sacos e caixas fechados, para Ceasas e distribuidores.": "Sacs et caisses fermés, pour marchés de gros et distributeurs.",
+    "Bandejas e pacotes embalados, para supermercados.": "Barquettes et sachets emballés, pour supermarchés.",
+    "Tipo": "Variété",
+    "Embalagem": "Conditionnement",
+    "Quantidade": "Quantité",
+    "A entrega depende de carga mínima. Nossa equipe confirma volumes e frete pelo WhatsApp.": "La livraison dépend d'une charge minimale. Notre équipe confirme les volumes et le fret sur WhatsApp.",
+    "Sei que a entrega depende de carga mínima. Podemos acertar volumes e frete por aqui?": "Je sais que la livraison dépend d'une charge minimale. Pouvons-nous convenir des volumes et du fret ici ?",
+    "Comum": "Classique",
+    "Japonês": "Japonais",
+    "Com casca": "Non épluché",
+    "Descascado": "Épluché",
+    "Mix com couve-flor": "Mélange avec chou-fleur",
+    "Mix com brócolis": "Mélange avec brocoli",
+    "Mix de cores": "Mélange de couleurs",
+    "Pimentão verde": "Poivron vert",
+    "Longa vida": "Longue conservation",
+    "Italiana": "Italienne",
+    "Bandeja": "Barquette",
+    "Unidade": "Unité",
+    "Saco de 25 kg": "Sac de 25 kg",
+    "Saco de 20 kg": "Sac de 20 kg",
+    "Caixa de 18 kg": "Caisse de 18 kg",
+    "Pacote de 1 kg": "Sachet de 1 kg",
+    "Pacote de 1,5 kg": "Sachet de 1,5 kg",
+    "Pacote de 3 kg": "Sachet de 3 kg",
+    "Pacote de 200 g": "Sachet de 200 g",
+    "Bandeja de 200 g": "Barquette de 200 g",
+    "Bandeja de 250 g": "Barquette de 250 g",
+    "Bandeja de 300 g": "Barquette de 300 g",
+    "Bandeja de 500 g": "Barquette de 500 g",
+    "Bandeja de 600 g": "Barquette de 600 g",
+    "Bandeja de 800 g": "Barquette de 800 g",
     'Ver todos os produtos': "Voir tous les produits",
     'Mostrar menos': "Afficher moins",
     'Ver carrinho': "Voir le panier",
@@ -3541,6 +3684,42 @@
     'Produto anterior': "Vorig product",
     'Próximo produto': "Volgend product",
     'Ver produto': "Bekijk product",
+    "Adicionar": "Toevoegen",
+    "Atacado": "Groothandel",
+    "Varejo": "Detailhandel",
+    "Como você quer comprar?": "Hoe wilt u kopen?",
+    "Sacos e caixas fechados, para Ceasas e distribuidores.": "Gesloten zakken en dozen, voor groothandelsmarkten en distributeurs.",
+    "Bandejas e pacotes embalados, para supermercados.": "Verpakte schaaltjes en zakjes, voor supermarkten.",
+    "Tipo": "Soort",
+    "Embalagem": "Verpakking",
+    "Quantidade": "Aantal",
+    "A entrega depende de carga mínima. Nossa equipe confirma volumes e frete pelo WhatsApp.": "Levering hangt af van een minimale lading. Ons team bevestigt volumes en vracht via WhatsApp.",
+    "Sei que a entrega depende de carga mínima. Podemos acertar volumes e frete por aqui?": "Ik weet dat levering afhangt van een minimale lading. Kunnen we volumes en vracht hier afstemmen?",
+    "Comum": "Gewone",
+    "Japonês": "Japanse",
+    "Com casca": "Ongepeld",
+    "Descascado": "Gepeld",
+    "Mix com couve-flor": "Mix met bloemkool",
+    "Mix com brócolis": "Mix met broccoli",
+    "Mix de cores": "Kleurenmix",
+    "Pimentão verde": "Groene paprika",
+    "Longa vida": "Lang houdbaar",
+    "Italiana": "Italiaanse",
+    "Bandeja": "Schaaltje",
+    "Unidade": "Stuk",
+    "Saco de 25 kg": "Zak van 25 kg",
+    "Saco de 20 kg": "Zak van 20 kg",
+    "Caixa de 18 kg": "Doos van 18 kg",
+    "Pacote de 1 kg": "Zak van 1 kg",
+    "Pacote de 1,5 kg": "Zak van 1,5 kg",
+    "Pacote de 3 kg": "Zak van 3 kg",
+    "Pacote de 200 g": "Zak van 200 g",
+    "Bandeja de 200 g": "Schaaltje van 200 g",
+    "Bandeja de 250 g": "Schaaltje van 250 g",
+    "Bandeja de 300 g": "Schaaltje van 300 g",
+    "Bandeja de 500 g": "Schaaltje van 500 g",
+    "Bandeja de 600 g": "Schaaltje van 600 g",
+    "Bandeja de 800 g": "Schaaltje van 800 g",
     'Ver todos os produtos': "Alle producten bekijken",
     'Mostrar menos': "Minder tonen",
     'Ver carrinho': "Bekijk winkelwagen",
@@ -4720,8 +4899,9 @@
 
     pj.pjCat.textContent = tr(PRODUCT_CAT_NAMES[card.dataset.cat] || '', lang);
     pj.pjNome.textContent = tr(nome, lang);
-    const pack = card.querySelector('.product-pack');
-    pj.pjPack.replaceChildren(...(pack ? [pack.cloneNode(true)] : []));
+    const modos = card.querySelector('.product-modos');
+    pj.pjPack.replaceChildren(...(modos ? [modos.cloneNode(true)] : []));
+    pj.pjNutri.open = false; // a informação nutricional começa recolhida
 
     const valores = NUTRI[nome];
     pj.pjNutri.hidden = !valores;
@@ -5008,32 +5188,63 @@
   applyGallery();
   document.addEventListener('langchange', () => { applyGallery(); if (!lb.box.hidden) lbTextos(); });
 
-  // ===== Monte sua cotação =====
-  // A embalagem de cada produto vem da etiqueta do card (ex.: "Sacos de 25 kgs" → 25 kg por unidade).
-  // Produtos sem embalagem definida usam a unidade abaixo (ex.: { 'Nome do produto': ['Toneladas', 1000] }).
-  const QUOTE_UNITS = {};
-  const quoteCatalog = {};
-  document.querySelectorAll('.product-grid .product:not(.other)').forEach(card => {
-    const name = card.querySelector('.view-btn').dataset.product;
-    const pack = card.querySelector('.product-pack');
-    let unit, kg = null;
-    if (pack) {
-      // texto original em português (a página pode já ter sido traduzida)
-      const entry = textEntries.find(e => pack.contains(e.n));
-      unit = entry ? entry.key : pack.textContent.trim();
-      const m = unit.match(/(\d+(?:[.,]\d+)?)\s*(kgs?|g)\b/i);
-      if (m) kg = parseFloat(m[1].replace(',', '.')) / (m[2].toLowerCase() === 'g' ? 1000 : 1);
-    } else if (QUOTE_UNITS[name]) {
-      [unit, kg] = QUOTE_UNITS[name];
-    } else {
-      unit = 'Unidades';
-    }
-    quoteCatalog[name] = { unit, kg };
-  });
+  // ===== Carrinho de cotação =====
+  // Como cada produto é vendido:
+  //   atacado: sacos e caixas fechados, para os boxes de Ceasa (venda pelo celular, cargas de vários clientes);
+  //   varejo: bandejas e pacotes embalados, para supermercados (venda presencial).
+  // emb: embalagens possíveis; tipos: variedades. Quando a embalagem muda conforme o tipo, emb é { tipo: [...] }.
+  // Fontes: tabela de varejo da empresa (nov/2026, sem os preços) e lista dos produtos do atacado (abacate, batata,
+  // laranja pera rio, cebola e morango). [CONFIRMAR COM A EMPRESA] os tipos de abacate do atacado, a caixa de 18 kg
+  // e as embalagens que não vieram na tabela (morango, batata-doce, inhame, gengibre, repolho e abacaxi seguem o que
+  // o site já informava). Para mudar um produto, basta editar a linha dele aqui.
+  const VENDA = {
+    'Batata':           { atacado: { emb: ['Saco de 25 kg'], tipos: ['Asterix', 'Bolinha'] },
+                          varejo:  { emb: ['Pacote de 1 kg'], tipos: ['Asterix', 'Bolinha'] } },
+    'Morango':          { atacado: { emb: ['Pacote de 1 kg'] } },
+    'Abacate':          { atacado: { emb: ['Caixa de 18 kg'], tipos: ['Breda', 'Margarida', 'Fortuna', 'Quintal', 'Hass'] },
+                          varejo:  { emb: ['Pacote de 1 kg'], tipos: ['Baby'] } },
+    'Cebola':           { atacado: { emb: ['Saco de 20 kg'] }, varejo: { emb: ['Pacote de 1 kg'] } },
+    'Batata-doce':      { varejo:  { emb: ['Saco de 20 kg'] } },
+    'Laranja':          { atacado: { emb: ['Saco de 20 kg'], tipos: ['Pera Rio'] },
+                          varejo:  { emb: ['Pacote de 1 kg', 'Pacote de 1,5 kg', 'Pacote de 3 kg'] } },
+    'Brócolis':         { varejo:  { emb: ['Bandeja de 250 g'], tipos: ['Comum', 'Mix com couve-flor'] } },
+    'Quiabo':           { varejo:  { emb: ['Bandeja de 300 g'] } },
+    'Tomate':           { varejo:  { tipos: ['Grape', 'Longa vida'], emb: { 'Grape': ['Bandeja de 300 g'], 'Longa vida': ['Bandeja de 600 g'] } } },
+    'Berinjela':        { varejo:  { emb: ['Bandeja de 500 g'] } },
+    'Abobrinha':        { varejo:  { emb: ['Bandeja de 500 g'], tipos: ['Italiana'] } },
+    'Inhame':           { varejo:  { emb: ['Bandeja de 500 g'] } },
+    'Cenoura':          { varejo:  { emb: ['Bandeja de 500 g'] } },
+    'Mix de pimentões': { varejo:  { tipos: ['Mix de cores', 'Pimentão verde'], emb: { 'Mix de cores': ['Bandeja de 500 g'], 'Pimentão verde': ['Bandeja de 300 g'] } } },
+    'Vagem':            { varejo:  { emb: ['Bandeja de 200 g'] } },
+    'Maçã':             { varejo:  { emb: ['Bandeja de 500 g'], tipos: ['Fuji'] } },
+    'Abacaxi':          { varejo:  { emb: ['Unidade'] } },
+    'Pepino':           { varejo:  { emb: ['Bandeja de 500 g'], tipos: ['Comum', 'Japonês'] } },
+    'Chuchu':           { varejo:  { emb: ['Bandeja de 500 g'] } },
+    'Couve-flor':       { varejo:  { emb: ['Bandeja de 250 g'], tipos: ['Comum', 'Mix com brócolis'] } },
+    'Repolho':          { varejo:  { emb: ['Bandeja'] } },
+    'Milho verde':      { varejo:  { emb: ['Bandeja de 800 g'] } },
+    'Alho':             { varejo:  { emb: ['Pacote de 200 g'], tipos: ['Com casca', 'Descascado'] } },
+    'Mandioquinha':     { varejo:  { emb: ['Bandeja de 500 g'] } },
+    'Gengibre':         { varejo:  { emb: ['Bandeja de 250 g'] } }
+  };
+  const MODOS = { atacado: 'Atacado', varejo: 'Varejo' };
+  const QTD_MAX = 99999;
+  const qLang = () => window.currentLang || 'pt';
+  const LOCALES = { pt: 'pt-BR', en: 'en-US', es: 'es', fr: 'fr-FR', nl: 'nl-NL' };
+  const qNum = (n, d = 0) => n.toLocaleString(LOCALES[qLang()], { maximumFractionDigits: d });
+  const embDe = (p, m, t) => { const e = VENDA[p][m].emb; return Array.isArray(e) ? e : (e[t] || []); };
+  const kgDe = e => { const x = e.match(/(\d+(?:,\d+)?)\s*(kg|g)\b/); return x ? parseFloat(x[1].replace(',', '.')) / (x[2] === 'g' ? 1000 : 1) : null; };
+  const limitar = v => Math.min(QTD_MAX, Math.max(1, Math.round(Number(v) || 1)));
+  // "Batata (Asterix)": o tipo entre parênteses, quando houver
+  const nomeItem = (i, lang) => tr(i.p, lang) + (i.t ? ' (' + tr(i.t, lang) + ')' : '');
 
-  let quote = {};
-  try { quote = JSON.parse(localStorage.getItem('gbb-quote')) || {}; } catch (e) {}
-  Object.keys(quote).forEach(k => { if (!quoteCatalog[k] || !(quote[k] > 0)) delete quote[k]; });
+  // Cada linha do carrinho é produto + modalidade + tipo + embalagem; a mesma combinação soma a quantidade
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem('gbb-carrinho')) || []; } catch (e) {}
+  cart = cart.filter(i => i && VENDA[i.p] && VENDA[i.p][i.m] && embDe(i.p, i.m, i.t).includes(i.e) && i.q > 0);
+  try { localStorage.removeItem('gbb-quote'); } catch (e) {} // carrinho antigo, que só guardava nome e quantidade
+  const saveCart = () => { try { localStorage.setItem('gbb-carrinho', JSON.stringify(cart)); } catch (e) {} };
+
   const qEls = {
     fab: document.getElementById('quoteFab'), count: document.getElementById('quoteCount'),
     panel: document.getElementById('quotePanel'), backdrop: document.getElementById('quoteBackdrop'),
@@ -5047,191 +5258,174 @@
     qEls.name.value = saved.name || ''; qEls.city.value = saved.city || '';
   } catch (e) {}
 
-  // Faixas de quantidade: abaixo de 100 o cliente escolhe o número exato (1 a 99) com − / +.
-  // A partir de 100 ele escolhe a faixa e um aviso pede a quantidade exata (mínimo da faixa).
-  const QUOTE_SMALL_MAX = 99;
-  const QUOTE_TIERS = [
-    { id: 't100',  min: 100,  max: 200,      label: '100 a 200' },
-    { id: 't200',  min: 201,  max: 400,      label: 'Mais de 200' },
-    { id: 't400',  min: 401,  max: 800,      label: 'Mais de 400' },
-    { id: 't800',  min: 801,  max: 1200,     label: 'Mais de 800' },
-    { id: 't1200', min: 1201, max: Infinity, label: 'Mais de 1.200' }
-  ];
-  const tierOf = q => QUOTE_TIERS.find(t => q >= t.min && q <= t.max) || null;
-  const QUOTE_SMALL = { id: 'small', min: 1, max: QUOTE_SMALL_MAX, label: 'Menos de 100' };
-  const qLang = () => window.currentLang || 'pt';
-  const LOCALES = { pt: 'pt-BR', en: 'en-US', es: 'es', fr: 'fr-FR', nl: 'nl-NL' };
-  const qNum = (n, d = 0) => n.toLocaleString(LOCALES[qLang()], { maximumFractionDigits: d });
+  // Cards: selos "Atacado" / "Varejo" e o botão "Adicionar ao carrinho" ao lado de "Ver produto"
+  const iconeCarrinho = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.4 11.2h10.4L20.5 7.5H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>';
+  productCards.forEach(card => {
+    const nome = card._name;
+    if (!nome || !VENDA[nome]) return;
+    const modos = document.createElement('div');
+    modos.className = 'product-modos';
+    Object.keys(MODOS).filter(m => VENDA[nome][m]).forEach(m => {
+      const selo = document.createElement('span');
+      selo.className = 'product-pack modo';
+      selo.dataset.modo = m;
+      modos.append(selo);
+    });
+    card.querySelector('h4').after(modos);
+    const view = card.querySelector('.view-btn');
+    const acoes = document.createElement('div');
+    acoes.className = 'product-acoes';
+    view.before(acoes);
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'card-add';
+    add.dataset.add = nome;
+    add.addEventListener('click', () => abrirAdicionar(nome, add));
+    acoes.append(add, view);
+  });
+  function rotularCards() {
+    const lang = qLang();
+    document.querySelectorAll('.product-modos .modo').forEach(s => { s.textContent = tr(MODOS[s.dataset.modo], lang); });
+    document.querySelectorAll('.card-add').forEach(b => {
+      b.innerHTML = iconeCarrinho + '<span></span>';
+      b.lastChild.textContent = tr('Adicionar', lang);
+      b.setAttribute('aria-label', tr('Adicionar ao carrinho', lang) + ': ' + tr(b.dataset.add, lang));
+    });
+  }
+
+  // Janela "Adicionar ao carrinho"
+  const ad = Object.fromEntries(['addDlg', 'addForm', 'addFoto', 'addCat', 'addNome', 'addModos', 'addTipoCampo', 'addTipo', 'addEmbCampo', 'addEmb', 'addQtd', 'addMenos', 'addMais', 'addUn']
+    .map(id => [id, document.getElementById(id)]));
+  let adProduto = null, adVolta = null;
+  const modoAtual = () => (ad.addModos.querySelector('input:checked') || {}).value;
+  // Uma opção só aparece como texto fixo (select desativado); com várias, o cliente escolhe
+  function preencher(campo, select, lista) {
+    const lang = qLang();
+    campo.hidden = !lista.length;
+    select.replaceChildren(...lista.map(v => new Option(tr(v, lang), v)));
+    select.disabled = lista.length < 2;
+  }
+  const atualizarUn = () => { ad.addUn.textContent = '× ' + tr(ad.addEmb.value, qLang()); };
+  function atualizarEmb() {
+    preencher(ad.addEmbCampo, ad.addEmb, embDe(adProduto, modoAtual(), ad.addTipo.value));
+    atualizarUn();
+  }
+  function atualizarTipos() {
+    preencher(ad.addTipoCampo, ad.addTipo, VENDA[adProduto][modoAtual()].tipos || []);
+    atualizarEmb();
+  }
+  function abrirAdicionar(nome, volta) {
+    adProduto = nome;
+    adVolta = volta || document.activeElement;
+    const lang = qLang();
+    const card = productCards.find(c => c._name === nome);
+    const capa = card.querySelector('.product-img');
+    ad.addFoto.src = capa.currentSrc || capa.src;
+    ad.addCat.textContent = tr(PRODUCT_CAT_NAMES[card.dataset.cat] || '', lang);
+    ad.addNome.textContent = tr(nome, lang);
+    const disponiveis = Object.keys(MODOS).filter(m => VENDA[nome][m]);
+    ad.addModos.querySelectorAll('label').forEach(l => { l.hidden = !disponiveis.includes(l.querySelector('input').value); });
+    ad.addModos.classList.toggle('so-um', disponiveis.length === 1);
+    ad.addModos.querySelector('input[value="' + disponiveis[0] + '"]').checked = true;
+    atualizarTipos();
+    ad.addQtd.value = 1;
+    ad.addDlg.showModal();
+    ad.addQtd.focus();
+    ad.addQtd.select();
+  }
+  ad.addModos.addEventListener('change', atualizarTipos);
+  ad.addTipo.addEventListener('change', atualizarEmb);
+  ad.addEmb.addEventListener('change', atualizarUn);
+  ad.addMenos.addEventListener('click', () => { ad.addQtd.value = limitar(limitar(ad.addQtd.value) - 1); });
+  ad.addMais.addEventListener('click', () => { ad.addQtd.value = limitar(limitar(ad.addQtd.value) + 1); });
+  ad.addQtd.addEventListener('change', () => { ad.addQtd.value = limitar(ad.addQtd.value); });
+  const fecharAdicionar = () => ad.addDlg.close();
+  document.getElementById('addCancelar').addEventListener('click', fecharAdicionar);
+  document.getElementById('addFechar').addEventListener('click', fecharAdicionar);
+  ad.addDlg.addEventListener('click', e => { if (e.target === ad.addDlg) fecharAdicionar(); }); // clique fora
+  ad.addDlg.addEventListener('close', () => { if (adVolta && document.body.contains(adVolta)) adVolta.focus({ preventScroll: true }); });
+  ad.addForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const item = { p: adProduto, m: modoAtual(), t: ad.addTipo.value || '', e: ad.addEmb.value, q: limitar(ad.addQtd.value) };
+    const igual = cart.find(i => i.p === item.p && i.m === item.m && i.t === item.t && i.e === item.e);
+    if (igual) igual.q = limitar(igual.q + item.q); else cart.push(item);
+    saveCart();
+    renderQuote();
+    fecharAdicionar();
+    qEls.fab.classList.remove('bump'); void qEls.fab.offsetWidth; qEls.fab.classList.add('bump');
+    const lang = qLang();
+    const msg = nomeItem(item, lang) + ' ' + tr('adicionado ao carrinho', lang);
+    qEls.status.textContent = msg;
+    pj.pjStatus.textContent = msg;
+  });
+  pj.pjAdd.addEventListener('click', () => abrirAdicionar(pj.pjAdd.dataset.add, pj.pjAdd));
+
   function quoteWeightText() {
     let total = 0, any = false;
-    Object.entries(quote).forEach(([name, q]) => {
-      const kg = quoteCatalog[name].kg;
-      if (kg) { total += kg * q; any = true; }
-    });
+    cart.forEach(i => { const kg = kgDe(i.e); if (kg) { total += kg * i.q; any = true; } });
     if (!any) return '—';
     const kgWord = qLang() === 'pt' ? 'kgs' : 'kg';
     return total >= 1000
       ? qNum(total / 1000, 1) + ' ' + tr('toneladas', qLang()) + ' (' + qNum(total) + ' ' + kgWord + ')'
       : qNum(total, 1) + ' ' + kgWord;
   }
-  function saveQuote() {
-    try { localStorage.setItem('gbb-quote', JSON.stringify(quote)); } catch (e) {}
-  }
-
-  // Aviso (banner) que pede a quantidade exata ao escolher uma faixa de 100 para cima
-  const qtyDlg = {
-    box: document.getElementById('qtyDialog'), title: document.getElementById('qtyTitle'),
-    text: document.getElementById('qtyText'), input: document.getElementById('qtyInput'),
-    error: document.getElementById('qtyError'), form: document.getElementById('qtyForm')
-  };
-  let qtyTarget = null; // { name, tier, returnFocus }
-  function openQtyDialog(name, tier) {
-    const lang = qLang();
-    qtyTarget = { name, tier, returnFocus: document.activeElement };
-    const isSmall = tier.id === 'small';
-    qtyDlg.text.textContent = tr(name, lang) + ' (' + tr(quoteCatalog[name].unit, lang) + ') · ' + tr(tier.label, lang) + '. ' +
-      (isSmall ? tr('Digite a quantidade desejada — de 1 a 99.', lang)
-               : tr('Digite a quantidade desejada — mínimo', lang) + ' ' + qNum(tier.min) + '.');
-    qtyDlg.input.min = tier.min;
-    if (isSmall) qtyDlg.input.max = tier.max; else qtyDlg.input.removeAttribute('max');
-    qtyDlg.input.value = quote[name] >= tier.min && quote[name] <= tier.max ? quote[name] : '';
-    qtyDlg.input.placeholder = tr('Ex.:', lang) + ' ' + qNum(isSmall ? 50 : tier.min === 100 ? 150 : tier.min + 99);
-    qtyDlg.error.textContent = '';
-    qtyDlg.box.hidden = false;
-    qtyDlg.input.focus();
-  }
-  function closeQtyDialog() {
-    qtyDlg.box.hidden = true;
-    const back = qtyTarget && qtyTarget.returnFocus;
-    qtyTarget = null;
-    if (back && document.body.contains(back)) back.focus();
-  }
-  qtyDlg.form.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!qtyTarget) return;
-    const v = Math.round(Number(String(qtyDlg.input.value).replace(/\D/g, '')));
-    const small = qtyTarget.tier.id === 'small';
-    if (!v || v < qtyTarget.tier.min || (small && v > qtyTarget.tier.max)) {
-      qtyDlg.error.textContent = small
-        ? tr('Digite um número de 1 a 99.', qLang())
-        : tr('Digite um número a partir de', qLang()) + ' ' + qNum(qtyTarget.tier.min) + '.';
-      qtyDlg.input.focus();
-      return;
-    }
-    quote[qtyTarget.name] = v;
-    saveQuote();
-    const name = qtyTarget.name;
-    qtyDlg.box.hidden = true; qtyTarget = null;
-    renderQuote();
-    const pill = [...qEls.items.querySelectorAll('li')].find(li => li.dataset.name === name);
-    if (pill) (pill.classList.contains('is-big') ? pill.querySelector('.qty-big') : pill.querySelector('.qty input')).focus();
-    qEls.status.textContent = tr(name, qLang()) + ': ' + qNum(v);
-  });
-  document.getElementById('qtyCancel').addEventListener('click', closeQtyDialog);
-  qtyDlg.box.addEventListener('click', e => { if (e.target === qtyDlg.box) closeQtyDialog(); });
 
   function renderQuote() {
     const lang = qLang();
-    const names = Object.keys(quote);
-    qEls.count.textContent = names.length;
-    qEls.fab.hidden = names.length === 0;
-    qEls.empty.hidden = names.length > 0;
-    qEls.send.disabled = names.length === 0;
-    qEls.items.innerHTML = '';
-    names.forEach(name => {
+    qEls.count.textContent = cart.length;
+    qEls.fab.hidden = !cart.length;
+    qEls.empty.hidden = cart.length > 0;
+    qEls.send.disabled = !cart.length;
+    qEls.items.replaceChildren(...cart.map(item => {
       const li = document.createElement('li');
-      li.dataset.name = name;
-      const label = tr(name, lang);
-      const q = quote[name];
-      const tier = tierOf(q);
+      const nome = nomeItem(item, lang);
       li.innerHTML =
         '<div><strong></strong><small></small></div>' +
         '<div class="qty"><button type="button" data-step="-1">−</button>' +
-        '<input type="number" min="1" max="99" inputmode="numeric"><button type="button" data-step="1">+</button></div>' +
-        '<button type="button" class="qty-big"></button>' +
-        '<div class="qty-mode" role="group"></div>' +
+        '<input type="number" min="1" max="' + QTD_MAX + '" inputmode="numeric"><button type="button" data-step="1">+</button></div>' +
         '<button type="button" class="quote-remove"></button>';
-      li.querySelector('strong').textContent = label;
-      li.querySelector('small').textContent = tr(quoteCatalog[name].unit, lang);
-      li.classList.toggle('is-big', !!tier);
+      li.querySelector('strong').textContent = nome;
+      li.querySelector('small').textContent = tr(MODOS[item.m], lang) + ' · ' + tr(item.e, lang);
       const input = li.querySelector('input');
-      input.value = tier ? '' : q;
-      // Quantidade grande: mostra o número; tocar nele reabre o aviso para alterar
-      const big = li.querySelector('.qty-big');
-      big.textContent = qNum(q) + ' ✎';
-      big.setAttribute('aria-label', tr('Alterar quantidade de', lang) + ' ' + label + ': ' + qNum(q));
-      if (tier) big.addEventListener('click', () => openQtyDialog(name, tier));
-      // Botões de faixa
-      const modes = li.querySelector('.qty-mode');
-      modes.setAttribute('aria-label', tr('Faixa de quantidade de', lang) + ' ' + label);
-      const opts = [{ id: 'small', label: 'Menos de 100' }].concat(QUOTE_TIERS);
-      opts.forEach(o => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = tr(o.label, lang);
-        b.setAttribute('aria-pressed', o.id === 'small' ? !tier : !!tier && tier.id === o.id);
-        b.addEventListener('click', () => {
-          openQtyDialog(name, o.id === 'small' ? QUOTE_SMALL : o);
-        });
-        modes.appendChild(b);
-      });
-      input.setAttribute('aria-label', tr('Quantidade de', lang) + ' ' + label);
-      li.querySelector('[data-step="-1"]').setAttribute('aria-label', tr('Diminuir', lang) + ' ' + label);
-      li.querySelector('[data-step="1"]').setAttribute('aria-label', tr('Aumentar', lang) + ' ' + label);
-      li.querySelector('.quote-remove').textContent = tr('Remover', lang);
+      input.value = item.q;
+      input.setAttribute('aria-label', tr('Quantidade de', lang) + ' ' + nome);
+      li.querySelector('[data-step="-1"]').setAttribute('aria-label', tr('Diminuir', lang) + ' ' + nome);
+      li.querySelector('[data-step="1"]').setAttribute('aria-label', tr('Aumentar', lang) + ' ' + nome);
       li.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
-        quote[name] = Math.min(QUOTE_SMALL_MAX, Math.max(1, (quote[name] || 1) + Number(b.dataset.step)));
-        input.value = quote[name];
-        saveQuote(); updateQuoteTotals();
+        item.q = limitar(item.q + Number(b.dataset.step));
+        input.value = item.q;
+        saveCart(); updateQuoteTotals();
       }));
       input.addEventListener('change', () => {
-        const v = Math.max(1, Math.round(Number(input.value) || 1));
-        // Digitou 100 ou mais: vai direto para a faixa correspondente
-        if (v > QUOTE_SMALL_MAX) { quote[name] = v; saveQuote(); renderQuote(); return; }
-        quote[name] = v;
-        input.value = v;
-        saveQuote(); updateQuoteTotals();
+        item.q = limitar(input.value);
+        input.value = item.q;
+        saveCart(); updateQuoteTotals();
       });
-      li.querySelector('.quote-remove').addEventListener('click', () => {
-        delete quote[name]; saveQuote(); renderQuote();
-        qEls.status.textContent = label + ' ' + tr('removido da lista', lang);
+      const remover = li.querySelector('.quote-remove');
+      remover.textContent = tr('Remover', lang);
+      remover.addEventListener('click', () => {
+        cart.splice(cart.indexOf(item), 1);
+        saveCart(); renderQuote();
+        qEls.status.textContent = nome + ' ' + tr('removido da lista', lang);
       });
-      qEls.items.appendChild(li);
-    });
+      return li;
+    }));
     updateQuoteTotals();
   }
-  const shortNum = n => n >= 1000 ? (Math.round(n / 100) / 10).toLocaleString(LOCALES[qLang()]) + 'k' : String(n);
   function updateQuoteTotals() {
     const lang = qLang();
     qEls.weight.textContent = quoteWeightText();
-    document.querySelectorAll('.add-btn').forEach(b => {
-      const n = quote[b.dataset.add];
-      const label = tr(b.dataset.add, lang);
-      b.classList.toggle('in-list', !!n);
-      b.textContent = n ? tr('No carrinho', lang) + ' (' + shortNum(n) + ')' : tr('Adicionar ao carrinho', lang);
-      b.setAttribute('aria-label', n
-        ? tr('No carrinho', lang) + ' (' + qNum(n) + '): ' + label + '. ' + tr('Adicionar mais um', lang)
-        : tr('Adicionar ao carrinho', lang) + ': ' + label);
-    });
-    pj.pjVer.hidden = !quote[pj.pjAdd.dataset.add];
-    // Cartões: selo com a quantidade que já está no carrinho
+    pj.pjVer.hidden = !cart.some(i => i.p === pj.pjAdd.dataset.add);
+    // Cards: selo "No carrinho" quando o produto já está na lista
     productCards.forEach(card => {
       const botao = card.querySelector('.view-btn');
       if (!botao) return;
-      const n = quote[botao.dataset.product], selo = card.querySelector('.no-carrinho');
+      const tem = cart.some(i => i.p === card._name), selo = card.querySelector('.no-carrinho');
       botao.setAttribute('aria-label', tr('Ver produto', lang) + ': ' + tr(botao.dataset.product, lang));
-      selo.hidden = !n;
-      selo.textContent = n ? tr('No carrinho', lang) + ' (' + shortNum(n) + ')' : '';
+      selo.hidden = !tem;
+      selo.textContent = tem ? tr('No carrinho', lang) : '';
     });
   }
-  document.querySelectorAll('.add-btn').forEach(b => b.addEventListener('click', () => {
-    const name = b.dataset.add;
-    // Abaixo de 100 soma 1; nas quantidades grandes o botão não altera (use o painel)
-    if (!(quote[name] > QUOTE_SMALL_MAX)) quote[name] = Math.min(QUOTE_SMALL_MAX, (quote[name] || 0) + 1);
-    saveQuote(); renderQuote();
-    qEls.fab.classList.remove('bump'); void qEls.fab.offsetWidth; qEls.fab.classList.add('bump');
-    pj.pjStatus.textContent = tr(name, qLang()) + ' ' + tr('adicionado ao carrinho', qLang());
-  }));
 
   let quoteReturnFocus = null;
   function openQuote(open) {
@@ -5245,27 +5439,27 @@
   document.getElementById('quoteClose').addEventListener('click', () => openQuote(false));
   qEls.backdrop.addEventListener('click', () => openQuote(false));
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    if (!qtyDlg.box.hidden) { closeQtyDialog(); return; }
-    if (qEls.panel.classList.contains('open')) openQuote(false);
+    if (e.key === 'Escape' && qEls.panel.classList.contains('open')) openQuote(false);
   });
-  document.getElementById('quoteClear').addEventListener('click', () => { quote = {}; saveQuote(); renderQuote(); });
+  document.getElementById('quoteClear').addEventListener('click', () => { cart = []; saveCart(); renderQuote(); });
   [qEls.name, qEls.city].forEach(el => el.addEventListener('input', () => {
     try { localStorage.setItem('gbb-quote-info', JSON.stringify({ name: qEls.name.value, city: qEls.city.value })); } catch (e) {}
   }));
+  // Mensagem do WhatsApp: "• Batata (Asterix) — Atacado — 100 × Saco de 25 kg", um produto por linha
   qEls.send.addEventListener('click', () => {
     const lang = qLang();
-    const lines = Object.entries(quote).map(([name, q]) =>
-      '• ' + tr(name, lang) + ' — ' + qNum(q) + ' × ' + tr(quoteCatalog[name].unit, lang));
+    const lines = cart.map(i => '• ' + nomeItem(i, lang) + ' — ' + tr(MODOS[i.m], lang) + ' — ' + qNum(i.q) + ' × ' + tr(i.e, lang));
     let msg = tr('Olá! Gostaria de uma cotação dos seguintes produtos:', lang) + '\n\n' + lines.join('\n');
     const w = quoteWeightText();
     const colon = lang === 'fr' ? ' : ' : ': '; // francês usa espaço antes dos dois-pontos
     if (w !== '—') msg += '\n\n' + tr('Peso aproximado', lang) + colon + w;
     if (qEls.name.value.trim()) msg += '\n' + tr('Nome/Empresa', lang) + colon + qEls.name.value.trim();
     if (qEls.city.value.trim()) msg += '\n' + tr('Cidade/UF', lang) + colon + qEls.city.value.trim();
+    msg += '\n\n' + tr('Sei que a entrega depende de carga mínima. Podemos acertar volumes e frete por aqui?', lang);
     window.open(waBase + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   });
-  document.addEventListener('langchange', renderQuote);
+  document.addEventListener('langchange', () => { rotularCards(); renderQuote(); });
+  rotularCards();
   renderQuote();
 
   // Menu de tela cheia (telas menores)
