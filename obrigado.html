@@ -6,6 +6,7 @@
 <title>Obrigado pelo pedido | Grupo BB</title>
 <!-- Página de agradecimento depois do carrinho: não deve aparecer no Google -->
 <meta name="robots" content="noindex">
+<meta name="description" content="Seu pedido ao Grupo B.B. Agronegócios está pronto no WhatsApp. Veja o resumo e os próximos passos: conferência, frete, entrega e pagamento.">
 <meta name="theme-color" content="#0b0b0a">
 <link rel="icon" type="image/png" href="/img/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=4">
@@ -56,6 +57,12 @@
   .ajuda { color: var(--muted); font-size: .92rem; }
   .ajuda a { color: var(--gold-light); }
   [hidden] { display: none !important; }
+  /* Trilha de navegação (breadcrumb) */
+  .trilha ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; list-style: none; margin: 0 0 22px; font-size: .875rem; color: rgba(255,255,255,.7); }
+  .trilha li + li::before { content: "›"; margin-right: 8px; color: var(--gold-light); }
+  .trilha a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 3px; }
+  .trilha a:hover { text-decoration-color: var(--gold-light); }
+  .trilha a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
   @media (max-width: 480px) { .acoes { flex-direction: column; } .btn { width: 100%; } }
 </style>
 </head>
@@ -67,6 +74,9 @@
     <a class="logo" href="/" aria-label="Grupo B.B. Agronegócios — voltar para o site">
       <img src="/img/marca/cabecalho/grupo-bb-negativo-242.png" srcset="/img/marca/cabecalho/grupo-bb-negativo-242.png 1x, /img/marca/cabecalho/grupo-bb-negativo-363.png 1.5x" alt="Grupo B.B. Agronegócios" width="180" height="77">
     </a>
+    <nav class="trilha" aria-label="Você está em" id="trilha">
+      <ol><li><a href="/" data-t="inicio">Início</a></li><li aria-current="page" data-t="pedido">Pedido</li></ol>
+    </nav>
     <div class="selo" aria-hidden="true">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
     </div>
@@ -117,25 +127,25 @@
 
   // Mesmo idioma escolhido no site (português se não houver escolha)
   const T = {
-    en: { titulo: 'Thank you! Your order is ready on WhatsApp.', lead: 'To finish, tap send in the chat that opened. If it did not open, use the button below.',
+    en: { inicio: 'Home', pedido: 'Order', trilha: 'You are here', titulo: 'Thank you! Your order is ready on WhatsApp.', lead: 'To finish, tap send in the chat that opened. If it did not open, use the button below.',
           passos: 'Next steps', p1: 'Send the message on WhatsApp', p1d: 'Your order only reaches our team after you tap send.',
           p2: 'Our team reviews the order', p2d: 'We confirm availability, volumes and freight. Delivery depends on a minimum load.',
           p3: 'We arrange delivery and payment', p3d: 'Delivery to your address or pickup at the company. Payment by bank slip or transfer.',
           resumo: 'Order summary', abrir: 'Open WhatsApp again', voltar: 'Back to the site', ajuda: 'Questions? Our WhatsApp is open 24 hours:',
           title: 'Thank you for your order | Grupo BB' },
-    es: { titulo: '¡Gracias! Su pedido está listo en WhatsApp.', lead: 'Para terminar, toque enviar en la conversación que se abrió. Si no se abrió, use el botón de abajo.',
+    es: { inicio: 'Inicio', pedido: 'Pedido', trilha: 'Usted está en', titulo: '¡Gracias! Su pedido está listo en WhatsApp.', lead: 'Para terminar, toque enviar en la conversación que se abrió. Si no se abrió, use el botón de abajo.',
           passos: 'Próximos pasos', p1: 'Envíe el mensaje por WhatsApp', p1d: 'El pedido solo llega a nuestro equipo después de que usted toca enviar.',
           p2: 'Nuestro equipo revisa el pedido', p2d: 'Confirmamos disponibilidad, volúmenes y flete. La entrega depende de una carga mínima.',
           p3: 'Acordamos entrega y pago', p3d: 'Entrega en su dirección o retiro en la empresa. Pago con boleto o transferencia.',
           resumo: 'Resumen del pedido', abrir: 'Abrir WhatsApp de nuevo', voltar: 'Volver al sitio', ajuda: '¿Dudas? Nuestro WhatsApp atiende 24 horas:',
           title: 'Gracias por su pedido | Grupo BB' },
-    fr: { titulo: 'Merci ! Votre commande est prête sur WhatsApp.', lead: "Pour terminer, appuyez sur envoyer dans la conversation ouverte. Si elle ne s'est pas ouverte, utilisez le bouton ci-dessous.",
+    fr: { inicio: 'Accueil', pedido: 'Commande', trilha: 'Vous êtes ici', titulo: 'Merci ! Votre commande est prête sur WhatsApp.', lead: "Pour terminer, appuyez sur envoyer dans la conversation ouverte. Si elle ne s'est pas ouverte, utilisez le bouton ci-dessous.",
           passos: 'Prochaines étapes', p1: 'Envoyez le message sur WhatsApp', p1d: "La commande n'arrive à notre équipe qu'après avoir appuyé sur envoyer.",
           p2: 'Notre équipe vérifie la commande', p2d: 'Nous confirmons la disponibilité, les volumes et le fret. La livraison dépend d\'une charge minimale.',
           p3: 'Nous convenons de la livraison et du paiement', p3d: "Livraison à votre adresse ou retrait à l'entreprise. Paiement par boleto ou virement.",
           resumo: 'Résumé de la commande', abrir: 'Rouvrir WhatsApp', voltar: 'Retour au site', ajuda: 'Des questions ? Notre WhatsApp répond 24 h/24 :',
           title: 'Merci pour votre commande | Grupo BB' },
-    nl: { titulo: 'Bedankt! Uw bestelling staat klaar in WhatsApp.', lead: 'Tik om af te ronden op verzenden in het gesprek dat werd geopend. Is het niet geopend? Gebruik dan de knop hieronder.',
+    nl: { inicio: 'Home', pedido: 'Bestelling', trilha: 'U bent hier', titulo: 'Bedankt! Uw bestelling staat klaar in WhatsApp.', lead: 'Tik om af te ronden op verzenden in het gesprek dat werd geopend. Is het niet geopend? Gebruik dan de knop hieronder.',
           passos: 'Volgende stappen', p1: 'Verstuur het bericht via WhatsApp', p1d: 'De bestelling bereikt ons team pas nadat u op verzenden tikt.',
           p2: 'Ons team controleert de bestelling', p2d: 'We bevestigen beschikbaarheid, volumes en vracht. Levering hangt af van een minimale lading.',
           p3: 'We spreken levering en betaling af', p3d: 'Levering op uw adres of ophalen bij het bedrijf. Betaling per boleto of overschrijving.',
@@ -148,6 +158,7 @@
     document.documentElement.lang = lang;
     document.title = T[lang].title;
     document.querySelectorAll('[data-t]').forEach(el => { if (T[lang][el.dataset.t]) el.textContent = T[lang][el.dataset.t]; });
+    document.getElementById('trilha').setAttribute('aria-label', T[lang].trilha);
   }
 </script>
 </body>
