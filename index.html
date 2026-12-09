@@ -1018,16 +1018,8 @@
   .pj-cat { padding-right: 52px; font-size: .95rem; font-weight: 600; color: var(--gold-dark); }
   .pj-info h3 { margin: 2px 0 6px; padding-right: 52px; font: 500 clamp(1.8rem, 1.5rem + 1vw, 2.4rem)/1.15 var(--fonte-titulo); outline: none; }
   .pj .product-pack { font-size: .95rem; padding: 5px 12px; }
-  .pj-nutri { margin-top: 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .pj-nutri summary {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0;
-    font: 600 1rem/1.3 var(--fonte-texto); cursor: pointer; list-style: none;
-  }
-  .pj-nutri summary::-webkit-details-marker { display: none; }
-  .pj-nutri summary::after { content: "+"; font: 400 1.4rem/1 var(--fonte-texto); color: var(--gold-dark); transition: transform .2s; }
-  .pj-nutri[open] summary::after { transform: rotate(45deg); }
-  .pj-nutri summary:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
-  .pj-nutri[open] { padding-bottom: 14px; }
+  .pj-nutri { margin-top: 26px; }
+  .pj-nutri h4 { margin-bottom: 8px; font: 600 1.05rem/1.3 var(--fonte-texto); }
   .pj-nutri table { width: 100%; border-collapse: collapse; }
   .pj-nutri caption { text-align: left; font-size: .88rem; color: var(--muted); padding-bottom: 8px; }
   .pj-nutri th, .pj-nutri td { padding: 8px 0; border-top: 1px solid var(--line); font-weight: 400; text-align: left; }
@@ -2029,11 +2021,11 @@
           <p class="pj-cat" id="pjCat"></p>
           <h3 id="pjNome" tabindex="-1"></h3>
           <div id="pjPack"></div>
-          <details class="pj-nutri" id="pjNutri">
-            <summary>Informação nutricional</summary>
+          <div class="pj-nutri" id="pjNutri">
+            <h4>Informação nutricional</h4>
             <table><caption>Porção de 100 g</caption><tbody id="pjNutriLinhas"></tbody></table>
             <p class="nutri-note" id="pjFonte"></p>
-          </details>
+          </div>
           <div class="pj-acoes">
             <button type="button" class="add-btn" id="pjAdd" data-add="Batata">Adicionar ao carrinho</button>
             <button type="button" class="pj-ver" id="pjVer" hidden>Ver carrinho</button>
@@ -2541,6 +2533,7 @@
     'Produto anterior': ['Previous product', 'Producto anterior'],
     'Próximo produto': ['Next product', 'Producto siguiente'],
     'Ver produto': ["View product", "Ver producto"],
+    "Todas as qualidades": ["All grades", "Todas las calidades"],
     "Adicionar": ["Add", "Añadir"],
     "Atacado": ["Wholesale", "Mayorista"],
     "Varejo": ["Retail", "Minorista"],
@@ -3122,6 +3115,7 @@
     'Produto anterior': "Produit précédent",
     'Próximo produto': "Produit suivant",
     'Ver produto': "Voir le produit",
+    "Todas as qualidades": "Toutes les qualités",
     "Adicionar": "Ajouter",
     "Atacado": "Gros",
     "Varejo": "Détail",
@@ -3684,6 +3678,7 @@
     'Produto anterior': "Vorig product",
     'Próximo produto': "Volgend product",
     'Ver produto': "Bekijk product",
+    "Todas as qualidades": "Alle kwaliteiten",
     "Adicionar": "Toevoegen",
     "Atacado": "Groothandel",
     "Varejo": "Detailhandel",
@@ -4901,7 +4896,6 @@
     pj.pjNome.textContent = tr(nome, lang);
     const modos = card.querySelector('.product-modos');
     pj.pjPack.replaceChildren(...(modos ? [modos.cloneNode(true)] : []));
-    pj.pjNutri.open = false; // a informação nutricional começa recolhida
 
     const valores = NUTRI[nome];
     pj.pjNutri.hidden = !valores;
@@ -5194,14 +5188,14 @@
   //   varejo: bandejas e pacotes embalados, para supermercados (venda presencial).
   // emb: embalagens possíveis; tipos: variedades. Quando a embalagem muda conforme o tipo, emb é { tipo: [...] }.
   // Fontes: tabela de varejo da empresa (nov/2026, sem os preços) e lista dos produtos do atacado (abacate, batata,
-  // laranja pera rio, cebola e morango). [CONFIRMAR COM A EMPRESA] os tipos de abacate do atacado, a caixa de 18 kg
-  // e as embalagens que não vieram na tabela (morango, batata-doce, inhame, gengibre, repolho e abacaxi seguem o que
+  // laranja pera rio, cebola e morango; abacate e batata em "todas as qualidades"). [CONFIRMAR COM A EMPRESA] a caixa
+  // de 18 kg e as embalagens que não vieram na tabela (morango, batata-doce, inhame, gengibre, repolho e abacaxi seguem o que
   // o site já informava). Para mudar um produto, basta editar a linha dele aqui.
   const VENDA = {
-    'Batata':           { atacado: { emb: ['Saco de 25 kg'], tipos: ['Asterix', 'Bolinha'] },
+    'Batata':           { atacado: { emb: ['Saco de 25 kg'], tipos: ['Todas as qualidades'] },
                           varejo:  { emb: ['Pacote de 1 kg'], tipos: ['Asterix', 'Bolinha'] } },
     'Morango':          { atacado: { emb: ['Pacote de 1 kg'] } },
-    'Abacate':          { atacado: { emb: ['Caixa de 18 kg'], tipos: ['Breda', 'Margarida', 'Fortuna', 'Quintal', 'Hass'] },
+    'Abacate':          { atacado: { emb: ['Caixa de 18 kg'], tipos: ['Todas as qualidades'] },
                           varejo:  { emb: ['Pacote de 1 kg'], tipos: ['Baby'] } },
     'Cebola':           { atacado: { emb: ['Saco de 20 kg'] }, varejo: { emb: ['Pacote de 1 kg'] } },
     'Batata-doce':      { varejo:  { emb: ['Saco de 20 kg'] } },
