@@ -348,11 +348,18 @@
 
   /* Nossa história: foto até a borda da tela, texto curto e os marcos em painéis de foto */
   .historia { padding-top: 0; }
-  .historia-abre { display: grid; grid-template-columns: 46% 1fr; align-items: center; }
+  /* a coluna da foto para de crescer em 680 px: em telas largas a foto ampliava demais e a batata saía do quadro */
+  .historia-abre { display: grid; grid-template-columns: min(46%, 680px) 1fr; align-items: center; }
   /* Só a base da foto se dissolve no preto, embaixo da batata */
-  .historia-foto { position: relative; height: clamp(440px, 72vh, 680px); margin: 0; overflow: hidden; }
-  /* a batata fica a 48% da largura e 60% da altura da foto: este recorte a deixa no meio do quadro */
-  .historia-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 90%; }
+  /* --w: largura do quadro (46% da tela); --h: altura, que acompanha a largura (até 86% da altura da tela) para o
+     quadro não ficar largo e baixo demais em telas largas e a batata caber inteira. Em variáveis para o recorte. */
+  .historia-foto { --w: min(46vw, 680px); --h: clamp(440px, min(.95 * var(--w), 86vh), 780px); position: relative; height: var(--h); margin: 0; overflow: hidden; }
+  /* A batata fica a 57% da altura da foto (4:5, então a foto mede 1,25 × a largura do quadro). O recorte desce a foto
+     até a batata cair no meio do quadro em qualquer largura de tela, sem deixar sobrar borda em cima nem embaixo. */
+  .historia-foto img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    object-position: 50% clamp(calc(var(--h) - 1.25 * var(--w)), calc(var(--h) / 2 - .7125 * var(--w)), 0px);
+  }
   .historia-foto::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(to bottom, rgba(11,11,10,0) 72%, var(--black));
@@ -393,7 +400,7 @@
   }
   @media (max-width: 900px) {
     .historia-abre { grid-template-columns: 1fr; }
-    .historia-foto { height: clamp(320px, 92vw, 560px); }
+    .historia-foto { --w: 100vw; --h: clamp(320px, 92vw, 560px); }
     .historia-foto::after { background: linear-gradient(to bottom, rgba(11,11,10,0) 62%, var(--black)); }
     .historia-texto { padding: 2.25rem var(--gutter) 0; }
   }
@@ -1650,7 +1657,7 @@
         <li class="marco is-open">
           <img src="img/campo/origem-batata-colhida.jpeg" alt="" loading="lazy" width="1280" height="1600">
           <p class="marco-ano">2010</p>
-          <div class="marco-texto" id="marco1"><div><h3>A fundação</h3><p>Quatro produtores rurais criam a empresa para vender, transportar e beneficiar a própria produção, a começar pela batata.</p></div></div>
+          <div class="marco-texto" id="marco1"><div><h3>A fundação</h3><p>Quatro produtores rurais criam a empresa para vender, transportar e beneficiar a própria produção.</p></div></div>
           <button type="button" aria-label="A fundação" aria-expanded="true" aria-controls="marco1"></button>
         </li>
         <li class="marco">
@@ -2625,7 +2632,7 @@
     'Fundadores': ['Founders', 'Fundadores'],
     'Divino Bueno, Edilson Lodi, Michel Costa e Nelson Nampo': ['Divino Bueno, Edilson Lodi, Michel Costa and Nelson Nampo', 'Divino Bueno, Edilson Lodi, Michel Costa y Nelson Nampo'],
     'A fundação': ['The founding', 'La fundación'],
-    "Quatro produtores rurais criam a empresa para vender, transportar e beneficiar a própria produção, a começar pela batata.": ["Four farmers set up the company to sell, transport and process their own produce, starting with potatoes.", "Cuatro productores rurales crean la empresa para vender, transportar y procesar su propia producción, empezando por la papa."],
+    "Quatro produtores rurais criam a empresa para vender, transportar e beneficiar a própria produção.": ["Four farmers set up the company to sell, transport and process their own produce.", "Cuatro productores rurales crean la empresa para vender, transportar y procesar su propia producción."],
     'Estrutura': ['Infrastructure', 'Estructura'],
     "A sede própria": ["Our own headquarters", "La sede propia"],
     "Com a compra do imóvel da matriz, em Bueno Brandão (MG), a empresa ganha uma base própria para crescer.": ["Buying the headquarters property in Bueno Brandão (MG) gives the company its own base to grow from.", "Con la compra del inmueble de la sede, en Bueno Brandão (MG), la empresa gana una base propia para crecer."],
@@ -3169,7 +3176,7 @@
     'Fundadores': "Fondateurs",
     'Divino Bueno, Edilson Lodi, Michel Costa e Nelson Nampo': "Divino Bueno, Edilson Lodi, Michel Costa et Nelson Nampo",
     'A fundação': "La fondation",
-    "Quatro produtores rurais criam a empresa para vender, transportar e beneficiar a própria produção, a começar pela batata.": "Quatre producteurs créent l'entreprise pour vendre, transporter et conditionner leur propre production, à commencer par la pomme de terre.",
+    "Quatro produtores rurais criam a empresa para vender, transportar e beneficiar a própria produção.": "Quatre producteurs créent l'entreprise pour vendre, transporter et conditionner leur propre production.",
     'Estrutura': "Infrastructure",
     "A sede própria": "Un siège à nous",
     "Com a compra do imóvel da matriz, em Bueno Brandão (MG), a empresa ganha uma base própria para crescer.": "Avec l'achat du siège à Bueno Brandão (MG), l'entreprise se dote d'une base à elle pour grandir.",
@@ -3690,7 +3697,7 @@
     'Fundadores': "Oprichters",
     'Divino Bueno, Edilson Lodi, Michel Costa e Nelson Nampo': "Divino Bueno, Edilson Lodi, Michel Costa en Nelson Nampo",
     'A fundação': "De oprichting",
-    "Quatro produtores rurais criam a empresa para vender, transportar e beneficiar a própria produção, a começar pela batata.": "Vier boeren richten het bedrijf op om hun eigen oogst te verkopen, te vervoeren en te verwerken, te beginnen met de aardappel.",
+    "Quatro produtores rurais criam a empresa para vender, transportar e beneficiar a própria produção.": "Vier boeren richten het bedrijf op om hun eigen oogst te verkopen, te vervoeren en te verwerken.",
     'Estrutura': "Infrastructuur",
     "A sede própria": "Een eigen hoofdkantoor",
     "Com a compra do imóvel da matriz, em Bueno Brandão (MG), a empresa ganha uma base própria para crescer.": "Met de aankoop van het pand van het hoofdkantoor in Bueno Brandão (MG) krijgt het bedrijf een eigen basis om te groeien.",
