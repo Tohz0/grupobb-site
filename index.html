@@ -349,16 +349,13 @@
   /* Nossa história: foto até a borda da tela, texto curto e os marcos em painéis de foto */
   .historia { padding-top: 0; }
   .historia-abre { display: grid; grid-template-columns: 46% 1fr; align-items: center; }
-  /* A foto não tem borda dura: se dissolve no preto em cima, embaixo e do lado do texto (como em "Como tudo
-     começou" do outro site), para foto e texto formarem um bloco só */
+  /* Só a base da foto se dissolve no preto, embaixo da batata */
   .historia-foto { position: relative; height: clamp(440px, 72vh, 680px); margin: 0; overflow: hidden; }
   /* a batata fica a 48% da largura e 60% da altura da foto: este recorte a deixa no meio do quadro */
   .historia-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 90%; }
   .historia-foto::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background:
-      linear-gradient(to bottom, var(--black), rgba(11,11,10,0) 16%, rgba(11,11,10,0) 80%, var(--black)),
-      linear-gradient(to right, rgba(11,11,10,0) 72%, rgba(11,11,10,.6) 90%, var(--black));
+    background: linear-gradient(to bottom, rgba(11,11,10,0) 72%, var(--black));
   }
   .historia-texto { padding: 3rem var(--gutter) 3rem clamp(2.5rem, 6vw, 7rem); max-width: 48rem; }
   .historia-texto h2 { font-size: clamp(2.2rem, 1.1rem + 3.3vw, 4.1rem); line-height: 1.06; letter-spacing: -.02em; margin-bottom: 1.35rem; max-width: 15ch; }
@@ -397,8 +394,7 @@
   @media (max-width: 900px) {
     .historia-abre { grid-template-columns: 1fr; }
     .historia-foto { height: clamp(320px, 92vw, 560px); }
-    /* celular: o texto vem embaixo, então só a base (e um pouco do topo) se dissolve */
-    .historia-foto::after { background: linear-gradient(to bottom, var(--black), rgba(11,11,10,0) 14%, rgba(11,11,10,0) 62%, var(--black)); }
+    .historia-foto::after { background: linear-gradient(to bottom, rgba(11,11,10,0) 62%, var(--black)); }
     .historia-texto { padding: 2.25rem var(--gutter) 0; }
   }
   @media (max-width: 1100px) {
