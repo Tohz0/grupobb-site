@@ -5538,11 +5538,21 @@
     let msg = tr('Olá! Gostaria de uma cotação dos seguintes produtos:', lang) + '\n\n' + lines.join('\n');
     const w = quoteWeightText();
     const colon = lang === 'fr' ? ' : ' : ': '; // francês usa espaço antes dos dois-pontos
-    if (w !== '—') msg += '\n\n' + tr('Peso aproximado', lang) + colon + w;
-    if (qEls.name.value.trim()) msg += '\n' + tr('Nome/Empresa', lang) + colon + qEls.name.value.trim();
-    if (qEls.city.value.trim()) msg += '\n' + tr('Cidade/UF', lang) + colon + qEls.city.value.trim();
+    const extra = [];
+    if (w !== '—') extra.push(tr('Peso aproximado', lang) + colon + w);
+    if (qEls.name.value.trim()) extra.push(tr('Nome/Empresa', lang) + colon + qEls.name.value.trim());
+    if (qEls.city.value.trim()) extra.push(tr('Cidade/UF', lang) + colon + qEls.city.value.trim());
+    if (extra.length) msg += '\n\n' + extra.join('\n');
     msg += '\n\n' + tr('Sei que a entrega depende de carga mínima. Podemos acertar volumes e frete por aqui?', lang);
-    window.open(waBase + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    const url = waBase + '?text=' + encodeURIComponent(msg);
+    // Página de obrigado: guarda o pedido (resumo e botão "Abrir o WhatsApp de novo"), esvazia o carrinho,
+    // abre o WhatsApp numa aba nova e leva esta aba para obrigado.html.
+    try { localStorage.setItem('gbb-ultimo-pedido', JSON.stringify({ msg, itens: lines, extra: extra.join('\n'), lang, data: Date.now() })); } catch (e) {}
+    const aba = window.open(url, '_blank');
+    if (!aba) { location.href = url; return; } // navegador bloqueou a aba nova: abre o WhatsApp aqui mesmo, sem perder o pedido
+    aba.opener = null;
+    cart = []; saveCart(); renderQuote();
+    location.href = 'obrigado.html';
   });
   document.addEventListener('langchange', () => { rotularCards(); renderQuote(); });
   rotularCards();
