@@ -847,6 +847,7 @@
     background: #fff; color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.35); overflow-y: auto; overscroll-behavior: contain;
   }
   .add-dlg[open] { animation: pj-entra .22s var(--ease); }
+  .add-dlg:focus { outline: none; }
   .add-dlg::backdrop { background: rgba(8,8,7,.6); }
   .add-dlg form { display: grid; gap: 18px; padding: 22px 24px 24px; }
   .add-topo { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
@@ -2051,7 +2052,7 @@
     </dialog>
 
     <!-- Adicionar ao carrinho: o cliente escolhe atacado ou varejo, o tipo, a embalagem e a quantidade -->
-    <dialog class="add-dlg" id="addDlg" aria-labelledby="addNome">
+    <dialog class="add-dlg" id="addDlg" aria-labelledby="addNome" tabindex="-1">
       <form id="addForm" novalidate>
         <div class="add-topo">
           <img id="addFoto" alt="" width="64" height="64">
@@ -5344,8 +5345,8 @@
     atualizarTipos();
     ad.addQtd.value = 1;
     ad.addDlg.showModal();
-    ad.addQtd.focus();
-    ad.addQtd.select();
+    // sem foco no campo de quantidade: ele só é editado quando o cliente clica nele (no celular, não abre o teclado)
+    ad.addDlg.focus();
   }
   ad.addModos.addEventListener('change', atualizarTipos);
   ad.addTipo.addEventListener('change', atualizarEmb);
