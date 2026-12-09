@@ -1025,6 +1025,37 @@
 
   /* Clientes / Confiança */
   .trust { background: var(--paper); }
+  /* Foto de fundo de "Para quem trabalhamos": cobre a seção desde o topo e se dissolve na cor dela (--paper) em cima
+     e embaixo, sem corte. No computador vai do quase sólido à esquerda (onde fica o texto) até a foto aparecer à
+     direita; no celular o texto ocupa a largura toda, então o escurecimento é por igual. Aqui os números ficam
+     direto sobre a foto (no outro site havia um painel escuro), por isso a direita escurece um pouco mais. */
+  .trust-topo {
+    position: relative; isolation: isolate; overflow: hidden;
+    margin-top: calc(-1 * var(--section-y)); padding-block: var(--section-y);
+  }
+  .trust-topo > .container { position: relative; z-index: 1; }
+  /* legendas dos números um pouco mais claras, porque ficam sobre a parte da foto que aparece */
+  .trust-topo .big-numbers span { color: rgba(243,242,238,.86); text-shadow: 0 1px 10px rgba(21,22,19,.85); }
+  .trust-fundo { position: absolute; inset: -1.5rem 0; z-index: 0; background: var(--paper); }
+  .trust-fundo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+  .trust-fundo::after {
+    --degrade-cor: var(--paper);
+    /* as pontas ficam na cor cheia por um trecho (7%), porque a foto anda um pouco com a rolagem */
+    --fundo-borda: linear-gradient(to bottom, var(--degrade-cor) 7%, color-mix(in srgb, var(--degrade-cor) 0%, transparent) 36%,
+      color-mix(in srgb, var(--degrade-cor) 0%, transparent) 64%, var(--degrade-cor) 93%);
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: var(--fundo-borda), color-mix(in srgb, var(--degrade-cor) 80%, transparent);
+  }
+  @media (min-width: 1024px) {
+    .trust-fundo::after {
+      background: var(--fundo-borda), linear-gradient(to right,
+        color-mix(in srgb, var(--degrade-cor) 98%, transparent),
+        color-mix(in srgb, var(--degrade-cor) 90%, transparent) 30%,
+        color-mix(in srgb, var(--degrade-cor) 72%, transparent) 55%,
+        color-mix(in srgb, var(--degrade-cor) 62%, transparent) 80%,
+        color-mix(in srgb, var(--degrade-cor) 50%, transparent));
+    }
+  }
   .trust-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
   .client-list { list-style: none; margin-top: 32px; border-bottom: 1px solid var(--line); }
   .client-list li { display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
@@ -1906,6 +1937,13 @@
 
   <!-- CLIENTES E CONFIANÇA -->
   <section class="trust" id="clientes">
+    <!-- Para quem trabalhamos: sobre a foto do supermercado, que se dissolve na cor da seção (o mesmo fundo da
+         Comercialização do outro site) -->
+    <div class="trust-topo">
+    <div class="trust-fundo" id="trustFoto" aria-hidden="true">
+      <img src="img/galeria/40-supermercado-bh-2.jpg" srcset="img/galeria/40-supermercado-bh-2-640.jpg 640w, img/galeria/40-supermercado-bh-2.jpg 1280w"
+        sizes="100vw" width="1280" height="720" alt="" loading="lazy" decoding="async">
+    </div>
     <div class="container trust-grid">
       <div class="reveal">
         <span class="eyebrow">Para quem trabalhamos</span>
@@ -1931,6 +1969,7 @@
         <div><strong>24h</strong><span>de atendimento por WhatsApp e celular</span></div>
         <div class="wide"><strong>Todo o Brasil</strong><span>Presença nas principais capitais e polos, com exportação para Venezuela e Guiana Francesa.</span></div>
       </div>
+    </div>
     </div>
 
     <!-- Destaque: geladeira Hortifrut Especiais nos supermercados -->
@@ -5197,9 +5236,9 @@
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // Sustentabilidade: a foto anda até uns 20 px com a rolagem, só no computador com mouse
-  (() => {
-    const foto = document.getElementById('sustFoto');
+  // Sustentabilidade e Para quem trabalhamos: a foto anda até uns 20 px com a rolagem, só no computador com mouse
+  ['sustFoto', 'trustFoto'].forEach(id => {
+    const foto = document.getElementById(id);
     const secao = foto.parentElement;
     const comMouse = window.matchMedia('(hover: hover) and (pointer: fine)');
     const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -5218,14 +5257,14 @@
     reduzir.addEventListener('change', pedir);
     comMouse.addEventListener('change', pedir);
     pedir();
-  })();
+  });
 
   // Rolagem que centraliza: quando a pessoa para de rolar perto de um bloco, a página completa o movimento e o deixa
   // no centro da tela (ou encosta o começo dele no topo, se for maior que a tela). Só age no sentido em que a pessoa
   // já ia, nunca puxa de volta, e para na hora se ela mexer na roda, no toque ou no teclado.
   (() => {
     const CABECALHO = 72, ALCANCE = .24; // fração da tela que a página pode completar sozinha
-    const blocos = [...document.querySelectorAll('.marcos, .mvv > .container, .sustentabilidade, .fazemos__percurso, #produtos > .container, #clientes > .container > *, #galeria > .container, .feature-videos, .comprar, .faq > .container, .map-block')];
+    const blocos = [...document.querySelectorAll('.marcos, .mvv > .container, .sustentabilidade, .fazemos__percurso, #produtos > .container, #clientes .container > *, #galeria > .container, .feature-videos, .comprar, .faq > .container, .map-block')];
     const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)');
     let anterior = scrollY, sentido = 0, espera = 0, quadro = 0, tocando = false;
     // posição da página que deixa o bloco no lugar certo
