@@ -1003,7 +1003,9 @@
   #produtos .product-img { border-bottom: 1px solid var(--line); }
   /* Lista recolhida: mostra só as primeiras fileiras até clicar em "Ver todos os produtos" */
   #produtos .product.is-recolhido { display: none; }
-  .product-more:not([hidden]) { display: flex; justify-content: center; margin-top: clamp(24px, 3vw, 36px); }
+  .product-more:not([hidden]) { grid-column: 1 / -1; display: flex; justify-content: center; padding-block: clamp(4px, 1vw, 12px); }
+  /* "Outro produto?" ocupa a linha inteira em qualquer tela, logo abaixo do botão */
+  #produtos .product.other { grid-column: 1 / -1; }
   .product-more [hidden] { display: none; }
   /* "Outro produto?" fecha a lista como uma faixa */
   @media (min-width: 961px) {
@@ -1836,6 +1838,13 @@
             <img class="product-img" src="img/produtos/gengibre-640.jpg" srcset="img/produtos/gengibre-640.jpg 640w, img/produtos/gengibre-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Gengibre embalado em bandeja com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
             <div class="product-body"><div><h4>Gengibre</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Bandejas de 250 g</span></div><button type="button" class="view-btn" data-product="Gengibre" aria-haspopup="dialog">Ver produto</button></div>
           </article>
+          <!-- Na lista completa (sem filtro e sem pesquisa) aparecem só as primeiras fileiras; o botão abre o resto.
+               Fica dentro da grade, numa linha inteira, logo antes do "Outro produto?" -->
+          <div class="product-more" id="productMore" hidden>
+            <button type="button" class="btn btn-outline-dark" id="productMoreBtn" aria-expanded="false" aria-controls="productGrid">
+              <span class="pm-mais">Ver todos os produtos</span><span class="pm-total"></span><span class="pm-menos" hidden>Mostrar menos</span>
+            </button>
+          </div>
           <article class="product other">
             <div class="product-body">
               <h4>Outro produto?</h4>
@@ -1843,12 +1852,6 @@
               <a class="quote-btn" target="_blank" rel="noopener">Falar no WhatsApp</a>
             </div>
           </article>
-        </div>
-        <!-- Na lista completa (sem filtro e sem pesquisa) aparecem só as primeiras fileiras; o botão abre o resto -->
-        <div class="product-more" id="productMore" hidden>
-          <button type="button" class="btn btn-outline-dark" id="productMoreBtn" aria-expanded="false" aria-controls="productGrid">
-            <span class="pm-mais">Ver todos os produtos</span><span class="pm-total"></span><span class="pm-menos" hidden>Mostrar menos</span>
-          </button>
         </div>
       </div>
     </div>
@@ -4391,7 +4394,7 @@
   const searchInfo = document.getElementById('productSearchInfo');
   let currentFilter = 'todos';
   // "Ver todos os produtos": sem filtro e sem pesquisa, a lista começa com 3 fileiras
-  // (9 produtos no computador, 5 + "Outro produto?" no celular). Os recolhidos continuam
+  // (9 produtos no computador, 6 no celular). Os recolhidos continuam
   // na navegação da janela do produto, porque não usam o atributo hidden.
   const productMore = document.getElementById('productMore');
   const productMoreBtn = document.getElementById('productMoreBtn');
@@ -4399,7 +4402,7 @@
   let listaAberta = false;
   function recolherLista() {
     const listaCompleta = currentFilter === 'todos' && !searchInput.value.trim();
-    const limite = telaLarga.matches ? 9 : 5;
+    const limite = telaLarga.matches ? 9 : 6;
     const visiveis = productCards.filter(c => c.dataset.cat !== 'sempre' && !c.hidden);
     visiveis.forEach((c, i) => c.classList.toggle('is-recolhido', listaCompleta && !listaAberta && i >= limite));
     productMore.hidden = !listaCompleta || visiveis.length <= limite;
