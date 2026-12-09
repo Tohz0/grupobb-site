@@ -412,16 +412,19 @@
   .mvv-item h3 { font: 600 1rem/1.6 var(--fonte-texto); color: var(--gold-light); }
   .mvv-item p { color: var(--text-soft); }
   .mvv-missao p { font: 500 clamp(1.35rem, 1.05rem + .9vw, 1.75rem)/1.35 var(--fonte-titulo); color: var(--ink); text-wrap: pretty; }
-  .values { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
-  .values li { font: 500 1.2rem/1.3 var(--fonte-titulo); color: var(--ink); }
+  /* Valores: o nome em letra de título e, embaixo, o que ele quer dizer na prática */
+  .values { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; }
+  .values li { display: grid; gap: 6px; align-content: start; }
+  .values strong { font: 500 1.2rem/1.3 var(--fonte-titulo); color: var(--ink); }
+  .values span { color: var(--text-soft); font-size: .9688rem; line-height: 1.55; }
   @media (max-width: 860px) {
     .mvv-grade { grid-template-columns: minmax(0, 1fr); gap: 36px; }
     .mvv-foto { aspect-ratio: 4 / 3; }
   }
   @media (max-width: 560px) {
     .mvv-item { grid-template-columns: minmax(0, 1fr); padding: 22px 0; }
-    .values { gap: 12px 18px; }
-    .values li { font-size: 1.1rem; }
+    .values { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .values strong { font-size: 1.1rem; }
   }
   /* Sustentabilidade: foto na largura toda, texto na parte de baixo */
   .sustentabilidade {
@@ -1688,15 +1691,15 @@
         </div>
         <div class="mvv-item reveal">
           <h3>Visão</h3>
-          <p>Já presentes em todos os estados brasileiros, queremos expandir as exportações a nível global — caminho iniciado pela filial de Boa Vista (RR), que já atende Venezuela e Guiana Francesa.</p>
+          <p>Levar os produtos do Grupo BB a mais países. A empresa já vende para todos os estados do Brasil, com frota própria, e, a partir da filial de Boa Vista (RR), já exporta para a Venezuela e a Guiana Francesa.</p>
         </div>
         <div class="mvv-item reveal">
           <h3>Valores</h3>
           <ul class="values">
-            <li>Honestidade</li>
-            <li>Excelência nas atividades</li>
-            <li>Preço justo</li>
-            <li>Qualidade nos produtos</li>
+            <li><strong>Honestidade</strong><span>Todo negócio é formalizado em contrato, para que cliente e produtor saibam exatamente o que foi combinado.</span></li>
+            <li><strong>Trabalho bem feito</strong><span>Cada setor tem um responsável que acompanha de perto o trabalho. Clientes e parceiros sempre sabem a quem recorrer.</span></li>
+            <li><strong>Preço justo</strong><span>O preço segue o mercado do dia e a tabela da Ceasa, uma referência que produtor e comprador também conhecem.</span></li>
+            <li><strong>Produto de qualidade</strong><span>As batatas são selecionadas e classificadas no galpão. As de qualidade mediana saem por um preço menor, e as que não servem são descartadas.</span></li>
           </ul>
         </div>
       </div>
@@ -2650,14 +2653,16 @@
       ['To produce and sell quality food sustainably, striving to serve every region of Brazil with excellence.',
        'Producir y comercializar alimentos de calidad de forma sostenible, buscando atender a todas las regiones de Brasil con excelencia.'],
     'Visão': ['Vision', 'Visión'],
-    'Já presentes em todos os estados brasileiros, queremos expandir as exportações a nível global — caminho iniciado pela filial de Boa Vista (RR), que já atende Venezuela e Guiana Francesa.':
-      ['Already present in every Brazilian state, we aim to expand our exports globally — a path that began with our Boa Vista (RR) branch, which already serves Venezuela and French Guiana.',
-       'Ya presentes en todos los estados brasileños, queremos expandir las exportaciones a nivel global — camino iniciado por la sucursal de Boa Vista (RR), que ya atiende a Venezuela y la Guayana Francesa.'],
     'Valores': ['Values', 'Valores'],
+    "Levar os produtos do Grupo BB a mais países. A empresa já vende para todos os estados do Brasil, com frota própria, e, a partir da filial de Boa Vista (RR), já exporta para a Venezuela e a Guiana Francesa.": ["To take Grupo BB's products to more countries. The company already sells to every Brazilian state with its own fleet and, from its Boa Vista (RR) branch, already exports to Venezuela and French Guiana.", "Llevar los productos del Grupo BB a más países. La empresa ya vende a todos los estados de Brasil, con flota propia, y, desde la sucursal de Boa Vista (RR), ya exporta a Venezuela y la Guayana Francesa."],
+    "Trabalho bem feito": ["Work done right", "Trabajo bien hecho"],
+    "Produto de qualidade": ["Quality products", "Producto de calidad"],
+    "Todo negócio é formalizado em contrato, para que cliente e produtor saibam exatamente o que foi combinado.": ["Every deal is formalized in a contract, so clients and growers know exactly what was agreed.", "Todo negocio se formaliza en contrato, para que cliente y productor sepan exactamente lo que se acordó."],
+    "Cada setor tem um responsável que acompanha de perto o trabalho. Clientes e parceiros sempre sabem a quem recorrer.": ["Each department has someone in charge who follows the work closely, so clients and partners always know who to turn to.", "Cada sector tiene un responsable que acompaña de cerca el trabajo. Clientes y socios siempre saben a quién recurrir."],
+    "O preço segue o mercado do dia e a tabela da Ceasa, uma referência que produtor e comprador também conhecem.": ["Prices follow the day's market and the Ceasa (wholesale market) price list, a reference growers and buyers know too.", "El precio sigue el mercado del día y la tabla de la Ceasa (central de abasto), una referencia que productor y comprador también conocen."],
+    "As batatas são selecionadas e classificadas no galpão. As de qualidade mediana saem por um preço menor, e as que não servem são descartadas.": ["Potatoes are sorted and graded in the packing shed. Medium-grade ones sell for less, and those not fit for sale are discarded.", "Las papas se seleccionan y clasifican en el galpón. Las de calidad media se venden a menor precio y las que no sirven se descartan."],
     'Honestidade': ['Honesty', 'Honestidad'],
-    'Excelência nas atividades': ['Excellence in everything we do', 'Excelencia en las actividades'],
     'Preço justo': ['Fair prices', 'Precio justo'],
-    'Qualidade nos produtos': ['Product quality', 'Calidad en los productos'],
 
     // Produtos e serviços
     'Produção': ['Production', 'Producción'],
@@ -3196,13 +3201,16 @@
     'Produzir e comercializar alimentos de qualidade de forma sustentável, buscando atender todas as regiões do Brasil com excelência.':
       "Produire et commercialiser des aliments de qualité de manière durable, en cherchant à servir toutes les régions du Brésil avec excellence.",
     'Visão': "Vision",
-    'Já presentes em todos os estados brasileiros, queremos expandir as exportações a nível global — caminho iniciado pela filial de Boa Vista (RR), que já atende Venezuela e Guiana Francesa.':
-      "Déjà présents dans tous les États brésiliens, nous voulons développer nos exportations à l'échelle mondiale — un chemin ouvert par la filiale de Boa Vista (RR), qui dessert déjà le Venezuela et la Guyane française.",
     'Valores': "Valeurs",
+    "Levar os produtos do Grupo BB a mais países. A empresa já vende para todos os estados do Brasil, com frota própria, e, a partir da filial de Boa Vista (RR), já exporta para a Venezuela e a Guiana Francesa.": "Faire connaître les produits du Grupo BB dans davantage de pays. L'entreprise vend déjà dans tous les États du Brésil avec sa propre flotte et, depuis sa filiale de Boa Vista (RR), exporte déjà vers le Venezuela et la Guyane française.",
+    "Trabalho bem feito": "Travail bien fait",
+    "Produto de qualidade": "Produits de qualité",
+    "Todo negócio é formalizado em contrato, para que cliente e produtor saibam exatamente o que foi combinado.": "Chaque affaire est formalisée par un contrat, pour que le client et le producteur sachent exactement ce qui a été convenu.",
+    "Cada setor tem um responsável que acompanha de perto o trabalho. Clientes e parceiros sempre sabem a quem recorrer.": "Chaque service a un responsable qui suit le travail de près. Clients et partenaires savent toujours à qui s'adresser.",
+    "O preço segue o mercado do dia e a tabela da Ceasa, uma referência que produtor e comprador também conhecem.": "Le prix suit le marché du jour et le barème de la Ceasa (marché de gros), une référence que producteurs et acheteurs connaissent aussi.",
+    "As batatas são selecionadas e classificadas no galpão. As de qualidade mediana saem por um preço menor, e as que não servem são descartadas.": "Les pommes de terre sont triées et calibrées dans le hangar. Celles de qualité moyenne sont vendues moins cher, et celles qui ne conviennent pas sont écartées.",
     'Honestidade': "Honnêteté",
-    'Excelência nas atividades': "Excellence dans tout ce que nous faisons",
     'Preço justo': "Prix juste",
-    'Qualidade nos produtos': "Qualité des produits",
 
     // Produtos e serviços
     'Produção': "Production",
@@ -3716,13 +3724,16 @@
     'Produzir e comercializar alimentos de qualidade de forma sustentável, buscando atender todas as regiões do Brasil com excelência.':
       "Op duurzame wijze kwaliteitsvoedsel produceren en verkopen, met als doel elke regio van Brazilië uitstekend te bedienen.",
     'Visão': "Visie",
-    'Já presentes em todos os estados brasileiros, queremos expandir as exportações a nível global — caminho iniciado pela filial de Boa Vista (RR), que já atende Venezuela e Guiana Francesa.':
-      "Al aanwezig in alle Braziliaanse staten willen we onze export wereldwijd uitbreiden — een weg die begon bij onze vestiging in Boa Vista (RR), die al aan Venezuela en Frans-Guyana levert.",
     'Valores': "Waarden",
+    "Levar os produtos do Grupo BB a mais países. A empresa já vende para todos os estados do Brasil, com frota própria, e, a partir da filial de Boa Vista (RR), já exporta para a Venezuela e a Guiana Francesa.": "De producten van Grupo BB naar meer landen brengen. Het bedrijf verkoopt al in alle Braziliaanse staten met een eigen vloot en exporteert vanuit de vestiging in Boa Vista (RR) al naar Venezuela en Frans-Guyana.",
+    "Trabalho bem feito": "Goed werk",
+    "Produto de qualidade": "Kwaliteitsproducten",
+    "Todo negócio é formalizado em contrato, para que cliente e produtor saibam exatamente o que foi combinado.": "Elke deal wordt vastgelegd in een contract, zodat klant en teler precies weten wat er is afgesproken.",
+    "Cada setor tem um responsável que acompanha de perto o trabalho. Clientes e parceiros sempre sabem a quem recorrer.": "Elke afdeling heeft een verantwoordelijke die het werk van dichtbij volgt. Klanten en partners weten altijd bij wie ze terechtkunnen.",
+    "O preço segue o mercado do dia e a tabela da Ceasa, uma referência que produtor e comprador também conhecem.": "De prijs volgt de markt van de dag en de prijslijst van de Ceasa (groothandelsmarkt), een maatstaf die teler en koper ook kennen.",
+    "As batatas são selecionadas e classificadas no galpão. As de qualidade mediana saem por um preço menor, e as que não servem são descartadas.": "De aardappelen worden in de loods gesorteerd en geklasseerd. Middelmatige worden goedkoper verkocht en wat niet deugt, wordt weggegooid.",
     'Honestidade': "Eerlijkheid",
-    'Excelência nas atividades': "Uitmuntendheid in alles wat we doen",
     'Preço justo': "Eerlijke prijzen",
-    'Qualidade nos produtos': "Productkwaliteit",
     'Produção': "Productie",
     'Comércio': "Handel",
     'Transporte': "Transport",
