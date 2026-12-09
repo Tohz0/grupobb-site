@@ -1847,10 +1847,6 @@
             <div class="product-body"><div><h4>Morango</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Pacotes de 1 kg</span></div><button type="button" class="view-btn" data-product="Morango" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
-            <img class="product-img" src="img/produtos/laranja-640.jpg" srcset="img/produtos/laranja-640.jpg 640w, img/produtos/laranja-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Laranjas em saco de rede com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Laranja</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1.5 13a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>Sacos de 20 kgs</span></div><button type="button" class="view-btn" data-product="Laranja" aria-haspopup="dialog">Ver produto</button></div>
-          </article>
-          <article class="product">
             <img class="product-img" src="img/produtos/abacate-640.jpg" srcset="img/produtos/abacate-640.jpg 640w, img/produtos/abacate-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Abacates em saco de rede com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
             <div class="product-body"><div><h4>Abacate</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Caixas de 18 kgs</span></div><button type="button" class="view-btn" data-product="Abacate" aria-haspopup="dialog">Ver produto</button></div>
           </article>
@@ -1861,6 +1857,10 @@
           <article class="product">
             <img class="product-img" src="img/batata-doce.jpg" alt="Batatas-doces recém-colhidas" loading="lazy">
             <div class="product-body"><div><h4>Batata-doce</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1.5 13a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>Sacos de 20 kgs</span></div><button type="button" class="view-btn" data-product="Batata-doce" aria-haspopup="dialog">Ver produto</button></div>
+          </article>
+          <article class="product">
+            <img class="product-img" src="img/produtos/laranja-640.jpg" srcset="img/produtos/laranja-640.jpg 640w, img/produtos/laranja-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Laranjas em saco de rede com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
+            <div class="product-body"><div><h4>Laranja</h4><span class="product-pack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1.5 13a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>Sacos de 20 kgs</span></div><button type="button" class="view-btn" data-product="Laranja" aria-haspopup="dialog">Ver produto</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/brocolis-640.jpg" srcset="img/produtos/brocolis-640.jpg 640w, img/produtos/brocolis-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Brócolis embalados com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
@@ -4510,8 +4510,9 @@
   const searchClear = document.getElementById('productSearchClear');
   const searchInfo = document.getElementById('productSearchInfo');
   let currentFilter = 'todos';
-  // "Ver todos os produtos": sem filtro e sem pesquisa, a lista começa com 3 fileiras
-  // (9 produtos no computador, 6 no celular). Os recolhidos continuam
+  // "Ver todos os produtos": sem filtro e sem pesquisa, a lista começa com 2 fileiras
+  // (6 produtos no computador, 4 no celular). Os primeiros são os que o Grupo BB produz (batata, morango, abacate,
+  // cebola e batata-doce), seguidos da laranja; a ordem da lista é a ordem dos cards no HTML. Os recolhidos continuam
   // na navegação da janela do produto, porque não usam o atributo hidden.
   const productMore = document.getElementById('productMore');
   const productMoreBtn = document.getElementById('productMoreBtn');
@@ -4519,7 +4520,7 @@
   let listaAberta = false;
   function recolherLista() {
     const listaCompleta = currentFilter === 'todos' && !searchInput.value.trim();
-    const limite = telaLarga.matches ? 9 : 6;
+    const limite = telaLarga.matches ? 6 : 4;
     const visiveis = productCards.filter(c => c.dataset.cat !== 'sempre' && !c.hidden);
     visiveis.forEach((c, i) => c.classList.toggle('is-recolhido', listaCompleta && !listaAberta && i >= limite));
     productMore.hidden = !listaCompleta || visiveis.length <= limite;
