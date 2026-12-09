@@ -280,6 +280,8 @@
   }
   .btn:active { transform: translateY(1px); }
   .btn-gold { background: var(--gold); color: var(--black); }
+  .btn-ico { flex-shrink: 0; }
+  .quote-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
   .btn-outline { border-color: #fff; color: #fff; }
   @media (hover: hover) {
     .btn-gold:hover { background: var(--gold-hover); }
@@ -1659,7 +1661,7 @@
       <li><a href="#como-comprar">Como comprar</a></li>
       <li><a href="#faq">Dúvidas</a></li>
       <li><a href="#galeria">Galeria</a></li>
-      <li><a href="#contato" class="nav-cta">Fale conosco</a></li>
+      <li><a href="#produtos" class="nav-cta">Fazer pedido</a></li>
     </ul>
     <div class="lang-switch" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR">PT</button>
@@ -1717,8 +1719,8 @@
       <h1>Fortalecendo relações para colher resultados!</h1>
       <p class="hero-desc">Produção, comércio, transporte e beneficiamento de produtos agrícolas para todo o Brasil.</p>
       <div class="btn-row">
-        <a class="btn btn-gold" id="heroWa" href="https://wa.me/5535998864579?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener">Fazer pedido pelo WhatsApp</a>
-        <a class="btn btn-outline" href="#produtos">Conheça nossos produtos</a>
+        <a class="btn btn-gold" id="heroWa" href="https://wa.me/5535998864579?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg width="18" height="18" class="btn-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Fazer pedido pelo WhatsApp</a>
+        <a class="btn btn-outline" href="#produtos">Ver produtos e montar pedido</a>
       </div>
     </div>
   </section>
@@ -1908,7 +1910,7 @@
       <div class="products reveal">
         <h2 class="section-title">Nossos produtos</h2>
         <p>Nossa batata é o produto que deu origem à empresa — e segue como referência. Peça uma cotação de qualquer produto direto pelo WhatsApp.</p>
-        <p class="quote-hint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.4 11.2h10.4L20.5 7.5H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span><b>Monte sua cotação:</b> adicione os produtos ao carrinho e envie tudo de uma vez pelo WhatsApp.</span></p>
+        <p class="quote-hint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.4 11.2h10.4L20.5 7.5H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span><b>Monte seu pedido:</b> adicione os produtos ao carrinho e envie tudo de uma vez pelo WhatsApp.</span></p>
         <p class="quote-hint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Disponibilidade o ano todo:</b> trabalhamos com praticamente todos os produtos em qualquer época, e os principais nunca faltam.</span></p>
         <!-- Pesquisa de produtos: busca pelo nome, embalagem e tipo, sem diferenciar acentos e maiúsculas -->
         <div class="product-search" role="search">
@@ -1930,103 +1932,103 @@
         <div class="product-grid" id="productGrid">
           <article class="product">
             <img class="product-img" src="img/produtos/batata-640.jpg" srcset="img/produtos/batata-640.jpg 640w, img/produtos/batata-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Batatas em saco de rede amarela com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Batata</h4></div><button type="button" class="view-btn" data-product="Batata" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Batata</h4></div><button type="button" class="view-btn" data-product="Batata" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/morango-640.jpg" srcset="img/produtos/morango-640.jpg 640w, img/produtos/morango-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Caixas com bandejas de morangos embalados" width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Morango</h4></div><button type="button" class="view-btn" data-product="Morango" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Morango</h4></div><button type="button" class="view-btn" data-product="Morango" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/abacate-640.jpg" srcset="img/produtos/abacate-640.jpg 640w, img/produtos/abacate-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Abacates em saco de rede com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Abacate</h4></div><button type="button" class="view-btn" data-product="Abacate" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Abacate</h4></div><button type="button" class="view-btn" data-product="Abacate" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/cebola-640.jpg" srcset="img/produtos/cebola-640.jpg 640w, img/produtos/cebola-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Cebolas em saco de rede vermelha com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Cebola</h4></div><button type="button" class="view-btn" data-product="Cebola" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Cebola</h4></div><button type="button" class="view-btn" data-product="Cebola" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/batata-doce.jpg" alt="Batatas-doces recém-colhidas" loading="lazy">
-            <div class="product-body"><div><h4>Batata-doce</h4></div><button type="button" class="view-btn" data-product="Batata-doce" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Batata-doce</h4></div><button type="button" class="view-btn" data-product="Batata-doce" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/laranja-640.jpg" srcset="img/produtos/laranja-640.jpg 640w, img/produtos/laranja-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Laranjas em saco de rede com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Laranja</h4></div><button type="button" class="view-btn" data-product="Laranja" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Laranja</h4></div><button type="button" class="view-btn" data-product="Laranja" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/brocolis-640.jpg" srcset="img/produtos/brocolis-640.jpg 640w, img/produtos/brocolis-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Brócolis embalados com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Brócolis</h4></div><button type="button" class="view-btn" data-product="Brócolis" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Brócolis</h4></div><button type="button" class="view-btn" data-product="Brócolis" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/quiabo-640.jpg" srcset="img/produtos/quiabo-640.jpg 640w, img/produtos/quiabo-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Bandeja de quiabo embalada com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Quiabo</h4></div><button type="button" class="view-btn" data-product="Quiabo" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Quiabo</h4></div><button type="button" class="view-btn" data-product="Quiabo" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/tomate-640.jpg" srcset="img/produtos/tomate-640.jpg 640w, img/produtos/tomate-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Bandeja de tomate italiano embalada com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Tomate</h4></div><button type="button" class="view-btn" data-product="Tomate" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Tomate</h4></div><button type="button" class="view-btn" data-product="Tomate" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/berinjela-640.jpg" srcset="img/produtos/berinjela-640.jpg 640w, img/produtos/berinjela-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Bandeja de berinjelas embalada com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Berinjela</h4></div><button type="button" class="view-btn" data-product="Berinjela" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Berinjela</h4></div><button type="button" class="view-btn" data-product="Berinjela" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/abobrinha-640.jpg" srcset="img/produtos/abobrinha-640.jpg 640w, img/produtos/abobrinha-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Bandeja de abobrinhas italianas embalada com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Abobrinha</h4></div><button type="button" class="view-btn" data-product="Abobrinha" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Abobrinha</h4></div><button type="button" class="view-btn" data-product="Abobrinha" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/inhame-640.jpg" srcset="img/produtos/inhame-640.jpg 640w, img/produtos/inhame-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Bandeja de inhames embalada com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Inhame</h4></div><button type="button" class="view-btn" data-product="Inhame" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Inhame</h4></div><button type="button" class="view-btn" data-product="Inhame" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/cenoura-640.jpg" srcset="img/produtos/cenoura-640.jpg 640w, img/produtos/cenoura-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Bandeja de cenouras embalada com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Cenoura</h4></div><button type="button" class="view-btn" data-product="Cenoura" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Cenoura</h4></div><button type="button" class="view-btn" data-product="Cenoura" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/pimentao-640.jpg" srcset="img/produtos/pimentao-640.jpg 640w, img/produtos/pimentao-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Pimentões vermelho, verde e amarelo embalados com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Mix de pimentões</h4></div><button type="button" class="view-btn" data-product="Mix de pimentões" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Mix de pimentões</h4></div><button type="button" class="view-btn" data-product="Mix de pimentões" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/vagem-640.jpg" srcset="img/produtos/vagem-640.jpg 640w, img/produtos/vagem-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Bandeja de vagem embalada com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Vagem</h4></div><button type="button" class="view-btn" data-product="Vagem" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Vagem</h4></div><button type="button" class="view-btn" data-product="Vagem" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/maca-640.jpg" srcset="img/produtos/maca-640.jpg 640w, img/produtos/maca-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Maçãs vermelhas em saco de rede com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Maçã</h4></div><button type="button" class="view-btn" data-product="Maçã" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Maçã</h4></div><button type="button" class="view-btn" data-product="Maçã" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/abacaxi-640.jpg" srcset="img/produtos/abacaxi-640.jpg 640w, img/produtos/abacaxi-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Dois abacaxis com a etiqueta do Grupo B.B. presa na coroa" width="1280" height="960" loading="lazy">
-            <div class="product-body"><h4>Abacaxi</h4><button type="button" class="view-btn" data-product="Abacaxi" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><h4>Abacaxi</h4><button type="button" class="view-btn" data-product="Abacaxi" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/pepino-640.jpg" srcset="img/produtos/pepino-640.jpg 640w, img/produtos/pepino-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Pepinos embalados em bandeja, com outros soltos ao lado" width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Pepino</h4></div><button type="button" class="view-btn" data-product="Pepino" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Pepino</h4></div><button type="button" class="view-btn" data-product="Pepino" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/chuchu-640.jpg" srcset="img/produtos/chuchu-640.jpg 640w, img/produtos/chuchu-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Chuchus em bandeja com a etiqueta do Grupo B.B. e outros soltos ao lado" width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Chuchu</h4></div><button type="button" class="view-btn" data-product="Chuchu" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Chuchu</h4></div><button type="button" class="view-btn" data-product="Chuchu" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/couve-flor-640.jpg" srcset="img/produtos/couve-flor-640.jpg 640w, img/produtos/couve-flor-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Couve-flor embalada em bandeja com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Couve-flor</h4></div><button type="button" class="view-btn" data-product="Couve-flor" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Couve-flor</h4></div><button type="button" class="view-btn" data-product="Couve-flor" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/repolho-640.jpg" srcset="img/produtos/repolho-640.jpg 640w, img/produtos/repolho-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Repolhos roxos embalados lado a lado com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Repolho</h4></div><button type="button" class="view-btn" data-product="Repolho" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Repolho</h4></div><button type="button" class="view-btn" data-product="Repolho" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/milho-verde-640.jpg" srcset="img/produtos/milho-verde-640.jpg 640w, img/produtos/milho-verde-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Espigas de milho verde embaladas em bandeja com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Milho verde</h4></div><button type="button" class="view-btn" data-product="Milho verde" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Milho verde</h4></div><button type="button" class="view-btn" data-product="Milho verde" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/alho-640.jpg" srcset="img/produtos/alho-640.jpg 640w, img/produtos/alho-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Alho em saco de rede com a faixa do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Alho</h4></div><button type="button" class="view-btn" data-product="Alho" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Alho</h4></div><button type="button" class="view-btn" data-product="Alho" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/mandioquinha-640.jpg" srcset="img/produtos/mandioquinha-640.jpg 640w, img/produtos/mandioquinha-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Mandioquinhas embaladas em bandeja com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Mandioquinha</h4></div><button type="button" class="view-btn" data-product="Mandioquinha" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Mandioquinha</h4></div><button type="button" class="view-btn" data-product="Mandioquinha" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <article class="product">
             <img class="product-img" src="img/produtos/gengibre-640.jpg" srcset="img/produtos/gengibre-640.jpg 640w, img/produtos/gengibre-1280.jpg 1280w" sizes="(max-width: 960px) 48vw, 410px" alt="Gengibre embalado em bandeja com a etiqueta do Grupo B.B." width="1280" height="960" loading="lazy">
-            <div class="product-body"><div><h4>Gengibre</h4></div><button type="button" class="view-btn" data-product="Gengibre" aria-haspopup="dialog">Ver produto</button></div>
+            <div class="product-body"><div><h4>Gengibre</h4></div><button type="button" class="view-btn" data-product="Gengibre" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <!-- Na lista completa (sem filtro e sem pesquisa) aparecem só as primeiras fileiras; o botão abre o resto.
                Fica dentro da grade, numa linha inteira, logo antes do "Outro produto?" -->
@@ -2039,7 +2041,7 @@
             <div class="product-body">
               <h4>Outro produto?</h4>
               <p>Trabalhamos com quase toda a carteira de produtos do Brasil.</p>
-              <a class="quote-btn" target="_blank" rel="noopener">Falar no WhatsApp</a>
+              <a class="quote-btn" target="_blank" rel="noopener"><svg width="18" height="18" class="btn-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Pedir pelo WhatsApp</a>
             </div>
           </article>
         </div>
@@ -2245,8 +2247,8 @@
             <div><dt>Pagamento</dt><dd>Boleto bancário e transferência eletrônica.</dd></div>
           </dl>
           <div class="btn-row reveal">
-            <a id="comprarWa" class="btn btn-gold" href="https://wa.me/5535998864579?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener">Fazer pedido pelo WhatsApp</a>
-            <a class="btn btn-outline" href="#produtos">Montar cotação</a>
+            <a id="comprarWa" class="btn btn-gold" href="https://wa.me/5535998864579?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg width="18" height="18" class="btn-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Fazer pedido pelo WhatsApp</a>
+            <a class="btn btn-outline" href="#produtos">Montar pedido no site</a>
           </div>
         </div>
         <div class="comprar-foto reveal">
@@ -2259,8 +2261,8 @@
           <p>Nossa equipe de compras vai até os produtores, e você também pode nos procurar: a compra quase sempre é combinada pelo WhatsApp. Para vagas, envie seu currículo ao nosso RH.</p>
         </div>
         <div class="careers-acoes">
-          <a class="btn btn-gold" id="produtorWa" href="https://wa.me/5535998864579" target="_blank" rel="noopener">Sou produtor</a>
-          <a class="btn btn-outline" href="mailto:adm.grupobb@gmail.com?subject=Curr%C3%ADculo">Enviar currículo</a>
+          <a class="btn btn-gold" id="produtorWa" href="https://wa.me/5535998864579" target="_blank" rel="noopener"><svg width="18" height="18" class="btn-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Quero vender para o Grupo BB</a>
+          <a class="btn btn-outline" href="mailto:adm.grupobb@gmail.com?subject=Curr%C3%ADculo"><svg class="btn-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Enviar currículo por e-mail</a>
         </div>
       </div>
     </div>
@@ -2490,7 +2492,7 @@
         <button type="button" data-gfilter="video" aria-pressed="false">Vídeos <span class="count"></span></button>
       </div>
       <ul class="gallery-grid" id="galleryGrid"></ul>
-      <div class="gallery-more-wrap"><button type="button" class="btn btn-outline-dark" id="galleryMore">Ver mais</button></div>
+      <div class="gallery-more-wrap"><button type="button" class="btn btn-outline-dark" id="galleryMore">Ver mais fotos e vídeos</button></div>
     </div>
   </section>
 </main>
@@ -2587,6 +2589,15 @@
     'Produto anterior': ['Previous product', 'Producto anterior'],
     'Próximo produto': ['Next product', 'Producto siguiente'],
     'Ver produto': ["View product", "Ver producto"],
+    "Fazer pedido": ["Place an order", "Hacer pedido"],
+    "Ver produtos e montar pedido": ["Browse products and build an order", "Ver productos y armar pedido"],
+    "Monte seu pedido:": ["Build your order:", "Arme su pedido:"],
+    "Detalhes": ["Details", "Detalles"],
+    "Pedir pelo WhatsApp": ["Order on WhatsApp", "Pedir por WhatsApp"],
+    "Montar pedido no site": ["Build an order on the site", "Armar pedido en el sitio"],
+    "Quero vender para o Grupo BB": ["I want to sell to Grupo BB", "Quiero venderle al Grupo BB"],
+    "Enviar currículo por e-mail": ["Send your CV by email", "Enviar currículum por correo"],
+    "Ver mais fotos e vídeos": ["See more photos and videos", "Ver más fotos y videos"],
     "Disponibilidade o ano todo:": ["Year-round availability:", "Disponibilidad todo el año:"],
     "trabalhamos com praticamente todos os produtos em qualquer época, e os principais nunca faltam.": ["we supply almost every product in any season, and our main ones are never out of stock.", "trabajamos con prácticamente todos los productos en cualquier época, y los principales nunca faltan."],
     "Os produtos ficam disponíveis o ano todo?": ["Are your products available all year round?", "¿Los productos están disponibles todo el año?"],
@@ -3172,6 +3183,15 @@
     'Produto anterior': "Produit précédent",
     'Próximo produto': "Produit suivant",
     'Ver produto': "Voir le produit",
+    "Fazer pedido": "Passer commande",
+    "Ver produtos e montar pedido": "Voir les produits et préparer une commande",
+    "Monte seu pedido:": "Préparez votre commande :",
+    "Detalhes": "Détails",
+    "Pedir pelo WhatsApp": "Commander sur WhatsApp",
+    "Montar pedido no site": "Préparer une commande sur le site",
+    "Quero vender para o Grupo BB": "Je veux vendre au Grupo BB",
+    "Enviar currículo por e-mail": "Envoyer un CV par e-mail",
+    "Ver mais fotos e vídeos": "Voir plus de photos et vidéos",
     "Disponibilidade o ano todo:": "Disponibilité toute l'année :",
     "trabalhamos com praticamente todos os produtos em qualquer época, e os principais nunca faltam.": "nous proposons presque tous les produits en toute saison, et les principaux ne manquent jamais.",
     "Os produtos ficam disponíveis o ano todo?": "Vos produits sont-ils disponibles toute l'année ?",
@@ -3738,6 +3758,15 @@
     'Produto anterior': "Vorig product",
     'Próximo produto': "Volgend product",
     'Ver produto': "Bekijk product",
+    "Fazer pedido": "Bestellen",
+    "Ver produtos e montar pedido": "Producten bekijken en bestelling samenstellen",
+    "Monte seu pedido:": "Stel uw bestelling samen:",
+    "Detalhes": "Details",
+    "Pedir pelo WhatsApp": "Bestellen via WhatsApp",
+    "Montar pedido no site": "Bestelling samenstellen op de site",
+    "Quero vender para o Grupo BB": "Ik wil aan Grupo BB verkopen",
+    "Enviar currículo por e-mail": "Cv per e-mail sturen",
+    "Ver mais fotos e vídeos": "Meer foto's en video's bekijken",
     "Disponibilidade o ano todo:": "Het hele jaar beschikbaar:",
     "trabalhamos com praticamente todos os produtos em qualquer época, e os principais nunca faltam.": "we leveren bijna alle producten in elk seizoen, en de belangrijkste zijn altijd op voorraad.",
     "Os produtos ficam disponíveis o ano todo?": "Zijn de producten het hele jaar door verkrijgbaar?",
@@ -5168,7 +5197,7 @@
     });
     document.querySelectorAll('[data-gfilter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.gfilter === gFilter));
     gMore.parentElement.hidden = vis.length <= gShown;
-    gMore.textContent = tr('Ver mais', lang) + ' (' + (vis.length - gShown) + ')';
+    gMore.textContent = tr('Ver mais fotos e vídeos', lang) + ' (' + (vis.length - gShown) + ')';
   }
   const lb = { box: document.getElementById('lightbox'), media: document.getElementById('lbMedia'), cap: document.getElementById('lbCaption'), count: document.getElementById('lbCount') };
   // Contador no topo ("3 / 12") e legenda embaixo da foto, no idioma escolhido
