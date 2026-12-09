@@ -5327,65 +5327,6 @@
     pedir();
   });
 
-  // Rolagem que centraliza: quando a pessoa para de rolar perto de um bloco, a página completa o movimento e o deixa
-  // no centro da tela (ou encosta o começo dele no topo, se for maior que a tela). Só age no sentido em que a pessoa
-  // já ia, nunca puxa de volta, e para na hora se ela mexer na roda, no toque ou no teclado.
-  (() => {
-    const CABECALHO = 72, ALCANCE = .24; // fração da tela que a página pode completar sozinha
-    const blocos = [...document.querySelectorAll('.marcos, .mvv > .container, .sustentabilidade, .fazemos__percurso, #produtos > .container, #clientes .container > *, #galeria > .container, .feature-videos, .comprar, .faq > .container, .map-block')];
-    const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let anterior = scrollY, sentido = 0, espera = 0, quadro = 0, tocando = false;
-    // posição da página que deixa o bloco no lugar certo
-    function destino(el) {
-      const r = el.getBoundingClientRect(), util = innerHeight - CABECALHO;
-      let y = scrollY + r.top - CABECALHO;
-      if (el.classList.contains('fazemos__percurso')) y -= parseFloat(getComputedStyle(el.firstElementChild).top) - CABECALHO || 24;
-      else if (r.height <= util) y -= (util - r.height) / 2;
-      else y -= 28;
-      return Math.round(Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight)));
-    }
-    function parar() { cancelAnimationFrame(quadro); quadro = 0; clearTimeout(espera); }
-    function deslizar(ate) {
-      parar();
-      const de = scrollY, dist = ate - de, dur = Math.min(1100, 480 + Math.abs(dist) * .9);
-      let inicio = 0;
-      const passo = agora => {
-        inicio = inicio || agora;
-        const p = Math.min(1, (agora - inicio) / dur);
-        scrollTo({ top: de + dist * (.5 - Math.cos(Math.PI * p) / 2), behavior: 'instant' });
-        anterior = scrollY;
-        quadro = p < 1 ? requestAnimationFrame(passo) : 0;
-      };
-      quadro = requestAnimationFrame(passo);
-    }
-    const ocupado = () => reduzir.matches || tocando || document.body.style.overflow === 'hidden' || document.querySelector('.menu-aberto, .quote-panel.open')
-      || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
-    function assentar() {
-      if (quadro || !sentido || ocupado()) return;
-      const perto = blocos.map(b => destino(b) - scrollY)
-        .filter(d => d * sentido > 3 && Math.abs(d) <= innerHeight * ALCANCE)
-        .sort((x, y) => Math.abs(x) - Math.abs(y))[0];
-      sentido = 0;
-      if (perto) deslizar(scrollY + perto);
-    }
-    addEventListener('scroll', () => {
-      if (quadro) return;
-      if (scrollY !== anterior) sentido = Math.sign(scrollY - anterior);
-      anterior = scrollY;
-      clearTimeout(espera);
-      espera = setTimeout(assentar, 160);
-    }, { passive: true });
-    addEventListener('wheel', parar, { passive: true });
-    addEventListener('keydown', parar);
-    addEventListener('pointerdown', e => { parar(); if (e.pointerType === 'mouse') tocando = true; });
-    addEventListener('pointerup', () => { tocando = false; });
-    addEventListener('touchstart', () => { parar(); tocando = true; }, { passive: true });
-    ['touchend', 'touchcancel'].forEach(n => addEventListener(n, e => {
-      tocando = e.touches.length > 0;
-      if (!tocando) { clearTimeout(espera); espera = setTimeout(assentar, 160); }
-    }, { passive: true }));
-    addEventListener('blur', () => { tocando = false; });
-  })();
   document.getElementById('year').textContent = new Date().getFullYear();
   // Anos de experiência contados desde a fundação
   document.querySelectorAll('[data-since]').forEach(el => { el.textContent = new Date().getFullYear() - Number(el.dataset.since); });
