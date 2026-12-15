@@ -1602,6 +1602,38 @@
     .faq-answer p { padding-right: 0; }
   }
 
+  /* ===== Acabamento do celular ===== */
+  /* Toque: sem o retângulo azul do navegador; os botões "afundam" de leve ao serem pressionados */
+  a, button, summary, label { -webkit-tap-highlight-color: transparent; }
+  @media (hover: none) {
+    .btn, .card-add, .view-btn, .quote-send, .add-ok, .add-cancelar, .contact-card, .quote-btn, .nav-cta, .phones a, .map-link {
+      transition: transform .12s ease, background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .btn:active, .card-add:active, .view-btn:active, .quote-send:active, .add-ok:active, .add-cancelar:active,
+    .contact-card:active, .quote-btn:active, .nav-cta:active, .phones a:active, .map-link:active { transform: scale(.97); }
+  }
+  @media (max-width: 760px) {
+    /* Números do topo: dourados, na serifa dos títulos (como os de "Para quem trabalhamos"), numa grade 2 × 2 com fios */
+    .destaques ul { row-gap: 0; }
+    .destaques li { padding: 1.25rem 0 1.25rem 0; }
+    .destaques li:nth-child(even) { padding-left: 1.25rem; border-left: 1px solid var(--line-dark); }
+    .destaques li:nth-child(-n+2) { border-bottom: 1px solid var(--line-dark); padding-top: 0; }
+    .destaques li:nth-child(n+3) { padding-bottom: 0; }
+    .destaques strong { font: 500 2.35rem/1 var(--fonte-titulo); letter-spacing: -.01em; color: var(--gold-light); }
+    .destaques span { margin-top: .45rem; font-size: .9rem; line-height: 1.4; }
+  }
+  @media (max-width: 560px) {
+    /* Cards de produto: "Adicionar" é o único botão; "Detalhes" vira link discreto (o card inteiro já abre os detalhes) */
+    #produtos .product-acoes { gap: 2px; }
+    #produtos .card-add { min-height: 44px; }
+    #produtos .view-btn {
+      min-height: 36px; padding: 4px 0 0; border: 0; background: none; color: var(--text-soft);
+      font-size: .875rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px;
+    }
+    #produtos .product:hover .view-btn { background: none; }
+    #produtos .product-body h4 { margin-bottom: 2px; }
+  }
+
   /* ===== Ajustes do celular (só telas estreitas; o computador não muda) ===== */
   @media (max-width: 760px) {
     /* Contato: os botões de contato vêm antes do mapa; a lista de estados some, porque repete os cartões das unidades */
