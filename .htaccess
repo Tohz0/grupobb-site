@@ -1,0 +1,2 @@
+# Apache: mostra a página 404 do site quando o endereço não existe
+ErrorDocument 404 /404.html

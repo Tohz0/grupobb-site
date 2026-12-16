@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obrigado pelo pedido | Grupo BB</title>
+<!-- Página de agradecimento depois do carrinho: não deve aparecer no Google -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Seu pedido ao Grupo B.B. Agronegócios está pronto no WhatsApp. Veja o resumo e os próximos passos: conferência, frete, entrega e pagamento.">
+<meta name="theme-color" content="#0b0b0a">
+<link rel="icon" type="image/png" href="/grupobb-site/img/favicon.png?v=4">
+<link rel="apple-touch-icon" href="/grupobb-site/img/apple-touch-icon.png?v=4">
+<link rel="preload" href="/grupobb-site/fontes/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/grupobb-site/css/fontes.css?v=2">
+<style>
+  /* Mesmo visual da página 404 e do topo do site */
+  :root {
+    --black: #0b0b0a; --paper: #151613; --line: #2a2b27; --gold: #a9883a; --gold-hover: #b8923a; --gold-light: #d0ae62; --muted: #b7b8b1;
+    --fonte-titulo: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+    --fonte-texto: 'Source Sans 3 Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --gutter: clamp(16px, 4vw, 40px);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 106.25%; -webkit-text-size-adjust: 100%; }
+  body { min-height: 100vh; min-height: 100dvh; background: var(--black); color: #fff; font: 400 1rem/1.6 var(--fonte-texto); }
+  .topo { position: relative; padding: clamp(28px, 6vh, 56px) var(--gutter) clamp(40px, 7vh, 72px); text-align: center; overflow: hidden; }
+  .topo .fundo { position: absolute; inset: 0; z-index: -1; }
+  .topo .fundo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+  .topo .fundo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,11,10,.78), rgba(11,11,10,.86) 60%, var(--black)); }
+  .logo { display: inline-block; }
+  .logo img { display: block; width: clamp(140px, 26vw, 180px); height: auto; margin: 0 auto clamp(24px, 5vh, 40px); }
+  .selo { width: 64px; height: 64px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 50%; background: var(--gold); color: var(--black); }
+  h1 { font: 500 clamp(1.9rem, 1.3rem + 2.2vw, 2.9rem)/1.12 var(--fonte-titulo); text-wrap: balance; max-width: 22ch; margin: 0 auto; }
+  .topo p { max-width: 34rem; margin: 14px auto 0; color: rgba(255,255,255,.88); font-size: 1.08rem; text-wrap: pretty; }
+  main { max-width: 44rem; margin: 0 auto; padding: 0 var(--gutter) 64px; display: grid; gap: 28px; }
+  h2 { font: 500 1.35rem/1.2 var(--fonte-titulo); margin-bottom: 12px; }
+  .passos { list-style: none; counter-reset: passo; border-top: 1px solid var(--line); }
+  .passos li { counter-increment: passo; display: grid; grid-template-columns: 2rem 1fr; gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .passos li::before { content: counter(passo); grid-row: span 2; font: 500 1.35rem/1.2 var(--fonte-titulo); color: var(--gold-light); }
+  .passos b { font-weight: 600; }
+  .passos span { color: var(--muted); font-size: .95rem; }
+  .resumo { padding: 18px 20px; border: 1px solid var(--line); border-top: 2px solid var(--gold); border-radius: 6px; background: var(--paper); }
+  .resumo ul { list-style: none; display: grid; gap: 8px; }
+  .resumo li { padding-left: 14px; position: relative; font-size: .95rem; color: rgba(255,255,255,.9); }
+  .resumo li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-light); }
+  .resumo .extra { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; white-space: pre-line; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 3.1rem; padding: 0 1.5rem;
+    border: 1.5px solid transparent; border-radius: 2px; font: 600 .95rem/1.2 var(--fonte-texto); text-decoration: none; cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .btn-gold { background: var(--gold); color: var(--black); }
+  .btn-outline { border-color: #fff; color: #fff; background: none; }
+  @media (hover: hover) { .btn-gold:hover { background: var(--gold-hover); } .btn-outline:hover { background: #fff; color: #1b1d1a; } }
+  .btn:focus-visible, a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+  .ajuda { color: var(--muted); font-size: .92rem; }
+  .ajuda a { color: var(--gold-light); }
+  [hidden] { display: none !important; }
+  /* Trilha de navegação (breadcrumb) */
+  .trilha ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; list-style: none; margin: 0 0 22px; font-size: .875rem; color: rgba(255,255,255,.7); }
+  .trilha li + li::before { content: "›"; margin-right: 8px; color: var(--gold-light); }
+  .trilha a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 3px; }
+  .trilha a:hover { text-decoration-color: var(--gold-light); }
+  .trilha a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+  @media (max-width: 480px) { .acoes { flex-direction: column; } .btn { width: 100%; } }
+</style>
+</head>
+<body>
+  <header class="topo">
+    <div class="fundo" aria-hidden="true">
+      <img src="/grupobb-site/img/abertura/hero-fileiras-1280.jpeg" srcset="/grupobb-site/img/abertura/hero-fileiras-640.jpeg 640w, /grupobb-site/img/abertura/hero-fileiras-1280.jpeg 1280w" sizes="100vw" alt="">
+    </div>
+    <a class="logo" href="/grupobb-site/" aria-label="Grupo B.B. Agronegócios — voltar para o site">
+      <img src="/grupobb-site/img/marca/cabecalho/grupo-bb-negativo-242.png" srcset="/grupobb-site/img/marca/cabecalho/grupo-bb-negativo-242.png 1x, /grupobb-site/img/marca/cabecalho/grupo-bb-negativo-363.png 1.5x" alt="Grupo B.B. Agronegócios" width="180" height="77">
+    </a>
+    <nav class="trilha" aria-label="Você está em" id="trilha">
+      <ol><li><a href="/grupobb-site/" data-t="inicio">Início</a></li><li aria-current="page" data-t="pedido">Pedido</li></ol>
+    </nav>
+    <div class="selo" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+    <h1 data-t="titulo">Obrigado! Seu pedido está pronto no WhatsApp.</h1>
+    <p data-t="lead">Para concluir, toque em enviar na conversa que abriu. Se ela não abriu, use o botão abaixo.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="passosTitulo">
+      <h2 id="passosTitulo" data-t="passos">Próximos passos</h2>
+      <ol class="passos">
+        <li><b data-t="p1">Envie a mensagem no WhatsApp</b><span data-t="p1d">O pedido só chega à nossa equipe depois que você toca em enviar.</span></li>
+        <li><b data-t="p2">Nossa equipe confere o pedido</b><span data-t="p2d">Confirmamos a disponibilidade, os volumes e o frete. A entrega depende de carga mínima.</span></li>
+        <li><b data-t="p3">Combinamos entrega e pagamento</b><span data-t="p3d">Entrega no seu endereço ou retirada na empresa. Pagamento por boleto ou transferência.</span></li>
+      </ol>
+    </section>
+
+    <section class="resumo" id="resumo" aria-labelledby="resumoTitulo" hidden>
+      <h2 id="resumoTitulo" data-t="resumo">Resumo do pedido</h2>
+      <ul id="resumoItens"></ul>
+      <p class="extra" id="resumoExtra" hidden></p>
+    </section>
+
+    <div class="acoes">
+      <a class="btn btn-gold" id="abrirWa" href="https://wa.me/5535998864579" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+        <span data-t="abrir">Abrir o WhatsApp de novo</span>
+      </a>
+      <a class="btn btn-outline" href="/grupobb-site/" data-t="voltar">Voltar para o site</a>
+    </div>
+    <p class="ajuda"><span data-t="ajuda">Dúvidas? Nosso WhatsApp funciona 24 horas:</span> <a href="https://wa.me/5535998864579" target="_blank" rel="noopener">(35) 9 9886-4579</a></p>
+  </main>
+
+<script>
+  // O carrinho guarda aqui a mensagem que acabou de mandar (index.html, botão "Enviar pedido pelo WhatsApp")
+  let pedido = null;
+  try { pedido = JSON.parse(localStorage.getItem('gbb-ultimo-pedido')); } catch (e) {}
+  if (pedido && pedido.msg) {
+    document.getElementById('abrirWa').href = 'https://wa.me/5535998864579?text=' + encodeURIComponent(pedido.msg);
+    if (pedido.itens && pedido.itens.length) {
+      document.getElementById('resumoItens').replaceChildren(...pedido.itens.map(t => {
+        const li = document.createElement('li'); li.textContent = t.replace(/^•\s*/, ''); return li;
+      }));
+      document.getElementById('resumo').hidden = false;
+    }
+    if (pedido.extra) { const p = document.getElementById('resumoExtra'); p.textContent = pedido.extra; p.hidden = false; }
+  }
+
+  // Mesmo idioma escolhido no site (português se não houver escolha)
+  const T = {
+    en: { inicio: 'Home', pedido: 'Order', trilha: 'You are here', titulo: 'Thank you! Your order is ready on WhatsApp.', lead: 'To finish, tap send in the chat that opened. If it did not open, use the button below.',
+          passos: 'Next steps', p1: 'Send the message on WhatsApp', p1d: 'Your order only reaches our team after you tap send.',
+          p2: 'Our team reviews the order', p2d: 'We confirm availability, volumes and freight. Delivery depends on a minimum load.',
+          p3: 'We arrange delivery and payment', p3d: 'Delivery to your address or pickup at the company. Payment by bank slip or transfer.',
+          resumo: 'Order summary', abrir: 'Open WhatsApp again', voltar: 'Back to the site', ajuda: 'Questions? Our WhatsApp is open 24 hours:',
+          title: 'Thank you for your order | Grupo BB' },
+    es: { inicio: 'Inicio', pedido: 'Pedido', trilha: 'Usted está en', titulo: '¡Gracias! Su pedido está listo en WhatsApp.', lead: 'Para terminar, toque enviar en la conversación que se abrió. Si no se abrió, use el botón de abajo.',
+          passos: 'Próximos pasos', p1: 'Envíe el mensaje por WhatsApp', p1d: 'El pedido solo llega a nuestro equipo después de que usted toca enviar.',
+          p2: 'Nuestro equipo revisa el pedido', p2d: 'Confirmamos disponibilidad, volúmenes y flete. La entrega depende de una carga mínima.',
+          p3: 'Acordamos entrega y pago', p3d: 'Entrega en su dirección o retiro en la empresa. Pago con boleto o transferencia.',
+          resumo: 'Resumen del pedido', abrir: 'Abrir WhatsApp de nuevo', voltar: 'Volver al sitio', ajuda: '¿Dudas? Nuestro WhatsApp atiende 24 horas:',
+          title: 'Gracias por su pedido | Grupo BB' },
+    fr: { inicio: 'Accueil', pedido: 'Commande', trilha: 'Vous êtes ici', titulo: 'Merci ! Votre commande est prête sur WhatsApp.', lead: "Pour terminer, appuyez sur envoyer dans la conversation ouverte. Si elle ne s'est pas ouverte, utilisez le bouton ci-dessous.",
+          passos: 'Prochaines étapes', p1: 'Envoyez le message sur WhatsApp', p1d: "La commande n'arrive à notre équipe qu'après avoir appuyé sur envoyer.",
+          p2: 'Notre équipe vérifie la commande', p2d: 'Nous confirmons la disponibilité, les volumes et le fret. La livraison dépend d\'une charge minimale.',
+          p3: 'Nous convenons de la livraison et du paiement', p3d: "Livraison à votre adresse ou retrait à l'entreprise. Paiement par boleto ou virement.",
+          resumo: 'Résumé de la commande', abrir: 'Rouvrir WhatsApp', voltar: 'Retour au site', ajuda: 'Des questions ? Notre WhatsApp répond 24 h/24 :',
+          title: 'Merci pour votre commande | Grupo BB' },
+    nl: { inicio: 'Home', pedido: 'Bestelling', trilha: 'U bent hier', titulo: 'Bedankt! Uw bestelling staat klaar in WhatsApp.', lead: 'Tik om af te ronden op verzenden in het gesprek dat werd geopend. Is het niet geopend? Gebruik dan de knop hieronder.',
+          passos: 'Volgende stappen', p1: 'Verstuur het bericht via WhatsApp', p1d: 'De bestelling bereikt ons team pas nadat u op verzenden tikt.',
+          p2: 'Ons team controleert de bestelling', p2d: 'We bevestigen beschikbaarheid, volumes en vracht. Levering hangt af van een minimale lading.',
+          p3: 'We spreken levering en betaling af', p3d: 'Levering op uw adres of ophalen bij het bedrijf. Betaling per boleto of overschrijving.',
+          resumo: 'Overzicht van de bestelling', abrir: 'WhatsApp opnieuw openen', voltar: 'Terug naar de site', ajuda: 'Vragen? Onze WhatsApp is 24 uur per dag bereikbaar:',
+          title: 'Bedankt voor uw bestelling | Grupo BB' }
+  };
+  let lang = 'pt';
+  try { lang = localStorage.getItem('gbb-lang') || (pedido && pedido.lang) || 'pt'; } catch (e) {}
+  if (T[lang]) {
+    document.documentElement.lang = lang;
+    document.title = T[lang].title;
+    document.querySelectorAll('[data-t]').forEach(el => { if (T[lang][el.dataset.t]) el.textContent = T[lang][el.dataset.t]; });
+    document.getElementById('trilha').setAttribute('aria-label', T[lang].trilha);
+  }
+</script>
+</body>
+</html>
