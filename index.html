@@ -1430,8 +1430,6 @@
   .map-legend li span:not(.map-dot) { display: block; font-size: .9rem; color: var(--muted); }
   .map-dot { width: 14px; height: 14px; border-radius: var(--radius); background: #a9883a; flex-shrink: 0; margin-top: 5px; }
   .map-dot-hq { background: #7a5e1e; }
-  .map-credit { font-size: .75rem; color: var(--muted); margin-top: 14px; }
-  .map-credit a { text-decoration: underline; }
   .br-map.map-failed { display: none; }
   /* Países vizinhos (destinos de exportação) */
   .br-svg path.country { fill: #34362c; stroke: #55584a; stroke-width: 1; }
@@ -2319,7 +2317,8 @@
         <h2 class="section-title">Vamos fazer negócio?</h2>
         <p class="section-lead">Fale com a nossa equipe pelo canal que preferir.</p>
       </div>
-      <!-- Mapa do Brasil: carregado de @svg-maps/brazil (CC BY 4.0); a legenda funciona mesmo se o mapa não carregar -->
+      <!-- Mapa do Brasil: img/mapa/brasil-estados.svg (estados do Natural Earth, domínio público: não pede crédito);
+           a legenda funciona mesmo se o mapa não carregar -->
       <div class="map-block reveal">
         <div class="br-map" id="brMap" role="img" aria-label="Mapa do Brasil e dos vizinhos do norte com as rotas do Grupo B.B.: da matriz em Minas Gerais para as filiais no Amazonas e em Roraima e para as principais capitais; de Boa Vista, exportação para a Venezuela e a Guiana Francesa e expansão para a Guiana e o Suriname"></div>
         <div class="map-legend">
@@ -2332,7 +2331,6 @@
             <li data-uf="ex"><span class="map-dot map-dot-ex" aria-hidden="true"></span><div><strong>Exportação</strong><span>Venezuela e Guiana Francesa, a partir de Boa Vista</span><span>Em expansão · Guiana e Suriname</span></div></li>
           </ul>
           <p class="map-key"><span><i class="star" aria-hidden="true">★</i>Matriz</span><span><i aria-hidden="true"></i>Filiais</span><span><i class="hollow" aria-hidden="true"></i>Empresa parceira</span><span><i class="farm" aria-hidden="true"></i>Fazenda</span><span><i class="line" aria-hidden="true"></i>Distribuição no Brasil</span><span><i class="line exp" aria-hidden="true"></i>Exportação</span><span><i class="line plan" aria-hidden="true"></i>Em expansão</span></p>
-          <p class="map-credit">Mapa base: <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener">svg-maps</a> (CC BY 4.0) · Países vizinhos: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a></p>
         </div>
       </div>
       <div class="contact-grid">
@@ -3163,7 +3161,6 @@
     'Centro de produção': ['Production center', 'Centro de producción'],    'Área rural · Santa Rita do Sapucaí, MG': ['Rural area · Santa Rita do Sapucaí, MG', 'Zona rural · Santa Rita do Sapucaí, MG'],
     'Filial 1 · Manaus': ['Branch 1 · Manaus', 'Sucursal 1 · Manaus'],
     'Filial 2 · Boa Vista · exportação': ['Branch 2 · Boa Vista · exports', 'Sucursal 2 · Boa Vista · exportación'],
-    'Mapa base:': ['Base map:', 'Mapa base:'],
     'Matriz e filiais': ['Headquarters and branches', 'Sede y sucursales'],
     'MATRIZ': ['HEADQUARTERS', 'SEDE CENTRAL'],
     'Filiais': ['Branches', 'Sucursales'],
@@ -3175,7 +3172,6 @@
     'Em expansão · Guiana e Suriname': ['Expanding · Guyana and Suriname', 'En expansión · Guyana y Surinam'],
     'Em expansão': ['Expanding', 'En expansión'],
     'Distribuição no Brasil': ['Distribution in Brazil', 'Distribución en Brasil'],
-    '(CC BY 4.0) · Países vizinhos:': ['(CC BY 4.0) · Neighboring countries:', '(CC BY 4.0) · Países vecinos:'],
     'Venezuela': ['Venezuela', 'Venezuela'],
     'Guiana': ['Guyana', 'Guyana'],
     'Suriname': ['Suriname', 'Surinam'],
@@ -3757,7 +3753,6 @@
     'Centro de produção': "Centre de production",    'Área rural · Santa Rita do Sapucaí, MG': "Zone rurale · Santa Rita do Sapucaí, MG",
     'Filial 1 · Manaus': "Filiale 1 · Manaus",
     'Filial 2 · Boa Vista · exportação': "Filiale 2 · Boa Vista · export",
-    'Mapa base:': "Fond de carte :",
     'Matriz e filiais': "Siège et filiales",
     'MATRIZ': "SIÈGE",
     'Filiais': "Filiales",
@@ -3768,7 +3763,6 @@
     'Em expansão · Guiana e Suriname': "En expansion · Guyana et Suriname",
     'Em expansão': "En expansion",
     'Distribuição no Brasil': "Distribution au Brésil",
-    '(CC BY 4.0) · Países vizinhos:': "(CC BY 4.0) · Pays voisins :",
     'Guiana': "Guyana",
     'Guiana Francesa': "Guyane française",
     'Matriz': "Siège",
@@ -4307,7 +4301,6 @@
     'Centro de produção': "Productiecentrum",    'Área rural · Santa Rita do Sapucaí, MG': "Landelijk gebied · Santa Rita do Sapucaí, MG",
     'Filial 1 · Manaus': "Vestiging 1 · Manaus",
     'Filial 2 · Boa Vista · exportação': "Vestiging 2 · Boa Vista · export",
-    'Mapa base:': "Basiskaart:",
     'Matriz e filiais': "Hoofdkantoor en vestigingen",
     'MATRIZ': "HOOFDKANTOOR",
     'Filiais': "Vestigingen",
@@ -4318,7 +4311,6 @@
     'Em expansão · Guiana e Suriname': "In uitbreiding · Guyana en Suriname",
     'Em expansão': "In uitbreiding",
     'Distribuição no Brasil': "Distributie in Brazilië",
-    '(CC BY 4.0) · Países vizinhos:': "(CC BY 4.0) · Buurlanden:",
     'Venezuela': "Venezuela",
     'Guiana': "Guyana",
     'Suriname': "Suriname",
@@ -4528,7 +4520,7 @@
     const box = document.getElementById('brMap');
     const HIGHLIGHT = { mg: 'st-hq', am: 'st-branch', rr: 'st-branch' };
     try {
-      const res = await fetch('https://cdn.jsdelivr.net/npm/@svg-maps/brazil@2.0.0/brazil.svg');
+      const res = await fetch('img/mapa/brasil-estados.svg');
       if (!res.ok) throw new Error(res.status);
       const doc = new DOMParser().parseFromString(await res.text(), 'image/svg+xml');
       const svg = document.importNode(doc.documentElement, true);
