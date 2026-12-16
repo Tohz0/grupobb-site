@@ -888,6 +888,9 @@
   .add-qtd .qty button { width: 44px; height: 44px; font-size: 1.3rem; }
   .add-qtd .qty input { width: 80px; font-size: 1.1rem; }
   .add-un { font-weight: 400; color: var(--text-soft); }
+  .add-outra { margin-top: -6px; font-size: .875rem; color: var(--text-soft); }
+  .add-outra[hidden] { display: none; }
+  .add-outra a { color: var(--gold-dark, #7a5e1e); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
   .add-nota { padding: 10px 12px; border-left: 2px solid var(--gold); background: var(--paper); font-size: .85rem; line-height: 1.45; color: var(--text-soft); }
   .add-acoes { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
   .add-acoes button { min-height: 50px; padding: 10px 14px; border-radius: var(--radius); font: 600 1rem var(--fonte-texto); cursor: pointer; }
@@ -2068,7 +2071,7 @@
             <div class="product-body"><div><h4>Gengibre</h4></div><button type="button" class="view-btn" data-product="Gengibre" aria-haspopup="dialog">Detalhes</button></div>
           </article>
           <!-- Na lista completa (sem filtro e sem pesquisa) aparecem só as primeiras fileiras; o botão abre o resto.
-               Fica dentro da grade, numa linha inteira, logo antes do "Outro produto?" -->
+               Fica dentro da grade, numa linha inteira, logo antes do "Não achou o que procurava?" -->
           <div class="product-more" id="productMore" hidden>
             <button type="button" class="btn btn-outline-dark" id="productMoreBtn" aria-expanded="false" aria-controls="productGrid">
               <span class="pm-mais">Ver todos os produtos</span><span class="pm-total"></span><span class="pm-menos" hidden>Mostrar menos</span>
@@ -2076,7 +2079,7 @@
           </div>
           <article class="product other">
             <div class="product-body">
-              <h4>Outro produto?</h4>
+              <h4>Não achou o que procurava?</h4>
               <p>Trabalhamos com quase toda a carteira de produtos do Brasil.</p>
               <a class="quote-btn" target="_blank" rel="noopener"><svg width="18" height="18" class="btn-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Pedir pelo WhatsApp</a>
             </div>
@@ -2152,6 +2155,8 @@
           <label class="add-campo" id="addTipoCampo"><span>Tipo</span><select id="addTipo"></select></label>
           <label class="add-campo" id="addEmbCampo"><span>Embalagem</span><select id="addEmb"></select></label>
         </div>
+        <!-- Aparece quando o produto tem variedades: quem procura outra fala direto com a equipe -->
+        <p class="add-outra" id="addOutra" hidden>Não achou a variedade que procura? <a id="addOutraLink" target="_blank" rel="noopener">Fale com a gente pelo WhatsApp</a></p>
         <div class="add-campo">
           <span id="addQtdRotulo">Quantidade</span>
           <div class="add-qtd">
@@ -3214,7 +3219,14 @@
     'Abrir menu': ['Open menu', 'Abrir menú'],
     'Falar no WhatsApp': ['Chat on WhatsApp', 'Hablar por WhatsApp'],
     "Grupo B.B. Agronegócios, de Bueno Brandão (MG): batata, frutas, legumes e verduras no atacado e no varejo para todo o Brasil. Faça seu pedido pelo WhatsApp.": ["Grupo B.B. Agronegócios, from Bueno Brandão (MG), Brazil: potatoes, fruit and vegetables, wholesale and retail, nationwide. Order on WhatsApp.", "Grupo B.B. Agronegócios, de Bueno Brandão (MG): papa, frutas, legumbres y verduras al por mayor y al por menor para todo Brasil. Pida por WhatsApp."],
-    'Olá! Gostaria de fazer um pedido.': ['Hello! I would like to place an order.', '¡Hola! Me gustaría hacer un pedido.']
+    'Olá! Gostaria de fazer um pedido.': ['Hello! I would like to place an order.', '¡Hola! Me gustaría hacer un pedido.'],
+    'Não achou o que procurava?': ['Didn\'t find what you were looking for?', '¿No encontró lo que buscaba?'],
+    'Olá! Não encontrei no site o produto que procuro. Vocês trabalham com:': ['Hello! I couldn\'t find the product I\'m looking for on the website. Do you work with:', '¡Hola! No encontré en el sitio el producto que busco. ¿Trabajan con:'],
+    'Não achou? Fale com a gente pelo WhatsApp no fim da lista, em “Não achou o que procurava?”.': ['Can’t find it? Talk to us on WhatsApp at the end of the list, under “Didn\'t find what you were looking for?”.', '¿No lo encontró? Hable con nosotros por WhatsApp al final de la lista, en “¿No encontró lo que buscaba?”.'],
+    'Não achou a variedade que procura?': ['Can\'t find the variety you want?', '¿No encontró la variedad que busca?'],
+    'Fale com a gente pelo WhatsApp': ['Talk to us on WhatsApp', 'Hable con nosotros por WhatsApp'],
+    'Olá! Procuro uma variedade que não está no site. Produto:': ['Hello! I\'m looking for a variety that isn\'t on the website. Product:', '¡Hola! Busco una variedad que no está en el sitio. Producto:'],
+    'Variedade:': ['Variety:', 'Variedad:'],
   };
 
   // Traduções em francês: texto em português → francês (se faltar algum, o site usa o inglês)
@@ -3795,6 +3807,13 @@
     'Abrir menu': "Ouvrir le menu",
     'Falar no WhatsApp': "Discuter sur WhatsApp",
     "Grupo B.B. Agronegócios, de Bueno Brandão (MG): batata, frutas, legumes e verduras no atacado e no varejo para todo o Brasil. Faça seu pedido pelo WhatsApp.": "Grupo B.B. Agronegócios, à Bueno Brandão (MG) : pommes de terre, fruits et légumes, en gros et au détail, dans tout le Brésil. Commandez sur WhatsApp.",
+    'Não achou o que procurava?': 'Vous n’avez pas trouvé ce que vous cherchiez ?',
+    'Olá! Não encontrei no site o produto que procuro. Vocês trabalham com:': 'Bonjour ! Je n’ai pas trouvé sur le site le produit que je cherche. Travaillez-vous avec :',
+    'Não achou? Fale com a gente pelo WhatsApp no fim da lista, em “Não achou o que procurava?”.': 'Vous ne le trouvez pas ? Contactez-nous sur WhatsApp en bas de la liste, dans « Vous n’avez pas trouvé ce que vous cherchiez ? ».',
+    'Não achou a variedade que procura?': 'Vous ne trouvez pas la variété que vous cherchez ?',
+    'Fale com a gente pelo WhatsApp': 'Contactez-nous sur WhatsApp',
+    'Olá! Procuro uma variedade que não está no site. Produto:': 'Bonjour ! Je cherche une variété qui n’est pas sur le site. Produit :',
+    'Variedade:': 'Variété :',
   };
 
   // Nederlands (holandês, língua oficial do Suriname). Se faltar alguma chave, usa o inglês.
@@ -4333,7 +4352,14 @@
     'Abrir menu': "Menu openen",
     'Falar no WhatsApp': "Chatten via WhatsApp",
     "Grupo B.B. Agronegócios, de Bueno Brandão (MG): batata, frutas, legumes e verduras no atacado e no varejo para todo o Brasil. Faça seu pedido pelo WhatsApp.": "Grupo B.B. Agronegócios uit Bueno Brandão (MG): aardappelen, fruit en groenten, groothandel en detailhandel, in heel Brazilië. Bestel via WhatsApp.",
-    'Olá! Gostaria de fazer um pedido.': "Hallo! Ik wil graag een bestelling plaatsen."
+    'Olá! Gostaria de fazer um pedido.': "Hallo! Ik wil graag een bestelling plaatsen.",
+    'Não achou o que procurava?': 'Niet gevonden wat u zocht?',
+    'Olá! Não encontrei no site o produto que procuro. Vocês trabalham com:': 'Hallo! Ik kon het product dat ik zoek niet op de website vinden. Werken jullie met:',
+    'Não achou? Fale com a gente pelo WhatsApp no fim da lista, em “Não achou o que procurava?”.': 'Niet gevonden? Neem via WhatsApp contact met ons op onderaan de lijst, bij “Niet gevonden wat u zocht?”.',
+    'Não achou a variedade que procura?': 'Kunt u de gewenste variëteit niet vinden?',
+    'Fale com a gente pelo WhatsApp': 'Neem contact op via WhatsApp',
+    'Olá! Procuro uma variedade que não está no site. Produto:': 'Hallo! Ik zoek een variëteit die niet op de website staat. Product:',
+    'Variedade:': 'Variëteit:',
   };
   // Cabeçalho: transparente sobre a foto do topo, preto depois dela; compacta ao rolar.
   // No celular some ao descer a página e volta ao subir.
@@ -4436,8 +4462,8 @@
     document.title = tr(titleKey, lang);
     heroWa.href = document.getElementById('comprarWa').href = waBase + '?text=' + encodeURIComponent(tr('Olá! Gostaria de fazer um pedido.', lang));
     document.getElementById('produtorWa').href = waBase + '?text=' + encodeURIComponent(tr('Olá! Sou produtor e gostaria de vender para o Grupo BB.', lang));
-    // Cartão "Outro produto?": abre o WhatsApp com a mensagem no idioma atual
-    document.querySelector('.quote-btn').href = waBase + '?text=' + encodeURIComponent(tr('Olá! Gostaria de fazer uma cotação.', lang));
+    // Cartão "Não achou o que procurava?": abre o WhatsApp com a mensagem no idioma atual
+    document.querySelector('.quote-btn').href = waBase + '?text=' + encodeURIComponent(tr('Olá! Não encontrei no site o produto que procuro. Vocês trabalham com:', lang) + ' ');
     root.lang = HTML_LANG[lang];
     window.currentLang = lang;
     document.dispatchEvent(new Event('langchange'));
@@ -4888,7 +4914,7 @@
     if (query) {
       const q = document.createElement('b'); q.textContent = '“' + query + '”';
       if (shown === 0) {
-        searchInfo.append(tr('Nenhum produto encontrado para', lang) + ' ', q, '. ' + tr('Não achou? Peça uma cotação no card “Outro produto?”.', lang));
+        searchInfo.append(tr('Nenhum produto encontrado para', lang) + ' ', q, '. ' + tr('Não achou? Fale com a gente pelo WhatsApp no fim da lista, em “Não achou o que procurava?”.', lang));
       } else {
         searchInfo.append(shown + ' ' + tr(shown === 1 ? 'resultado para' : 'resultados para', lang) + ' ', q);
       }
@@ -5339,13 +5365,14 @@
   //   atacado: sacos e caixas fechados, para os boxes de Ceasa (venda pelo celular, cargas de vários clientes);
   //   varejo: pacotes embalados, para supermercados (venda presencial).
   // emb: embalagens possíveis; tipos: variedades. Quando a embalagem muda conforme o tipo, emb é { tipo: [...] }.
-  // A empresa trabalha com todas as qualidades de batata e de abacate: a lista traz as variedades comerciais do Brasil,
-  // em ordem alfabética, para o cliente escolher a que quer (são nomes próprios, iguais em todos os idiomas).
+  // A empresa trabalha com todas as qualidades de batata e de abacate: a lista traz só as principais variedades do
+  // Brasil, em ordem alfabética (nomes próprios, iguais em todos os idiomas). Quem procura outra usa o link
+  // "Não achou a variedade que procura?", logo abaixo do campo, que abre o WhatsApp.
   // Fonte: informações da empresa (dez/2026), as únicas que vamos ter. Os produtos que não estão aqui não têm
   // atacado/varejo nem embalagem: o cliente escolhe só a quantidade e a embalagem é combinada pelo WhatsApp.
   const VENDA = {
-    'Batata':  { atacado: { emb: ['Saco de 25 kg'], tipos: ['Ágata', 'Asterix', 'Atlantic', 'Bintje', 'BRS Ana', 'Caesar', 'Challenger', 'Cupido', 'Fontane', 'Lady Rosetta', 'Markies', 'Monalisa', 'Orchestra'] }, varejo: { emb: ['Pacote de 1 kg'] } },
-    'Abacate': { atacado: { emb: ['Caixa de 18 kg', 'Caixa de 20 kg'], tipos: ['Breda', 'Collinson', 'Fortuna', 'Fuerte', 'Geada', 'Hass', 'Margarida', 'Ouro Verde', 'Quintal'] }, varejo: { emb: ['Pacote de 500 g'] } },
+    'Batata':  { atacado: { emb: ['Saco de 25 kg'], tipos: ['Ágata', 'Asterix', 'Atlantic', 'Cupido', 'Markies', 'Monalisa', 'Orchestra'] }, varejo: { emb: ['Pacote de 1 kg'] } },
+    'Abacate': { atacado: { emb: ['Caixa de 18 kg', 'Caixa de 20 kg'], tipos: ['Breda', 'Fortuna', 'Geada', 'Hass', 'Margarida', 'Quintal'] }, varejo: { emb: ['Pacote de 500 g'] } },
     'Cebola':  { atacado: { emb: ['Saco de 20 kg'] }, varejo: { emb: ['Pacote de 1 kg'] } },
     'Laranja': { atacado: { emb: ['Saco de 20 kg'], tipos: ['Pera Rio'] }, varejo: { emb: ['Pacote de 1,5 kg'] } },
     'Limão':   { atacado: { emb: ['Saco de 20 kg'] }, varejo: { emb: ['Pacote de 500 g'] } }
@@ -5440,8 +5467,18 @@
   function atualizarTipos() {
     if (!VENDA[adProduto]) return;
     preencher(ad.addTipoCampo, ad.addTipo, VENDA[adProduto][modoAtual()].tipos || []);
+    atualizarOutra();
     atualizarEmb();
   }
+  // "Não achou a variedade que procura?": só quando o produto tem variedades; abre o WhatsApp já com o produto
+  const addOutra = document.getElementById('addOutra'), addOutraLink = document.getElementById('addOutraLink');
+  function atualizarOutra() {
+    addOutra.hidden = !adProduto || ad.addTipoCampo.hidden;
+    if (addOutra.hidden) return;
+    const lang = qLang();
+    addOutraLink.href = waBase + '?text=' + encodeURIComponent(tr('Olá! Procuro uma variedade que não está no site. Produto:', lang) + ' ' + tr(adProduto, lang) + '. ' + tr('Variedade:', lang) + ' ');
+  }
+  document.addEventListener('langchange', atualizarOutra);
   function abrirAdicionar(nome, volta) {
     adProduto = nome;
     adVolta = volta || document.activeElement;
@@ -5464,6 +5501,7 @@
     } else {
       ad.addModos.querySelectorAll('input').forEach(i => { i.checked = false; });
       ad.addTipoCampo.hidden = ad.addEmbCampo.hidden = true;
+      addOutra.hidden = true;
       ad.addTipo.replaceChildren(); ad.addEmb.replaceChildren();
       ad.addUn.textContent = '';
     }
