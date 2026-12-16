@@ -2648,7 +2648,6 @@
     "Os produtos ficam disponíveis o ano todo?": ["Are your products available all year round?", "¿Los productos están disponibles todo el año?"],
     "Praticamente todos, sim — e os principais estão disponíveis o ano inteiro. Fale com a nossa equipe para confirmar a disponibilidade do momento.": ["Almost all of them, yes — and our main products are available all year round. Talk to our team to confirm what is available right now.", "Prácticamente todos, sí — y los principales están disponibles todo el año. Hable con nuestro equipo para confirmar la disponibilidad del momento."],
     "Expositor refrigerado com a marca Grupo B.B.": ["Refrigerated display with the Grupo B.B. brand", "Expositor refrigerado con la marca Grupo B.B."],
-    "Todas as qualidades": ["All grades", "Todas las calidades"],
     "Adicionar": ["Add", "Añadir"],
     "Atacado": ["Wholesale", "Mayorista"],
     "Varejo": ["Retail", "Minorista"],
@@ -3246,7 +3245,6 @@
     "Os produtos ficam disponíveis o ano todo?": "Vos produits sont-ils disponibles toute l'année ?",
     "Praticamente todos, sim — e os principais estão disponíveis o ano inteiro. Fale com a nossa equipe para confirmar a disponibilidade do momento.": "Presque tous, oui — et nos principaux produits sont disponibles toute l'année. Contactez notre équipe pour confirmer la disponibilité du moment.",
     "Expositor refrigerado com a marca Grupo B.B.": "Vitrine réfrigérée à la marque Grupo B.B.",
-    "Todas as qualidades": "Toutes les qualités",
     "Adicionar": "Ajouter",
     "Atacado": "Gros",
     "Varejo": "Détail",
@@ -3827,7 +3825,6 @@
     "Os produtos ficam disponíveis o ano todo?": "Zijn de producten het hele jaar door verkrijgbaar?",
     "Praticamente todos, sim — e os principais estão disponíveis o ano inteiro. Fale com a nossa equipe para confirmar a disponibilidade do momento.": "Bijna allemaal, ja — en onze belangrijkste producten zijn het hele jaar door verkrijgbaar. Neem contact op met ons team om de actuele beschikbaarheid te bevestigen.",
     "Expositor refrigerado com a marca Grupo B.B.": "Koelvitrine met het merk Grupo B.B.",
-    "Todas as qualidades": "Alle kwaliteiten",
     "Adicionar": "Toevoegen",
     "Atacado": "Groothandel",
     "Varejo": "Detailhandel",
@@ -4383,6 +4380,14 @@
     animar(camada('bb'), revelar('inset(0 100% 0 0)'), { duration: 480, delay: 1950, easing: 'steps(4, end)' });
     animar(camada('agronegocios'), [{ opacity: 0, transform: 'translateY(14%)' }, { opacity: 1, transform: 'none' }],
       { duration: 700, delay: 2450, easing: 'cubic-bezier(.22, .8, .2, 1)' });
+    // No fim, cada camada fica no estado final de verdade (sem recorte), e as animações saem. Alguns navegadores de
+    // celular paravam o "letra por letra" (steps) um passo antes do fim, e o último B ficava cortado ao meio.
+    const pronto = el => {
+      el.getAnimations().forEach(a => a.cancel());
+      el.style.opacity = '1'; el.style.clipPath = 'none'; el.style.transform = 'none';
+    };
+    camadas.forEach(el => el.getAnimations().forEach(a => a.finished.then(() => pronto(el), () => {})));
+    setTimeout(() => camadas.forEach(pronto), 3600); // reserva: se o fim não chegar (aba em segundo plano, etc.)
   })();
   const root = document.documentElement;
 
@@ -5334,11 +5339,13 @@
   //   atacado: sacos e caixas fechados, para os boxes de Ceasa (venda pelo celular, cargas de vários clientes);
   //   varejo: pacotes embalados, para supermercados (venda presencial).
   // emb: embalagens possíveis; tipos: variedades. Quando a embalagem muda conforme o tipo, emb é { tipo: [...] }.
+  // A empresa trabalha com todas as qualidades de batata e de abacate: a lista traz as variedades comerciais do Brasil,
+  // em ordem alfabética, para o cliente escolher a que quer (são nomes próprios, iguais em todos os idiomas).
   // Fonte: informações da empresa (dez/2026), as únicas que vamos ter. Os produtos que não estão aqui não têm
   // atacado/varejo nem embalagem: o cliente escolhe só a quantidade e a embalagem é combinada pelo WhatsApp.
   const VENDA = {
-    'Batata':  { atacado: { emb: ['Saco de 25 kg'], tipos: ['Todas as qualidades'] }, varejo: { emb: ['Pacote de 1 kg'] } },
-    'Abacate': { atacado: { emb: ['Caixa de 18 kg', 'Caixa de 20 kg'], tipos: ['Todas as qualidades'] }, varejo: { emb: ['Pacote de 500 g'] } },
+    'Batata':  { atacado: { emb: ['Saco de 25 kg'], tipos: ['Ágata', 'Asterix', 'Atlantic', 'Bintje', 'BRS Ana', 'Caesar', 'Challenger', 'Cupido', 'Fontane', 'Lady Rosetta', 'Markies', 'Monalisa', 'Orchestra'] }, varejo: { emb: ['Pacote de 1 kg'] } },
+    'Abacate': { atacado: { emb: ['Caixa de 18 kg', 'Caixa de 20 kg'], tipos: ['Breda', 'Collinson', 'Fortuna', 'Fuerte', 'Geada', 'Hass', 'Margarida', 'Ouro Verde', 'Quintal'] }, varejo: { emb: ['Pacote de 500 g'] } },
     'Cebola':  { atacado: { emb: ['Saco de 20 kg'] }, varejo: { emb: ['Pacote de 1 kg'] } },
     'Laranja': { atacado: { emb: ['Saco de 20 kg'], tipos: ['Pera Rio'] }, varejo: { emb: ['Pacote de 1,5 kg'] } },
     'Limão':   { atacado: { emb: ['Saco de 20 kg'] }, varejo: { emb: ['Pacote de 500 g'] } }
@@ -5359,7 +5366,7 @@
   try { cart = JSON.parse(localStorage.getItem('gbb-carrinho')) || []; } catch (e) {}
   const nomesProdutos = productCards.map(c => c._name).filter(Boolean);
   cart = cart.filter(i => i && nomesProdutos.includes(i.p) && i.q > 0 &&
-    (VENDA[i.p] ? !!VENDA[i.p][i.m] && embDe(i.p, i.m, i.t).includes(i.e) : !i.m && !i.e));
+    (VENDA[i.p] ? !!VENDA[i.p][i.m] && embDe(i.p, i.m, i.t).includes(i.e) && (!VENDA[i.p][i.m].tipos || VENDA[i.p][i.m].tipos.includes(i.t)) : !i.m && !i.e));
   try { localStorage.removeItem('gbb-quote'); } catch (e) {} // carrinho antigo, que só guardava nome e quantidade
   const saveCart = () => { try { localStorage.setItem('gbb-carrinho', JSON.stringify(cart)); } catch (e) {} };
 
@@ -5578,7 +5585,7 @@
   [qEls.name, qEls.city].forEach(el => el.addEventListener('input', () => {
     try { localStorage.setItem('gbb-quote-info', JSON.stringify({ name: qEls.name.value, city: qEls.city.value })); } catch (e) {}
   }));
-  // Mensagem do WhatsApp, um produto por linha: "• Batata (Todas as qualidades) — Atacado — 100 × Saco de 25 kg"
+  // Mensagem do WhatsApp, um produto por linha: "• Batata (Asterix) — Atacado — 100 × Saco de 25 kg"
   // ou, nos produtos sem dados de venda, "• Tomate — Quantidade: 20 (embalagem a combinar)"
   qEls.send.addEventListener('click', () => {
     const lang = qLang();
