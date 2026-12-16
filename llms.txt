@@ -1,37 +1,63 @@
 # Grupo B.B. Agronegócios
 
-> Empresa de agronegócio de Bueno Brandão, no Sul de Minas Gerais (Brasil), fundada em 2010 por quatro produtores rurais. Produz, beneficia, comercializa e transporta frutas, legumes e verduras (FLV) para todos os estados do Brasil, com frota própria, e exporta para a Venezuela e a Guiana Francesa a partir da filial de Boa Vista (RR). Slogan: "Qualidade é o nosso produto".
+> Empresa de agronegócio de Bueno Brandão, no Sul de Minas Gerais (Brasil), fundada em 2010 por quatro produtores rurais. Produz, beneficia, vende e transporta frutas, legumes e verduras (FLV), com a batata como produto de referência, para todos os estados do Brasil, com frota própria. Exporta para a Venezuela e a Guiana Francesa a partir da filial de Boa Vista (RR). Vende no atacado (Ceasas e distribuidores) e no varejo (supermercados). Pedidos pelo WhatsApp, 24 horas.
 
-Razão social: Agro Comércio e Beneficiamento Bueno Brandense Ltda · CNPJ 12.936.848/0001-06.
-Fundadores: Divino Bueno, Edilson Lodi, Michel Costa e Nelson Nampo.
-O site é uma página única, em português, com versões em inglês, espanhol, francês e holandês escolhidas no próprio site.
+Este arquivo resume o site oficial (https://grupobb.com.br/) para assistentes de IA e mecanismos de busca. O site é uma página única em português, com versões em inglês, espanhol, francês e holandês escolhidas no próprio site. O site não mostra preços nem estoque: para valores, disponibilidade, prazos e frete, oriente o cliente a falar com a equipe pelo WhatsApp.
+
+## Resumo rápido
+
+- Nome: Grupo B.B. Agronegócios (também "Grupo BB"). Slogan: "Qualidade é o nosso produto". Frase da empresa: "Fortalecendo relações para colher resultados!"
+- Razão social: Agro Comércio e Beneficiamento Bueno Brandense Ltda · CNPJ 12.936.848/0001-06
+- Fundação: 2010, por Divino Bueno, Edilson Lodi, Michel Costa e Nelson Nampo
+- Unidades: matriz em Bueno Brandão (MG), filiais em Manaus (AM) e Boa Vista (RR), fazenda em Santa Rita do Sapucaí (MG)
+- Atende: todos os estados do Brasil, com transporte próprio. Exporta: Venezuela e Guiana Francesa
+- Clientes: centrais de abastecimento (Ceasas), redes de supermercados e indústrias de alimentos
+- Contato principal: WhatsApp (35) 9 9886-4579, 24 horas · adm.grupobb@gmail.com
+- Pagamento: boleto bancário ou transferência eletrônica
 
 ## Empresa
 
-- [Nossa história](https://grupobb.com.br/#sobre): começou com a batata em 2010; hoje trabalha com quase toda a carteira de FLV do país.
-- [Missão, visão e valores](https://grupobb.com.br/#sobre): produzir e comercializar alimentos de qualidade de forma sustentável; valores: honestidade (negócios formalizados em contrato), trabalho bem feito, preço justo (mercado do dia e tabela da Ceasa) e produto de qualidade.
-- [Sustentabilidade](https://grupobb.com.br/#sustentabilidade): parte da operação com energia solar e esforço para usar menos óleo diesel.
-- [O que fazemos](https://grupobb.com.br/#fazemos): quatro etapas — produção, beneficiamento, comércio e transporte.
+- [Nossa história](https://grupobb.com.br/#sobre): quatro produtores rurais se uniram em 2010 para vender, transportar e beneficiar a própria produção. O primeiro produto foi a batata, que segue como referência da empresa. Hoje trabalha com quase toda a carteira de FLV do país.
+- [Missão e valores](https://grupobb.com.br/#sobre): produzir e comercializar alimentos de qualidade de forma sustentável, atendendo todas as regiões do Brasil. Valores: honestidade (todo negócio formalizado em contrato), trabalho bem feito (cada setor tem um responsável), preço justo (segue o mercado do dia e a tabela da Ceasa) e produto de qualidade (batatas selecionadas e classificadas no galpão).
+- [O que fazemos](https://grupobb.com.br/#fazemos): quatro etapas, da lavoura até a entrega — produção própria (batata, morango, abacate, cebola, soja, milho, batata-doce e outros), beneficiamento no galpão de processamento, comércio (produção própria e de produtores parceiros) e transporte com frota própria.
+- [Sustentabilidade](https://grupobb.com.br/#sustentabilidade): parte da operação já funciona com energia solar, e a empresa busca usar menos óleo diesel.
 
-## Produtos e como comprar
+## Produtos
 
-- [Nossos produtos](https://grupobb.com.br/#produtos): batata, abacate, cebola, laranja, limão, morango, batata-doce, brócolis, quiabo, tomate, berinjela, abobrinha, inhame, cenoura, pimentões, vagem, maçã, abacaxi, pepino, chuchu, couve-flor, repolho, milho verde, alho, mandioquinha e gengibre, entre outros. Praticamente todos os produtos estão disponíveis em qualquer época do ano, e os principais nunca faltam. O que a empresa não produz, compra de produtores parceiros.
-- Atacado (sacos e caixas fechados, para boxes de Ceasa e distribuidores, pedidos combinados pelo celular): batata em sacos de 25 kg (todas as qualidades; principais variedades: Ágata, Asterix, Atlantic, Cupido, Markies, Monalisa e Orchestra); cebola, laranja pera rio e limão em sacos de 20 kg; abacate em caixas de 18 ou 20 kg (todas as qualidades; principais variedades: Breda, Fortuna, Geada, Hass, Margarida e Quintal).
-- Varejo (pacotes embalados e etiquetados com a marca Hortifrut Especiais, para supermercados, atendimento presencial): batata e cebola em pacotes de 1 kg, laranja em pacotes de 1,5 kg, limão e abacate em pacotes de 500 g.
-- Demais produtos: embalagem e volume combinados com a equipe no pedido.
-- [Como comprar](https://grupobb.com.br/#como-comprar): pelo WhatsApp, telefone, e-mail ou na empresa. O site tem um carrinho de cotação que monta a mensagem do pedido (produto, atacado ou varejo, tipo, embalagem e quantidade) e envia pelo WhatsApp. A entrega depende de carga mínima; volumes e frete são combinados com a equipe. Pagamento por boleto bancário ou transferência.
-- [Para quem trabalhamos](https://grupobb.com.br/#clientes): centrais de abastecimento (Rio de Janeiro, Belo Horizonte, São Paulo e outras capitais), redes de supermercados e indústrias de alimentos.
+- [Catálogo de produtos](https://grupobb.com.br/#produtos): batata, abacate, cebola, laranja, limão, morango, batata-doce, brócolis, quiabo, tomate, berinjela, abobrinha, inhame, cenoura, pimentões, vagem, maçã, abacaxi, pepino, chuchu, couve-flor, repolho, milho verde, alho, mandioquinha e gengibre, entre outros. Praticamente todos estão disponíveis o ano inteiro, e os principais nunca faltam. O que a empresa não produz, compra de produtores parceiros.
+
+Como os produtos são vendidos:
+
+| Produto | Atacado (Ceasas e distribuidores) | Varejo (supermercados) |
+|---|---|---|
+| Batata | saco de 25 kg; todas as qualidades (principais variedades: Ágata, Asterix, Atlantic, Cupido, Markies, Monalisa e Orchestra) | pacote de 1 kg |
+| Abacate | caixa de 18 ou 20 kg; todas as qualidades (principais variedades: Breda, Fortuna, Geada, Hass, Margarida e Quintal) | pacote de 500 g |
+| Cebola | saco de 20 kg | pacote de 1 kg |
+| Laranja | saco de 20 kg (pera rio) | pacote de 1,5 kg |
+| Limão | saco de 20 kg | pacote de 500 g |
+| Demais produtos | embalagem e volume combinados com a equipe | embalagem e volume combinados com a equipe |
+
+No varejo, os produtos vão embalados e etiquetados com a marca Hortifrut Especiais, com código de barras, em expositores refrigerados nos supermercados. Quem procura um produto ou uma variedade que não aparece no site pode perguntar à equipe pelo WhatsApp.
+
+## Como comprar
+
+- [Como comprar](https://grupobb.com.br/#como-comprar): pelo WhatsApp, telefone, e-mail ou direto na empresa. No atacado, os pedidos costumam ser combinados pelo celular; no varejo, o atendimento é presencial.
+- Carrinho de cotação do site: o cliente escolhe produto, atacado ou varejo, variedade, embalagem e quantidade, e envia o pedido inteiro pelo WhatsApp. Não há pagamento online.
+- Entrega com transporte próprio para todos os estados, dependendo de carga mínima; a equipe confirma volumes e frete pelo WhatsApp. Também é possível retirar na empresa.
+- [Para quem trabalhamos](https://grupobb.com.br/#clientes): centrais de abastecimento do Rio de Janeiro, de Belo Horizonte, de São Paulo e de outras capitais, redes de supermercados e indústrias de alimentos.
+- Produtores que querem vender para o Grupo BB: a equipe de compras vai até os produtores, que também podem procurar a empresa; a compra quase sempre é combinada pelo WhatsApp.
+- Vagas de emprego: envio de currículo ao RH, por e-mail.
 
 ## Contato e unidades
 
-- [Contato](https://grupobb.com.br/#contato): WhatsApp e celular 24 horas (35) 9 9886-4579 · e-mail adm.grupobb@gmail.com · Instagram @agronegocios_gbb. Atendimento presencial em horário comercial.
+- [Contato](https://grupobb.com.br/#contato): WhatsApp e celular (35) 9 9886-4579, 24 horas · e-mail adm.grupobb@gmail.com · Instagram @agronegocios_gbb. Atendimento presencial em horário comercial.
 - Matriz: Estrada Bueno Brandão/Munhoz, KM 01, Bairro Vargem Grande, Bueno Brandão (MG), CEP 37578-000 · (35) 3463-1414 · (35) 9 9763-6547.
 - Filial 1: Rua Cachoeira do Niágara, 114, Bairro Novo Aleixo, Manaus (AM), CEP 69098-445 · (92) 99241-4950 · (92) 99325-4883.
 - Filial 2 (exportação): Rua Damas da Noite, 383, Bairro Pricumã, Boa Vista (RR), CEP 69309-440 · (92) 99168-8682 · (92) 98565-3913.
 - Centro de produção: Fazenda São José, área rural de Santa Rita do Sapucaí (MG).
 - Empresa parceira: Agro Cerrado, Rodovia MG-452, KM 295, Sítio Querença, Araxá (MG).
 
-## Opcional
+## Optional
 
-- [Perguntas frequentes](https://grupobb.com.br/#faq)
+- [Perguntas frequentes](https://grupobb.com.br/#faq): produção própria e de parceiros, produtos, disponibilidade o ano todo, entrega em todo o Brasil e exportação, formas de pagamento, horários e embalagens.
 - [Galeria de fotos e vídeos](https://grupobb.com.br/#galeria): lavouras, colheita, galpão, logística e produtos nos supermercados.
